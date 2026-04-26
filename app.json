@@ -2,6 +2,7 @@
   "expo": {
     "name": "front-food-and-diet",
     "slug": "front-food-and-diet",
+    "scheme": "food-and-diet",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
@@ -25,6 +26,7 @@
     },
     "web": {
       "favicon": "./assets/favicon.png"
-    }
+    },
+    "plugins": ["expo-router"]
   }
 }

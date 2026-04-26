@@ -1,0 +1,14 @@
+{
+  "welcome": "Welcome to the Diet Meal app",
+  "appName": "Diet Meal, your personalized meal planner",
+  "login": "Sign in",
+  "signup": "Sign up",
+  "username": "Username",
+  "email": "Email",
+  "password": "Password",
+  "confirmPassword": "Confirm Password",
+  "logout": "Logout",
+  "redirectSignup": "Don't have an account? Sign up!",
+  "redirectSignin": "Already have an account? Sign in!",
+  "helloUser": "Hello {{username}}!"
+}

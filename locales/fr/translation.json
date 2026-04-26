@@ -1,0 +1,14 @@
+{
+  "welcome": "Bienvenue sur l'application Diet Meal",
+  "appName": "Diet Meal, votre assistant nutrition personnalisé",
+  "login": "Me connecter",
+  "signup": "Créer mon compte",
+  "username": "Nom d'utilisateur",
+  "email": "Email",
+  "password": "Mot de passe",
+  "confirmPassword": "Confirmer le mot de passe",
+  "logout": "Se déconnecter",
+  "redirectSignup": "Pas encore de compte ? Inscris-toi !",
+  "redirectSignin": "Déjà un compte ? Connecte-toi !",
+  "helloUser": "Bonjour {{username}}!"
+}
