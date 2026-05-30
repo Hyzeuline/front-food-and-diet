@@ -1,14 +1,19 @@
 {
-  "welcome": "Welcome to the Diet Meal app",
-  "appName": "Diet Meal, your personalized meal planner",
-  "login": "Sign in",
-  "signup": "Sign up",
-  "username": "Username",
-  "email": "Email",
-  "password": "Password",
-  "confirmPassword": "Confirm Password",
-  "logout": "Logout",
-  "redirectSignup": "Don't have an account? Sign up!",
-  "redirectSignin": "Already have an account? Sign in!",
-  "helloUser": "Hello {{username}}!"
+  "authentification": {
+    "welcome": "Welcome to the Diet Meal app",
+    "appName": "Welcome to Diet Meal, your personalized meal planner",
+    "login": "Sign in",
+    "signup": "Sign up",
+    "username": "Username",
+    "email": "Email",
+    "password": "Password",
+    "confirmPassword": "Confirm Password",
+    "logout": "Logout",
+    "redirectSignup": "Don't have an account? Sign up!",
+    "redirectSignin": "Already have an account? Sign in!",
+    "helloUser": "Hello {{username}}!",
+    "passwordMismatch": "Passwords don't match",
+    "fieldRequired": "* This field is required",
+    "impossibleToSignUp": "Unable to sign up, please try again"
+  }
 }
