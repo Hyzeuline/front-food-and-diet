@@ -1,5 +1,5 @@
 import { TouchableOpacity, Text } from "react-native";
-import { shadows, ui } from "../../constants/theme/styles";
+import { shadows, ui } from "../../../constants/theme/styles";
 
 interface ButtonProps {
   bg: string;
