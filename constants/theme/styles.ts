@@ -1,5 +1,3 @@
-import { colors } from "./colors";
-
 export const ui = {
   screen: "flex-grow px-8 py-6",
   container: "flex-1 items-center justify-center gap-[30px]",

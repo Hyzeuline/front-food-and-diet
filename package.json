@@ -10,6 +10,7 @@
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "test": "jest",
+    "test:ci": "jest --ci",
     "test:watch": "jest --watchAll",
     "test:coverage": "jest --coverage"
   },
@@ -39,6 +40,8 @@
   },
   "devDependencies": {
     "@testing-library/react-native": "^13.3.3",
+    "@types/jest": "29",
+    "@types/node": "^25.9.1",
     "@types/react": "~19.1.0",
     "@typescript-eslint/eslint-plugin": "^8.60.0",
     "@typescript-eslint/parser": "^8.60.0",

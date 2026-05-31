@@ -1,6 +1,6 @@
 import { KeyboardAvoidingView, Platform, ScrollView } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { layout, ui } from "../../../constants/theme/styles";
+import { ui } from "../../../constants/theme/styles";
 
 type ScreenProps = {
   children: React.ReactNode;

@@ -8,6 +8,7 @@ import { useSignUp } from "../../hooks/auth/useSignUp";
 import { useState } from "react";
 import { Feather } from "@expo/vector-icons";
 import LottieView from "lottie-react-native";
+import broccolisLoader from "../../../assets/loader/brocolis-loader.json";
 
 type TSignUpData = {
   email: string;
@@ -26,7 +27,7 @@ export const SignUpForm = () => {
   const {
     control,
     handleSubmit,
-    watch,
+    getValues,
     formState: { errors },
   } = useForm({
     defaultValues: {
@@ -36,7 +37,6 @@ export const SignUpForm = () => {
       confirmpassword: "",
     },
   });
-  const password = watch("password");
 
   const onSignUp = (data: TSignUpData) => {
     mutate(
@@ -51,7 +51,7 @@ export const SignUpForm = () => {
     return (
       <View className={ui.container}>
         <LottieView
-          source={require("../../../assets/loader/brocolis-loader.json")}
+          source={broccolisLoader}
           autoPlay
           loop
           style={loader}
@@ -151,7 +151,7 @@ export const SignUpForm = () => {
           rules={{
             required: t("authentification.fieldRequired"),
             validate: value =>
-              value === password || t("authentification.passwordMismatch"),
+              value === getValues("password") || t("authentification.passwordMismatch"),
             minLength: {
               value: 12,
               message: t("authentification.lengthPassword"),

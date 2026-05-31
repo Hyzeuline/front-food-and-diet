@@ -1,14 +1,14 @@
 import React from "react";
 import { render, fireEvent, waitFor } from "@testing-library/react-native";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { router } from "expo-router";
 
-import { beforeEach, describe, expect, it, jest } from "@jest/globals";
+import { beforeEach, describe, expect, it } from "@jest/globals";
 import { SignUpForm } from "./SignUpForm";
 import { useSignUp } from "../../hooks/auth/useSignUp";
 
 const t = (key: string) => key;
 
-//mocking des fonctions
 const mockMutate = jest.fn();
 
 jest.mock("../../hooks/auth/useSignUp", () => ({
@@ -20,16 +20,16 @@ jest.mock("expo-router", () => ({
   useRouter: () => ({ navigate: jest.fn() }),
 }));
 
-const { router } = require("expo-router");
+jest.mock("@expo/vector-icons", () => {
+  // eslint-disable-next-line @typescript-eslint/no-require-imports
+  const { Text } = require("react-native");
+  return {
+    Feather: ({ name }: { name: string }) => (
+      <Text testID={`icon-${name}`}>{name}</Text>
+    ),
+  };
+});
 
-jest.mock("@expo/vector-icons", () => ({
-  Feather: ({ name }: { name: string }) => {
-    const { Text } = require("react-native");
-    return <Text testID={`icon-${name}`}>{name}</Text>;
-  },
-}));
-
-//function que créée un client react query puis return un component qui wrap les childrens dans le provider
 const createWrapper = () => {
   const queryClient = new QueryClient({
     defaultOptions: { mutations: { retry: false } },
@@ -39,7 +39,6 @@ const createWrapper = () => {
   );
 };
 
-//function config  mock useSignUp & return component wrappé, on va pouvoir l'utiliser partout sans répéter son écriture
 const renderForm = (overrides = {}) => {
   (useSignUp as jest.Mock).mockReturnValue({
     mutate: mockMutate,
