@@ -4,7 +4,7 @@ import { router } from "expo-router";
 import { useTranslation } from "react-i18next";
 import { Controller, useForm } from "react-hook-form";
 import { ui, loader } from "../../../constants/theme/styles";
-import { useSignUp } from "../../hooks/useSignUp";
+import { useSignUp } from "../../hooks/auth/useSignUp";
 import { useState } from "react";
 import { Feather } from "@expo/vector-icons";
 import LottieView from "lottie-react-native";
@@ -47,6 +47,19 @@ export const SignUpForm = () => {
     );
   };
 
+  if (isPending) {
+    return (
+      <View className={ui.container}>
+        <LottieView
+          source={require("../../../assets/loader/brocolis-loader.json")}
+          autoPlay
+          loop
+          style={loader}
+        />
+      </View>
+    );
+  }
+
   return (
     <View className={ui.container}>
       <Text className={ui.h1}>{t("authentification.welcome")}</Text>
@@ -77,6 +90,10 @@ export const SignUpForm = () => {
           control={control}
           rules={{
             required: t("authentification.fieldRequired"),
+            pattern: {
+              value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
+              message: t("authentification.invalidEmail"),
+            },
           }}
           render={({ field: { onChange, onBlur, value } }) => (
             <TextInput
@@ -99,6 +116,10 @@ export const SignUpForm = () => {
           control={control}
           rules={{
             required: t("authentification.fieldRequired"),
+            minLength: {
+              value: 12,
+              message: t("authentification.lengthPassword"),
+            },
           }}
           render={({ field: { onChange, onBlur, value } }) => (
             <View className="self-stretch">
@@ -129,7 +150,12 @@ export const SignUpForm = () => {
           control={control}
           rules={{
             required: t("authentification.fieldRequired"),
-            validate: value => value === password || t("authentification.passwordMismatch"),
+            validate: value =>
+              value === password || t("authentification.passwordMismatch"),
+            minLength: {
+              value: 12,
+              message: t("authentification.lengthPassword"),
+            },
           }}
           render={({ field: { onChange, onBlur, value } }) => (
             <View className="self-stretch">
@@ -161,14 +187,6 @@ export const SignUpForm = () => {
           </Text>
         )}
         {isError && <Text className={ui.errorMessage}>{error?.message}</Text>}
-        {isPending && (
-          <LottieView
-            source={require("../../../assets/loader/brocolis-loader.json")}
-            autoPlay
-            loop
-            style={loader}
-          />
-        )}
       </View>
       <View className={ui.containerButton}>
         <AppButton
@@ -178,7 +196,9 @@ export const SignUpForm = () => {
           disabled={isPending}
         />
         <TouchableOpacity onPress={() => router.navigate("/auth/login")}>
-          <Text className={ui.buttonLabel}>{t("authentification.redirectSignin")}</Text>
+          <Text className={ui.buttonLabel}>
+            {t("authentification.redirectSignin")}
+          </Text>
         </TouchableOpacity>
       </View>
     </View>
