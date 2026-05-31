@@ -5,7 +5,7 @@ import AppButton from "../src/components/shared/AppButton";
 import { router } from "expo-router";
 import Screen from "../src/components/shared/Screen";
 
-const HomeScreen = () => {
+const WelcomeScreen = () => {
   const { t } = useTranslation();
   return (
     <Screen>
@@ -26,4 +26,4 @@ const HomeScreen = () => {
   );
 };
 
-export default HomeScreen;
+export default WelcomeScreen;
