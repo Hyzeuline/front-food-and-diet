@@ -16,6 +16,7 @@
     "redirectSignin": "Already have an account? Sign in!",
     "helloUser": "Hello {{username}}!",
     "fieldRequired": "* This field is required",
-    "impossibleToSignUp": "Unable to sign up, please try again"
+    "impossibleToSignUp": "Unable to sign up, please try again",
+    "impossibleToLogin": "Unable to sign in, please try again"
   }
 }
