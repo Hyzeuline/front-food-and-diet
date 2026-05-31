@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="jest tests" tests="12" failures="0" errors="0" time="1.302">
+  <testsuite name="SignUpForm - display elements" errors="0" failures="0" skipped="0" timestamp="2026-05-31T12:56:17" time="1.207" tests="12">
+    <testcase classname="SignUpForm - display elements should display all elements of the form" name="SignUpForm - display elements should display all elements of the form" time="0.16">
+    </testcase>
+    <testcase classname="SignUpForm - fileds validation should display 4 required errors when submitting empty form" name="SignUpForm - fileds validation should display 4 required errors when submitting empty form" time="0.061">
+    </testcase>
+    <testcase classname="SignUpForm - fileds validation should display invalid error when format email" name="SignUpForm - fileds validation should display invalid error when format email" time="0.062">
+    </testcase>
+    <testcase classname="SignUpForm - fileds validation should display mismatch error when passwords don&apos;t match" name="SignUpForm - fileds validation should display mismatch error when passwords don&apos;t match" time="0.065">
+    </testcase>
+    <testcase classname=" should display length error when password length &lt; 12 " name=" should display length error when password length &lt; 12 " time="0.018">
+    </testcase>
+    <testcase classname="SignUpForm - toggle password should hide and show password when pressing eye icon" name="SignUpForm - toggle password should hide and show password when pressing eye icon" time="0.01">
+    </testcase>
+    <testcase classname="SignUpForm - toggle password should hide and show confirmPassword when pressing eye icon" name="SignUpForm - toggle password should hide and show confirmPassword when pressing eye icon" time="0.01">
+    </testcase>
+    <testcase classname="SignUpForm - submitting form should call mutate with data when form is valid" name="SignUpForm - submitting form should call mutate with data when form is valid" time="0.061">
+    </testcase>
+    <testcase classname="SignUpForm - submitting form shouldn&apos;t call mutate  when form is invalid" name="SignUpForm - submitting form shouldn&apos;t call mutate  when form is invalid" time="0.013">
+    </testcase>
+    <testcase classname="SignUpForm - submitting form should display error when API failed" name="SignUpForm - submitting form should display error when API failed" time="0.008">
+    </testcase>
+    <testcase classname="SignUpForm - navigate should navigate to /auth/login after signup success" name="SignUpForm - navigate should navigate to /auth/login after signup success" time="0.063">
+    </testcase>
+    <testcase classname="SignUpForm - navigate should navigate to /auth/login when press button login" name="SignUpForm - navigate should navigate to /auth/login when press button login" time="0.007">
+    </testcase>
+  </testsuite>
+</testsuites>
