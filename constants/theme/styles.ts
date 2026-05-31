@@ -11,6 +11,7 @@ export const ui = {
     "justify-center items-center rounded-[10px] border-2 border-black p-2 w-64",
   buttonLabel: "font-quicksand-bold text-textMain text-2xl text-center",
   inputAuth: "px-6 py-4 rounded-full bg-inputBg outline-none w-full",
+  togglebutton: "absolute right-4 top-1/2 -translate-y-1/2",
 };
 
 export const loader = {
