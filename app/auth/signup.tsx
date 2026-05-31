@@ -1,12 +1,11 @@
-import { View, Text } from "react-native";
-import { ui } from "../../constants/theme/styles";
 import { SignUpForm } from "../../src/components/auth/SignUpForm";
+import Screen from "../../src/components/shared/Screen";
 
 const Signup = () => {
   return (
-    <View className={ui.container}>
+    <Screen>
       <SignUpForm />
-    </View>
+    </Screen>
   );
 };
 export default Signup;

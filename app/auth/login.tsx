@@ -1,12 +1,11 @@
-import { useTranslation } from "react-i18next";
-import { View, Text } from "react-native";
+import Screen from "../../src/components/shared/Screen";
+import { LoginForm } from "../../src/components/auth/LoginForm";
 
 const Login = () => {
-  const { t } = useTranslation();
   return (
-    <View>
-      <Text>{t("appName")}</Text>
-    </View>
+    <Screen>
+      <LoginForm />
+    </Screen>
   );
 };
 export default Login;

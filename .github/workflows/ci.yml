@@ -1,11 +1,11 @@
-name: CI My Diet App
+name: CI/CD My Diet App
 on:
   push:
     branches: [main]
   pull_request:
     branches: [main]
 jobs:
-  lint-and-typecheck:
+  lint-typecheck-test:
     runs-on: ubuntu-latest
 
     steps:
@@ -31,3 +31,6 @@ jobs:
 
       - name: ESLint
         run: pnpm lint
+
+      - name: Run tests
+        run: pnpm test:ci

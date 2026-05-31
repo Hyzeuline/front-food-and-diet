@@ -1,14 +1,21 @@
 {
-  "welcome": "Bienvenue sur l'application Diet Meal",
-  "appName": "Diet Meal, votre assistant nutrition personnalisé",
-  "login": "Me connecter",
-  "signup": "Créer mon compte",
-  "username": "Nom d'utilisateur",
-  "email": "Email",
-  "password": "Mot de passe",
-  "confirmPassword": "Confirmer le mot de passe",
-  "logout": "Se déconnecter",
-  "redirectSignup": "Pas encore de compte ? Inscris-toi !",
-  "redirectSignin": "Déjà un compte ? Connecte-toi !",
-  "helloUser": "Bonjour {{username}}!"
+  "authentification": {
+    "welcome": "Bienvenue sur l'application Diet Meal",
+    "appName": "Bienvenue sur Diet Meal, votre assistant nutrition personnalisé",
+    "login": "Me connecter",
+    "signup": "Créer mon compte",
+    "username": "Nom d'utilisateur",
+    "email": "Email",
+    "invalidEmail": "L'email n'est pas valide",
+    "password": "Mot de passe",
+    "lengthPassword": "Le mot de passe doit comporter au moins 12 caractères",
+    "passwordMismatch": "Les mots de passe ne correspondent pas",
+    "confirmPassword": "Confirmer le mot de passe",
+    "logout": "Se déconnecter",
+    "redirectSignup": "Pas encore de compte ? Inscris-toi !",
+    "redirectSignin": "Déjà un compte ? Connecte-toi !",
+    "helloUser": "Bonjour {{username}}!",
+    "fieldRequired": "* Ce champ est requis",
+    "impossibleToSignUp": "Impossible de créer votre compte, veuillez réessayer"
+  }
 }
