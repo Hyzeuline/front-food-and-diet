@@ -8,10 +8,11 @@ export const ui = {
   errorMessage: "text-textError ml-6",
   containerButton: "justify-center items-center gap-[20px]",
   button:
-    "justify-center items-center rounded-[10px] border-2 border-black p-2 w-64",
+    "justify-center items-center rounded-[10px] border-2 border-black p-4 w-64",
   buttonLabel: "font-quicksand-bold text-textMain text-2xl text-center",
   inputAuth: "px-6 py-4 rounded-full bg-inputBg outline-none w-full",
   togglebutton: "absolute right-4 top-1/2 -translate-y-1/2",
+  headerButton: "flex-row justify-between items-center",
 };
 
 export const loader = {
