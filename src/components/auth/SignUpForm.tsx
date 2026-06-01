@@ -5,10 +5,10 @@ import { useTranslation } from "react-i18next";
 import { Controller, useForm } from "react-hook-form";
 import { ui, loader } from "../../../constants/theme/styles";
 import { useSignUp } from "../../hooks/auth/useSignUp";
-import { useState } from "react";
 import { Feather } from "@expo/vector-icons";
 import LottieView from "lottie-react-native";
 import broccolisLoader from "../../../assets/loader/brocolis-loader.json";
+import { useToggle } from "../../hooks/auth/useToggle";
 
 type TSignUpData = {
   email: string;
@@ -21,8 +21,8 @@ export const SignUpForm = () => {
   const { t } = useTranslation();
 
   const { mutate, isPending, isError, error } = useSignUp();
-  const [showPassword, setShowPassword] = useState(false);
-  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+  const [showPassword, toggleShowPassword] = useToggle(false);
+  const [showConfirmPassword, toggleShowConfirmPassword] = useToggle(false);
 
   const {
     control,
@@ -50,12 +50,7 @@ export const SignUpForm = () => {
   if (isPending) {
     return (
       <View className={ui.container}>
-        <LottieView
-          source={broccolisLoader}
-          autoPlay
-          loop
-          style={loader}
-        />
+        <LottieView source={broccolisLoader} autoPlay loop style={loader} />
       </View>
     );
   }
@@ -133,8 +128,8 @@ export const SignUpForm = () => {
                 textContentType="oneTimeCode"
               />
               <TouchableOpacity
-                className="absolute right-4 top-1/2 -translate-y-1/2"
-                onPress={() => setShowPassword(prev => !prev)}
+                className={ui.togglebutton}
+                onPress={toggleShowPassword}
               >
                 <Feather name={showPassword ? "eye-off" : "eye"} size={20} />
               </TouchableOpacity>
@@ -151,7 +146,8 @@ export const SignUpForm = () => {
           rules={{
             required: t("authentification.fieldRequired"),
             validate: value =>
-              value === getValues("password") || t("authentification.passwordMismatch"),
+              value === getValues("password") ||
+              t("authentification.passwordMismatch"),
             minLength: {
               value: 12,
               message: t("authentification.lengthPassword"),
@@ -169,8 +165,8 @@ export const SignUpForm = () => {
                 textContentType="oneTimeCode"
               />
               <TouchableOpacity
-                className="absolute right-4 top-1/2 -translate-y-1/2"
-                onPress={() => setShowConfirmPassword(prev => !prev)}
+                className={ui.togglebutton}
+                onPress={toggleShowConfirmPassword}
               >
                 <Feather
                   name={showConfirmPassword ? "eye-off" : "eye"}

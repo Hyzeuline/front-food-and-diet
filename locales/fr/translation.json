@@ -16,6 +16,7 @@
     "redirectSignin": "Déjà un compte ? Connecte-toi !",
     "helloUser": "Bonjour {{username}}!",
     "fieldRequired": "* Ce champ est requis",
-    "impossibleToSignUp": "Impossible de créer votre compte, veuillez réessayer"
+    "impossibleToSignUp": "Impossible de créer votre compte, veuillez réessayer",
+    "impossibleToLogin": "Impossible de vous connecter, veuillez réessayer"
   }
 }
