@@ -2,11 +2,18 @@ import { useTranslation } from "react-i18next";
 import { View, Text } from "react-native";
 import { ui } from "../constants/theme/styles";
 import AppButton from "../src/components/shared/AppButton";
-import { router } from "expo-router";
+import { Redirect, router } from "expo-router";
 import Screen from "../src/components/shared/Screen";
+import { useContext } from "react";
+import { AuthContext } from "../src/contexts/AuthContext";
 
 const WelcomeScreen = () => {
   const { t } = useTranslation();
+  const { isAuthenticated, isLoading } = useContext(AuthContext);
+
+  if (isLoading) return null;
+  if (isAuthenticated) return <Redirect href="/home/home" />;
+
   return (
     <Screen>
       <View className={ui.container}>

@@ -9,10 +9,13 @@ import { useToggle } from "../../hooks/auth/useToggle";
 import { TLoginData, useLogin } from "../../hooks/auth/useLogin";
 import { Controller, useForm } from "react-hook-form";
 import { Feather } from "@expo/vector-icons";
+import { AuthContext } from "../../contexts/AuthContext";
+import { useContext } from "react";
 
 export const LoginForm = () => {
   const { t } = useTranslation();
   const [showPassword, toggleShowPassword] = useToggle(false);
+  const { login } = useContext(AuthContext);
   const { mutate, isPending, isError, error } = useLogin();
 
   const {
@@ -27,12 +30,12 @@ export const LoginForm = () => {
   });
 
   const onLogin = (data: TLoginData) => {
-    mutate(
-      { email: data.email, password: data.password },
-      {
-        onSuccess: () => router.navigate("/home"),
+    mutate(data, {
+      onSuccess: async ({ token, username }) => {
+        await login(token, username);
+        router.navigate("/home/home");
       },
-    );
+    });
   };
 
   if (isPending) {
