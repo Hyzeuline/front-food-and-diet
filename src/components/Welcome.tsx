@@ -11,7 +11,7 @@ export const Welcome = () => {
   const { isAuthenticated, isLoading } = useContext(AuthContext);
 
   if (isLoading) return null;
-  if (isAuthenticated) return <Redirect href="/home/home" />;
+  if (isAuthenticated) return <Redirect href="/home" />;
 
   return (
     <View className={ui.container}>

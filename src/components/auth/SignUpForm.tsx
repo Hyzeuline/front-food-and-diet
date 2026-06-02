@@ -186,7 +186,7 @@ export const SignUpForm = () => {
       </View>
       <View className={ui.containerButton}>
         <AppButton
-          bg="bg-buttonBgPurple"
+          distinctStyle="bg-buttonBgPurple"
           label={t("authentification.signup")}
           onPress={handleSubmit(onSignUp)}
           disabled={isPending}

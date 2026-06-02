@@ -155,7 +155,7 @@ describe("LoginForm - navigate", () => {
     fillForm(getByPlaceholderText);
     fireEvent.press(getByText("authentification.login"));
     await waitFor(() => {
-      expect(router.navigate).toHaveBeenCalledWith("/home/home");
+      expect(router.navigate).toHaveBeenCalledWith("/home");
     });
   });
 

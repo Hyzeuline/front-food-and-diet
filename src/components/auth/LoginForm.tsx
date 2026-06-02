@@ -33,7 +33,7 @@ export const LoginForm = () => {
     mutate(data, {
       onSuccess: async ({ token, username }) => {
         await login(token, username);
-        router.navigate("/home/home");
+        router.navigate("/home");
       },
     });
   };
@@ -110,7 +110,7 @@ export const LoginForm = () => {
       </View>
       <View className={ui.containerButton}>
         <AppButton
-          bg="bg-buttonBgGreen"
+          distinctStyle="bg-buttonBgGreen"
           label={t("authentification.login")}
           onPress={handleSubmit(onLogin)}
           disabled={isPending}
