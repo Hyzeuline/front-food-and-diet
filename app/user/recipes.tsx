@@ -1,12 +1,12 @@
 import { Text } from "react-native";
 import Screen from "../../src/components/shared/Screen";
 
-const HomeScreen = () => {
+const RecipesScreen = () => {
   return (
     <Screen>
-      <Text>Welcome Home</Text>
+      <Text>RecipesScreen</Text>
     </Screen>
   );
 };
 
-export default HomeScreen;
+export default RecipesScreen;

@@ -1,22 +1,31 @@
-import { TouchableOpacity, Text } from "react-native";
+import { TouchableOpacity, Text, View } from "react-native";
 import { shadows, ui } from "../../../constants/theme/styles";
+import { ReactNode } from "react";
 
 interface ButtonProps {
-  bg: string;
   label: string;
   onPress: () => void;
   disabled?: boolean;
+  icon?: ReactNode;
+  distinctStyle?: string;
 }
 
-const AppButton = ({ bg, label, onPress, disabled }: ButtonProps) => {
+const AppButton = ({
+  distinctStyle,
+  label,
+  onPress,
+  disabled,
+  icon,
+}: ButtonProps) => {
   return (
     <TouchableOpacity
-      className={`${ui.button} ${bg}`}
+      className={`${ui.button} ${distinctStyle}`}
       style={shadows.bottomRight}
       onPress={onPress}
       disabled={disabled}
     >
       <Text className={ui.buttonLabel}>{label}</Text>
+      <View>{icon}</View>
     </TouchableOpacity>
   );
 };

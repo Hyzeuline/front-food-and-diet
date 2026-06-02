@@ -18,5 +18,11 @@
     "fieldRequired": "* Ce champ est requis",
     "impossibleToSignUp": "Impossible de créer votre compte, veuillez réessayer",
     "impossibleToLogin": "Impossible de vous connecter, veuillez réessayer"
+  },
+  "home": {
+    "helloUser": "Bonjour {{username}} !",
+    "myFoodDairy": "Mon journal alimentaire",
+    "menuMachine": "La machine à menus",
+    "myRecipes": "Mes recettes"
   }
 }

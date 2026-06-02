@@ -9,6 +9,7 @@ import {
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 import { colors } from "../constants/theme/colors";
+import AuthContextProvider from "../src/contexts/providers/AuthContextProvider";
 
 const queryClient = new QueryClient();
 
@@ -23,12 +24,14 @@ const RootLayout = () => {
   return (
     <SafeAreaProvider>
       <QueryClientProvider client={queryClient}>
-        <Stack
-          screenOptions={{
-            headerShown: false,
-            contentStyle: { backgroundColor: colors.background },
-          }}
-        />
+        <AuthContextProvider>
+          <Stack
+            screenOptions={{
+              headerShown: false,
+              contentStyle: { backgroundColor: colors.background },
+            }}
+          />
+        </AuthContextProvider>
       </QueryClientProvider>
     </SafeAreaProvider>
   );
