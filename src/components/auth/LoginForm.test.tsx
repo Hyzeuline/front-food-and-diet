@@ -146,14 +146,16 @@ describe("LoginForm - submitting form", () => {
 describe("LoginForm - navigate", () => {
   it("should navigate to /home after login success", async () => {
     mockMutate.mockImplementation((_data: unknown, options: unknown) => {
-      const { onSuccess } = options as { onSuccess?: () => void };
-      onSuccess?.();
+      const { onSuccess } = options as {
+        onSuccess?: (data: { token: string; username: string }) => void;
+      };
+      onSuccess?.({ token: "fake-token", username: "testuser" });
     });
     const { getByText, getByPlaceholderText } = renderForm();
     fillForm(getByPlaceholderText);
     fireEvent.press(getByText("authentification.login"));
     await waitFor(() => {
-      expect(router.navigate).toHaveBeenCalledWith("/home");
+      expect(router.navigate).toHaveBeenCalledWith("/home/home");
     });
   });
 
