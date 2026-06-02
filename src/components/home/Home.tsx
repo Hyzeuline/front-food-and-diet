@@ -14,10 +14,11 @@ import { ui } from "../../../constants/theme/styles";
 export const Home = () => {
   const { t } = useTranslation();
   const { username, logout } = useContext(AuthContext);
+
   return (
     <>
       <View className={ui.headerButton}>
-        <TouchableOpacity>
+        <TouchableOpacity onPress={() => router.navigate("/user/profil")}>
           <Ionicons name="person-circle-outline" size={40} color="black" />
         </TouchableOpacity>
         <TouchableOpacity onPress={logout}>
@@ -29,24 +30,21 @@ export const Home = () => {
           {t("home.helloUser", { username: username })}
         </Text>
         <AppButton
-          bg="bg-buttonBgPurple"
-          size="w-80 h-40"
+          distinctStyle={`bg-buttonBgPurple ${ui.homePageButton}`}
           label={t("home.menuMachine")}
-          onPress={() => router.navigate("/menus")}
+          onPress={() => router.navigate("/user/menus")}
           icon={<FontAwesome5 name="cogs" size={50} color="white" />}
         />
         <AppButton
-          bg="bg-buttonBgGreen"
-          size="w-80 h-40"
+          distinctStyle={`bg-buttonBgGreen ${ui.homePageButton}`}
           label={t("home.myFoodDairy")}
-          onPress={() => router.navigate("/users/food-dairy")}
+          onPress={() => router.navigate("/user/food-dairy")}
           icon={<FontAwesome5 name="book" size={50} color="white" />}
         />
         <AppButton
-          bg="bg-buttonBgBlue"
-          size="w-80 h-40"
+          distinctStyle={`bg-buttonBgBlue ${ui.homePageButton}`}
           label={t("home.myRecipes")}
-          onPress={() => router.navigate("/users/recipes")}
+          onPress={() => router.navigate("/user/recipes")}
           icon={
             <MaterialCommunityIcons
               name="food-apple-outline"
