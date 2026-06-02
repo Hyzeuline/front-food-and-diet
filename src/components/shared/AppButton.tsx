@@ -3,25 +3,23 @@ import { shadows, ui } from "../../../constants/theme/styles";
 import { ReactNode } from "react";
 
 interface ButtonProps {
-  bg: string;
   label: string;
   onPress: () => void;
   disabled?: boolean;
   icon?: ReactNode;
-  size?: string;
+  distinctStyle?: string;
 }
 
 const AppButton = ({
-  bg,
+  distinctStyle,
   label,
   onPress,
   disabled,
   icon,
-  size,
 }: ButtonProps) => {
   return (
     <TouchableOpacity
-      className={`${ui.button} ${bg} ${size}`}
+      className={`${ui.button} ${distinctStyle}`}
       style={shadows.bottomRight}
       onPress={onPress}
       disabled={disabled}

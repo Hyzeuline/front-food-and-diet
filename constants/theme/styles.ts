@@ -13,6 +13,7 @@ export const ui = {
   inputAuth: "px-6 py-4 rounded-full bg-inputBg outline-none w-full",
   togglebutton: "absolute right-4 top-1/2 -translate-y-1/2",
   headerButton: "flex-row justify-between items-center",
+  homePageButton: "w-80 h-40 gap-4",
 };
 
 export const loader = {
