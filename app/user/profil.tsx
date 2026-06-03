@@ -1,10 +1,10 @@
-import { Text } from "react-native";
 import Screen from "../../src/components/shared/Screen";
+import { Profil } from "../../src/components/profil/Profil";
 
 const ProfilScreen = () => {
   return (
     <Screen>
-      <Text>ProfilScreen</Text>
+      <Profil />
     </Screen>
   );
 };
