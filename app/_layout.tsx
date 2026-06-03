@@ -10,6 +10,8 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 import { colors } from "../constants/theme/colors";
 import AuthContextProvider from "../src/contexts/providers/AuthContextProvider";
+import Toast from "react-native-toast-message";
+import { toastConfig } from "../src/components/shared/SnackBar";
 
 const queryClient = new QueryClient();
 
@@ -33,6 +35,7 @@ const RootLayout = () => {
           />
         </AuthContextProvider>
       </QueryClientProvider>
+      <Toast config={toastConfig} />
     </SafeAreaProvider>
   );
 };

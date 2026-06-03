@@ -43,9 +43,10 @@ const renderHome = (username = "testuser") =>
       value={{
         isAuthenticated: true,
         isLoading: false,
-        username,
+        user: { username, email: null, id: null },
         login: jest.fn(),
         logout: mockLogout,
+        updateUser: jest.fn(),
       }}
     >
       <Home />

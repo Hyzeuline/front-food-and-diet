@@ -6,7 +6,7 @@ export const ui = {
   h2: "text-2xl font-quicksand-bold text-textMain ml-6",
   h3: "text-xl font-quicksand-bold text-textMain",
   errorMessage: "text-textError ml-6",
-  containerButton: "justify-center items-center gap-[20px]",
+  containerButton: "justify-center items-center gap-5",
   button:
     "justify-center items-center rounded-[10px] border-2 border-black p-4 w-64",
   buttonLabel: "font-quicksand-bold text-textMain text-2xl text-center",
@@ -14,6 +14,16 @@ export const ui = {
   togglebutton: "absolute right-4 top-1/2 -translate-y-1/2",
   headerButton: "flex-row justify-between items-center",
   homePageButton: "w-80 h-40 gap-4",
+  updateButton: "bg-buttonBgBlue  w-[300px] h-[60px]",
+  deleteButton: "bg-buttonBgRed/20 border-textError  w-[300px] h-[60px]",
+  deleteLabelButton:
+    "text-textError text-2xl justify-center font-quicksand-bold text-center",
+  modal: "bg-white rounded-2xl p-6 gap-6",
+  containerModalButton: "flex-row justify-center items-center gap-5",
+  languageButton:
+    "flex-row items-center justify-between border border-gray-300 rounded-lg  px-4 h-11 gap-5 bg-inputBg",
+  dropDown:
+    "absolute top-12 left-0 w-full bg-white rounded-lg border border-gray-200 shadow-md z-10",
 };
 
 export const loader = {

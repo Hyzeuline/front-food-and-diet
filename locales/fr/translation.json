@@ -24,5 +24,19 @@
     "myFoodDairy": "Mon journal alimentaire",
     "menuMachine": "La machine à menus",
     "myRecipes": "Mes recettes"
+  },
+  "profil": {
+    "profilTitle": "Profil",
+    "updateProfil": "Modifier mes informations",
+    "deleteAccount": "Supprimer mon compte",
+    "languageTitle": "Langue",
+    "french": "Français",
+    "english": "English",
+    "confirmDeleteAccount": "Êtes-vous sûr(e) de vouloir supprimer votre compte ? Cette action est irréversible.",
+    "cancel": "Annuler",
+    "confirm": "Confirmer",
+    "impossibleToDeleteAccount": "Impossible de supprimer votre compte, veuillez réessayer",
+    "impossibleToUpdateProfil": "Impossible de mettre à jour votre profil, veuillez réessayer",
+    "successUpdateProfil": "Votre profil a été mis à jour !"
   }
 }

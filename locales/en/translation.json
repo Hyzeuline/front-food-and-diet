@@ -18,5 +18,25 @@
     "fieldRequired": "* This field is required",
     "impossibleToSignUp": "Unable to sign up, please try again",
     "impossibleToLogin": "Unable to sign in, please try again"
+  },
+  "home": {
+    "helloUser": "Hello {{username}} !",
+    "myFoodDairy": "My food diary",
+    "menuMachine": "Menu machine",
+    "myRecipes": "My recipes"
+  },
+  "profil": {
+    "profilTitle": "Profile",
+    "updateProfil": "Modify my informations",
+    "deleteAccount": "Delete my account",
+    "languageTitle": "Language",
+    "french": "Français",
+    "english": "English",
+    "confirmDeleteAccount": "Are you sure you want to delete your account ? This action is irreversible.",
+    "cancel": "Cancel",
+    "confirm": "Confirm",
+    "impossibleToDeleteAccount": "Unable to delete your account, please try again",
+    "impossibleToUpdateProfil": "Unable to update your profile, please try again",
+    "successUpdateProfil": "Your profile has been updated !"
   }
 }
