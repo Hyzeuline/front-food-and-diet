@@ -1,17 +1,27 @@
 import { createContext } from "react";
 
-type TAuthContext = {
+export type TAuthContext = {
   isAuthenticated: boolean;
   isLoading: boolean;
-  username: string | null;
+  user: {
+    username: string | null;
+    email: string | null;
+    id: string | null;
+  } | null;
   login: (token: string, username: string) => Promise<void>;
   logout: () => Promise<void>;
+  updateUser: (data: { username?: string; email?: string }) => void;
 };
 
 export const AuthContext = createContext<TAuthContext>({
   isAuthenticated: false,
   isLoading: true,
-  username: null,
+  user: {
+    username: null,
+    email: null,
+    id: null,
+  },
   login: async () => {},
   logout: async () => {},
+  updateUser: () => {},
 });

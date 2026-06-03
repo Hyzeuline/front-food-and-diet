@@ -9,47 +9,72 @@ type TTokenPayload = {
   username: string;
 };
 
+export type TAuthState = {
+  isAuthenticated: boolean;
+  isLoading: boolean;
+  user: {
+    id: string;
+    username: string;
+    email: string;
+  } | null;
+};
+
 type TProps = {
   children: ReactNode;
 };
 
 const AuthContextProvider = ({ children }: TProps) => {
-  const [isAuthenticated, setIsAuthenticated] = useState(false);
-  const [isLoading, setIsLoading] = useState(true);
-  const [username, setUsername] = useState<string | null>(null);
+  const [authState, setAuthState] = useState<TAuthState>({
+    isAuthenticated: false,
+    isLoading: true,
+    user: null,
+  });
 
   useEffect(() => {
     const loadToken = async () => {
       try {
         const token = await SecureStore.getItemAsync("token");
         if (token) {
-          const { username } = jwtDecode<TTokenPayload>(token);
-          setIsAuthenticated(true);
-          setUsername(username);
+          const { username, email, id } = jwtDecode<TTokenPayload>(token);
+          setAuthState({
+            isAuthenticated: true,
+            isLoading: false,
+            user: { id, username, email },
+          });
         }
+      } catch (error) {
+        await SecureStore.deleteItemAsync("token");
       } finally {
-        setIsLoading(false);
+        setAuthState(prev => ({ ...prev, isLoading: false }));
       }
     };
     loadToken();
   }, []);
 
-  const login = async (token: string, username: string) => {
+  const login = async (token: string) => {
+    const { id, username, email } = jwtDecode<TTokenPayload>(token);
     await SecureStore.setItemAsync("token", token);
-    setIsAuthenticated(true);
-    setUsername(username);
+    setAuthState({
+      isAuthenticated: true,
+      isLoading: false,
+      user: { id, username, email },
+    });
   };
 
   const logout = async () => {
     await SecureStore.deleteItemAsync("token");
-    setIsAuthenticated(false);
-    setUsername(null);
+    setAuthState({ isAuthenticated: false, isLoading: false, user: null });
+  };
+
+  const updateUser = (data: { username?: string; email?: string }) => {
+    setAuthState(prev => ({
+      ...prev,
+      user: prev.user ? { ...prev.user, ...data } : null,
+    }));
   };
 
   return (
-    <AuthContext.Provider
-      value={{ isAuthenticated, isLoading, username, login, logout }}
-    >
+    <AuthContext.Provider value={{ ...authState, login, logout, updateUser }}>
       {children}
     </AuthContext.Provider>
   );
