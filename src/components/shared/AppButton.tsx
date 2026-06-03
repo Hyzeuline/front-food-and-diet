@@ -8,11 +8,13 @@ interface ButtonProps {
   disabled?: boolean;
   icon?: ReactNode;
   distinctStyle?: string;
+  labelStyle?: string;
 }
 
 const AppButton = ({
   distinctStyle,
   label,
+  labelStyle,
   onPress,
   disabled,
   icon,
@@ -24,7 +26,7 @@ const AppButton = ({
       onPress={onPress}
       disabled={disabled}
     >
-      <Text className={ui.buttonLabel}>{label}</Text>
+      <Text className={labelStyle ?? ui.buttonLabel}>{label}</Text>
       <View>{icon}</View>
     </TouchableOpacity>
   );
