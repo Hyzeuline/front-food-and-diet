@@ -13,7 +13,7 @@ import { ui } from "../../../constants/theme/styles";
 
 export const Home = () => {
   const { t } = useTranslation();
-  const { username, logout } = useContext(AuthContext);
+  const { user, logout } = useContext(AuthContext);
 
   return (
     <>
@@ -27,7 +27,7 @@ export const Home = () => {
       </View>
       <View className={ui.container}>
         <Text className={ui.h1}>
-          {t("home.helloUser", { username: username })}
+          {t("home.helloUser", { username: user?.username })}
         </Text>
         <AppButton
           distinctStyle={`bg-buttonBgPurple ${ui.homePageButton}`}
