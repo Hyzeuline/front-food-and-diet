@@ -2,21 +2,22 @@ import { useMutation } from "@tanstack/react-query";
 import { api } from "../../../lib/axios";
 import { useTranslation } from "react-i18next";
 
-interface SignUpData {
+export interface TSignUpData {
   email: string;
   username: string;
   password: string;
+  confirmpassword?: string;
 }
 
-interface SignUpResponse {
+interface TSignUpResponse {
   message: string;
 }
 
 export const useSignUp = () => {
   const { t } = useTranslation();
 
-  return useMutation<SignUpResponse, Error, SignUpData>({
-    mutationFn: (data: SignUpData) =>
+  return useMutation<TSignUpResponse, Error, TSignUpData>({
+    mutationFn: (data: TSignUpData) =>
       api
         .post("/users/signup", data)
         .then(res => res.data)

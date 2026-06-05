@@ -4,18 +4,11 @@ import { router } from "expo-router";
 import { useTranslation } from "react-i18next";
 import { Controller, useForm } from "react-hook-form";
 import { ui, loader } from "../../../constants/theme/styles";
-import { useSignUp } from "../../hooks/auth/useSignUp";
+import { TSignUpData, useSignUp } from "../../hooks/auth/useSignUp";
 import { Feather } from "@expo/vector-icons";
 import LottieView from "lottie-react-native";
 import broccolisLoader from "../../../assets/loader/brocolis-loader.json";
 import { useToggle } from "../../hooks/auth/useToggle";
-
-type TSignUpData = {
-  email: string;
-  password: string;
-  username: string;
-  confirmpassword: string;
-};
 
 export const SignUpForm = () => {
   const { t } = useTranslation();
