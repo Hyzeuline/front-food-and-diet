@@ -81,7 +81,7 @@ describe("ResetPassword - display", () => {
     expect(getByText(t("authentification.resetPassword"))).toBeOnTheScreen();
     expect(getByPlaceholderText(t("authentification.password"))).toBeOnTheScreen();
     expect(getByPlaceholderText(t("authentification.confirmPassword"))).toBeOnTheScreen();
-    expect(getByText(t("authentification.forgotAction"))).toBeOnTheScreen();
+    expect(getByText(t("authentification.resetAction"))).toBeOnTheScreen();
   });
 
   it("should show loader when isPending", () => {
@@ -93,7 +93,7 @@ describe("ResetPassword - display", () => {
 describe("ResetPassword - validation", () => {
   it("should display required error when password is empty", async () => {
     const { getAllByText } = renderForm();
-    fireEvent.press(getAllByText(t("authentification.forgotAction"))[0]);
+    fireEvent.press(getAllByText(t("authentification.resetAction"))[0]);
     await waitFor(() => {
       expect(getAllByText(t("authentification.fieldRequired")).length).toBeGreaterThan(0);
     });
@@ -105,7 +105,7 @@ describe("ResetPassword - validation", () => {
       getByPlaceholderText(t("authentification.password")),
       "short",
     );
-    fireEvent.press(getByText(t("authentification.forgotAction")));
+    fireEvent.press(getByText(t("authentification.resetAction")));
     await waitFor(() => {
       expect(getByText(t("authentification.lengthPassword"))).toBeOnTheScreen();
     });
@@ -121,7 +121,7 @@ describe("ResetPassword - validation", () => {
       getByPlaceholderText(t("authentification.confirmPassword")),
       "differentPassword123",
     );
-    fireEvent.press(getByText(t("authentification.forgotAction")));
+    fireEvent.press(getByText(t("authentification.resetAction")));
     await waitFor(() => {
       expect(getByText(t("authentification.passwordMismatch"))).toBeOnTheScreen();
     });
@@ -150,7 +150,7 @@ describe("ResetPassword - submit", () => {
   it("should call mutate with password and token from params", async () => {
     const { getByText, getByPlaceholderText } = renderForm();
     fillForm(getByPlaceholderText);
-    fireEvent.press(getByText(t("authentification.forgotAction")));
+    fireEvent.press(getByText(t("authentification.resetAction")));
     await waitFor(() => {
       expect(mockMutate).toHaveBeenCalledWith(
         { newPassword: "validPassword123", token: "test-token" },
@@ -170,7 +170,7 @@ describe("ResetPassword - submit", () => {
     );
     const { getByText, getByPlaceholderText } = renderForm();
     fillForm(getByPlaceholderText);
-    fireEvent.press(getByText(t("authentification.forgotAction")));
+    fireEvent.press(getByText(t("authentification.resetAction")));
     await waitFor(() => {
       expect(mockShowResetSuccess).toHaveBeenCalled();
       expect(router.navigate).toHaveBeenCalledWith("/auth/login");
@@ -185,7 +185,7 @@ describe("ResetPassword - submit", () => {
     );
     const { getByText, getByPlaceholderText } = renderForm();
     fillForm(getByPlaceholderText);
-    fireEvent.press(getByText(t("authentification.forgotAction")));
+    fireEvent.press(getByText(t("authentification.resetAction")));
     await waitFor(() => {
       expect(mockShowResetError).toHaveBeenCalledWith(
         "authentification.errorResetPassword",
