@@ -4,14 +4,14 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { router } from "expo-router";
 
 import { beforeEach, describe, expect, it } from "@jest/globals";
-import { SignUpForm } from "./SignUpForm";
-import { useSignUp } from "../../hooks/auth/useSignUp";
+import { SignUpForm } from "../SignUpForm";
+import { useSignUp } from "../../../hooks/auth/useSignUp";
 
 const t = (key: string) => key;
 
 const mockMutate = jest.fn();
 
-jest.mock("../../hooks/auth/useSignUp", () => ({
+jest.mock("../../../hooks/auth/useSignUp", () => ({
   useSignUp: jest.fn(),
 }));
 

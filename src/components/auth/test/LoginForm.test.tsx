@@ -1,7 +1,7 @@
 import React from "react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { useLogin } from "../../hooks/auth/useLogin";
-import { LoginForm } from "./LoginForm";
+import { useLogin } from "../../../hooks/auth/useLogin";
+import { LoginForm } from "../LoginForm";
 import { fireEvent, render, waitFor } from "@testing-library/react-native";
 import { router } from "expo-router";
 
@@ -9,7 +9,7 @@ const t = (key: string) => key;
 
 const mockMutate = jest.fn();
 
-jest.mock("../../hooks/auth/useLogin", () => ({
+jest.mock("../../../hooks/auth/useLogin", () => ({
   useLogin: jest.fn(),
 }));
 

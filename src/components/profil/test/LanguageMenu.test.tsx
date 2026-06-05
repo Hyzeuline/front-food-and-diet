@@ -1,13 +1,13 @@
 import React from "react";
 import { render, fireEvent } from "@testing-library/react-native";
-import { LanguageMenu } from "./LanguageMenu";
-import { useLanguage } from "../../hooks/profil/useLanguage";
+import { LanguageMenu } from "../LanguageMenu";
+import { useLanguage } from "../../../hooks/profil/useLanguage";
 
 const t = (key: string) => key;
 
 const mockChangeLanguage = jest.fn();
 
-jest.mock("../../hooks/profil/useLanguage", () => ({
+jest.mock("../../../hooks/profil/useLanguage", () => ({
   useLanguage: jest.fn(),
 }));
 
