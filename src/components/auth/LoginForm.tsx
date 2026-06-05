@@ -103,12 +103,20 @@ export const LoginForm = () => {
           )}
           name="password"
         />
+
         {errors.password && (
           <Text className={ui.errorMessage}>{errors.password.message}</Text>
         )}
         {isError && <Text className={ui.errorMessage}>{error?.message}</Text>}
       </View>
       <View className={ui.containerButton}>
+        <TouchableOpacity
+          onPress={() => router.navigate("/auth/forgot-password")}
+        >
+          <Text className={ui.buttonLabel}>
+            {t("authentification.forgotPassword")}
+          </Text>
+        </TouchableOpacity>
         <AppButton
           distinctStyle="bg-buttonBgGreen"
           label={t("authentification.login")}
