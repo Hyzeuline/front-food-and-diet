@@ -1,7 +1,7 @@
 {
   "expo": {
-    "name": "front-food-and-diet",
-    "slug": "front-food-and-diet",
+    "name": "food-and-diet",
+    "slug": "food-and-diet",
     "scheme": "food-and-diet",
     "version": "1.0.0",
     "orientation": "portrait",
