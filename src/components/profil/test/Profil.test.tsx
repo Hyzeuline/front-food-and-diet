@@ -1,10 +1,10 @@
 import React from "react";
 import { render, fireEvent, waitFor } from "@testing-library/react-native";
-import { AuthContext } from "../../contexts/AuthContext";
-import { useUpdate } from "../../hooks/profil/useUpdateProfil";
-import { useDelete } from "../../hooks/profil/useDeleteAccount";
-import { useSnackBarProfil } from "../../hooks/profil/useSnackBarProfil";
-import { Profil } from "./Profil";
+import { AuthContext } from "../../../contexts/AuthContext";
+import { useUpdate } from "../../../hooks/profil/useUpdateProfil";
+import { useDelete } from "../../../hooks/profil/useDeleteAccount";
+import { useSnackBarProfil } from "../../../hooks/profil/useSnackBarProfil";
+import { Profil } from "../Profil";
 
 const t = (key: string) => key;
 
@@ -16,15 +16,15 @@ const mockShowDeleteError = jest.fn();
 const mockLogout = jest.fn();
 const mockUpdateUser = jest.fn();
 
-jest.mock("../../hooks/profil/useUpdateProfil", () => ({
+jest.mock("../../../hooks/profil/useUpdateProfil", () => ({
   useUpdate: jest.fn(),
 }));
 
-jest.mock("../../hooks/profil/useDeleteAccount", () => ({
+jest.mock("../../../hooks/profil/useDeleteAccount", () => ({
   useDelete: jest.fn(),
 }));
 
-jest.mock("../../hooks/profil/useSnackBarProfil", () => ({
+jest.mock("../../../hooks/profil/useSnackBarProfil", () => ({
   useSnackBarProfil: jest.fn(),
 }));
 
@@ -36,7 +36,7 @@ jest.mock("react-i18next", () => ({
   useTranslation: () => ({ t: (key: string) => key }),
 }));
 
-jest.mock("../../hooks/profil/useLanguage", () => ({
+jest.mock("../../../hooks/profil/useLanguage", () => ({
   useLanguage: jest.fn().mockReturnValue({
     currentLanguage: "fr",
     changeLanguage: jest.fn(),
