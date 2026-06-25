@@ -20,10 +20,12 @@ export const ui = {
     "text-textError text-2xl justify-center font-quicksand-bold text-center",
   modal: "bg-white rounded-2xl p-6 gap-6",
   containerModalButton: "flex-row justify-center items-center gap-5",
+  filterSection: "self-stretch gap-3",
+  filterLabel: "text-2xl font-quicksand-bold text-textMain",
   languageButton:
-    "flex-row items-center justify-between border border-gray-300 rounded-lg  px-4 h-11 gap-5 bg-inputBg",
+    "flex-row items-center justify-between border-2 border-black rounded-lg px-4 h-14 gap-5 bg-inputBg w-full",
   dropDown:
-    "absolute top-12 left-0 w-full bg-white rounded-lg border border-gray-200 shadow-md z-10",
+    "absolute top-14 left-0 w-full bg-white rounded-lg border border-gray-200 shadow-md z-10",
 };
 
 export const loader = {
