@@ -12,4 +12,5 @@ export const colors = {
   textError: "#E80404",
   textSuccess: "#05B222",
   textAnalyse: "#FFFFFF",
+  iconSecondary: "#555555",
 } as const;
