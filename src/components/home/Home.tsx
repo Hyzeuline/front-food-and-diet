@@ -18,7 +18,7 @@ export const Home = () => {
   return (
     <>
       <View className={ui.headerButton}>
-        <TouchableOpacity onPress={() => router.navigate("/user/profil")}>
+        <TouchableOpacity onPress={() => router.navigate("/profil")}>
           <Ionicons name="person-circle-outline" size={40} color="black" />
         </TouchableOpacity>
         <TouchableOpacity onPress={logout}>
@@ -32,8 +32,10 @@ export const Home = () => {
         <AppButton
           distinctStyle={`bg-buttonBgPurple ${ui.homePageButton}`}
           label={t("home.menuMachine")}
-          onPress={() => router.navigate("/user/menus")}
-          icon={<FontAwesome5 name="cogs" size={50} color="white" />}
+          onPress={() => router.navigate("/menu")}
+          icon={
+            <MaterialCommunityIcons name="chef-hat" size={60} color="white" />
+          }
         />
         <AppButton
           distinctStyle={`bg-buttonBgGreen ${ui.homePageButton}`}

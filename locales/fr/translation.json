@@ -1,7 +1,7 @@
 {
   "authentification": {
-    "welcome": "Bienvenue sur l'application Diet Meal",
-    "appName": "Bienvenue sur Diet Meal, votre assistant nutrition personnalisé",
+    "welcome": "Bienvenue sur l'application Food&diet",
+    "appName": "Bienvenue sur Food&diet, votre assistant nutrition personnalisé",
     "login": "Me connecter",
     "signup": "Créer mon compte",
     "username": "Nom d'utilisateur",
@@ -32,7 +32,12 @@
     "helloUser": "Bonjour {{username}} !",
     "myFoodDairy": "Mon journal alimentaire",
     "menuMachine": "La machine à menus",
-    "myRecipes": "Mes recettes"
+    "myRecipes": "Mes recettes",
+    "menus": "Menus",
+    "diary": "Journal",
+    "recipes": "Recettes",
+    "profil": "Profil",
+    "home": "Accueil"
   },
   "profil": {
     "profilTitle": "Profil",
@@ -47,5 +52,28 @@
     "impossibleToDeleteAccount": "Impossible de supprimer votre compte, veuillez réessayer",
     "impossibleToUpdateProfil": "Impossible de mettre à jour votre profil, veuillez réessayer",
     "successUpdateProfil": "Votre profil a été mis à jour !"
+  },
+  "menus": {
+    "enterFilters": "Veuillez renseigner vos préférences",
+    "dietLabel": "Régime alimentaire",
+    "vegetarian": "Végétarien",
+    "omnivore": "Omnivore",
+    "allergiesLabel": "Allergies",
+    "none": "Aucune",
+    "gluten": "Gluten",
+    "milk": "Lait",
+    "eggs": "Oeufs",
+    "peanuts": "Arachides",
+    "tree_nuts": "Fruits à coque",
+    "fish": "Poisson",
+    "molluscs": "Mollusques",
+    "soy": "Soja",
+    "sesame": "Sésame",
+    "lupin": "Lupin",
+    "crustaceans": "Crustacés",
+    "mustard": "Moutarde",
+    "celery": "Céleri",
+    "sulfites": "Sulfites",
+    "generate": "Générer"
   }
 }

@@ -5,10 +5,12 @@ export const colors = {
   buttonBgPurple: "#D3AEC8",
   buttonBgRed: "#F41F1F",
   buttonBgBlue: "#A2C8C8",
+  buttonBgWhite: "#FFFFFF",
   labelBgSuccess: "#D7F7DA",
   labelBgError: "#FFC1C1",
   textMain: "#000000",
   textError: "#E80404",
   textSuccess: "#05B222",
   textAnalyse: "#FFFFFF",
+  iconSecondary: "#555555",
 } as const;
