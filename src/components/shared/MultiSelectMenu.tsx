@@ -12,12 +12,19 @@ interface MultiSelectMenuProps {
   onClear?: () => void;
 }
 
-export const MultiSelectMenu = ({ label, emptyLabel, items, values, onChange, onClear }: MultiSelectMenuProps) => {
+export const MultiSelectMenu = ({
+  label,
+  emptyLabel,
+  items,
+  values,
+  onChange,
+  onClear,
+}: MultiSelectMenuProps) => {
   const [open, setOpen] = useState(false);
 
   const toggle = (val: string) => {
     if (values.includes(val)) {
-      onChange(values.filter((v) => v !== val));
+      onChange(values.filter(v => v !== val));
     } else {
       onChange([...values, val]);
     }
@@ -27,17 +34,14 @@ export const MultiSelectMenu = ({ label, emptyLabel, items, values, onChange, on
     values.length === 0
       ? (emptyLabel ?? label)
       : values.length === 1
-      ? items.find((item) => item.value === values[0])?.label ?? label
-      : label;
+        ? (items.find(item => item.value === values[0])?.label ?? label)
+        : label;
 
   return (
     <View className={ui.filterSection}>
       <Text className={ui.h2}>{label}</Text>
       <View>
-        <Pressable
-          onPress={() => setOpen(!open)}
-          className={ui.languageButton}
-        >
+        <Pressable onPress={() => setOpen(!open)} className={ui.languageButton}>
           <Text className={`${ui.h3} flex-1`}>{buttonLabel}</Text>
           {values.length >= 1 && (
             <View className="flex-row items-center gap-2 mr-2">
@@ -46,7 +50,7 @@ export const MultiSelectMenu = ({ label, emptyLabel, items, values, onChange, on
                   {values.length}
                 </Text>
               </View>
-              <Pressable onPress={() => onClear ? onClear() : onChange([])}>
+              <Pressable onPress={() => (onClear ? onClear() : onChange([]))}>
                 <Ionicons name="close-circle" size={22} color="black" />
               </Pressable>
             </View>
@@ -60,16 +64,18 @@ export const MultiSelectMenu = ({ label, emptyLabel, items, values, onChange, on
         {open && (
           <View className={`${ui.dropDown} max-h-52`}>
             <ScrollView nestedScrollEnabled>
-              {items.map((item) => {
+              {items.map(item => {
                 const selected = values.includes(item.value);
                 return (
                   <Pressable
                     key={item.value}
                     onPress={() => toggle(item.value)}
-                    className={`flex-row items-center gap-3 px-4 py-3 ${selected ? "bg-buttonBgGreen" : "bg-white"}`}
+                    className={`flex-row items-center gap-3 px-4 py-3 ${selected ? "bg-buttonBgGreen" : "bg-buttonBgWhite"}`}
                   >
                     {item.icon && <View>{item.icon}</View>}
-                    <Text className={`${ui.h3} flex-1 ${selected ? "text-white" : ""}`}>
+                    <Text
+                      className={`${ui.h3} flex-1 ${selected ? "text-white" : ""}`}
+                    >
                       {item.label}
                     </Text>
                     {selected && (

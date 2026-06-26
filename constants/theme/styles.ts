@@ -14,8 +14,10 @@ export const ui = {
   togglebutton: "absolute right-4 top-1/2 -translate-y-1/2",
   headerButton: "flex-row justify-between items-center",
   homePageButton: "w-80 h-40 gap-4",
-  updateButton: "bg-buttonBgBlue  w-[300px] h-[60px]",
-  deleteButton: "bg-buttonBgRed/20 border-textError  w-[300px] h-[60px]",
+  updateButton: "bg-buttonBgBlue w-full h-[60px]",
+  deleteButton: "bg-buttonBgRed/20 border-textError w-full h-[60px]",
+  profilWrapper: "gap-[30px]",
+  profilContent: "gap-[50px]",
   deleteLabelButton:
     "text-textError text-2xl justify-center font-quicksand-bold text-center",
   modal: "bg-white rounded-2xl p-6 gap-6",

@@ -1,4 +1,3 @@
-import React from "react";
 import { render, fireEvent } from "@testing-library/react-native";
 import { LanguageMenu } from "../LanguageMenu";
 import { useLanguage } from "../../../hooks/profil/useLanguage";
@@ -11,19 +10,8 @@ jest.mock("../../../hooks/profil/useLanguage", () => ({
   useLanguage: jest.fn(),
 }));
 
-jest.mock("react-i18next", () => ({
-  useTranslation: () => ({ t: (key: string) => key }),
-}));
-
-jest.mock("@expo/vector-icons", () => {
-  // eslint-disable-next-line @typescript-eslint/no-require-imports
-  const { Text } = require("react-native");
-  return {
-    Ionicons: ({ name }: { name: string }) => (
-      <Text testID={`icon-${name}`}>{name}</Text>
-    ),
-  };
-});
+jest.mock("react-i18next");
+jest.mock("@expo/vector-icons");
 
 beforeEach(() => {
   jest.clearAllMocks();

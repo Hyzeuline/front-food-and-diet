@@ -8,7 +8,7 @@ export type TAuthContext = {
     email: string | null;
     id: string | null;
   } | null;
-  login: (token: string, username: string) => Promise<void>;
+  login: (token: string) => Promise<void>;
   logout: () => Promise<void>;
   updateUser: (data: { username?: string; email?: string }) => void;
 };

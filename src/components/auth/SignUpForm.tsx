@@ -1,21 +1,18 @@
-import { Text, View, TextInput, TouchableOpacity } from "react-native";
+import { Text, TextInput, TouchableOpacity, View } from "react-native";
 import AppButton from "../shared/AppButton";
 import { router } from "expo-router";
 import { useTranslation } from "react-i18next";
 import { Controller, useForm } from "react-hook-form";
-import { ui, loader } from "../../../constants/theme/styles";
-import { TSignUpData, useSignUp } from "../../hooks/auth/useSignUp";
-import { Feather } from "@expo/vector-icons";
-import LottieView from "lottie-react-native";
-import broccolisLoader from "../../../assets/loader/brocolis-loader.json";
-import { useToggle } from "../../hooks/auth/useToggle";
+import { ui } from "../../../constants/theme/styles";
+import { TSignUpFormData, useSignUp } from "../../hooks/auth/useSignUp";
+import { EMAIL_REGEX } from "../../utils/validators";
+import PasswordInput from "../shared/PasswordInput";
+import LoadingScreen from "../shared/LoadingScreen";
 
 export const SignUpForm = () => {
   const { t } = useTranslation();
 
   const { mutate, isPending, isError, error } = useSignUp();
-  const [showPassword, toggleShowPassword] = useToggle(false);
-  const [showConfirmPassword, toggleShowConfirmPassword] = useToggle(false);
 
   const {
     control,
@@ -31,7 +28,7 @@ export const SignUpForm = () => {
     },
   });
 
-  const onSignUp = (data: TSignUpData) => {
+  const onSignUp = (data: TSignUpFormData) => {
     mutate(
       { email: data.email, username: data.username, password: data.password },
       {
@@ -40,13 +37,7 @@ export const SignUpForm = () => {
     );
   };
 
-  if (isPending) {
-    return (
-      <View className={ui.container}>
-        <LottieView source={broccolisLoader} autoPlay loop style={loader} />
-      </View>
-    );
-  }
+  if (isPending) return <LoadingScreen />;
 
   return (
     <View className={ui.container}>
@@ -79,7 +70,7 @@ export const SignUpForm = () => {
           rules={{
             required: t("authentification.fieldRequired"),
             pattern: {
-              value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
+              value: EMAIL_REGEX,
               message: t("authentification.invalidEmail"),
             },
           }}
@@ -110,23 +101,12 @@ export const SignUpForm = () => {
             },
           }}
           render={({ field: { onChange, onBlur, value } }) => (
-            <View className="self-stretch">
-              <TextInput
-                className={`${ui.inputAuth} ${ui.h3}`}
-                placeholder={t("authentification.password")}
-                value={value}
-                onChangeText={onChange}
-                onBlur={onBlur}
-                secureTextEntry={!showPassword}
-                textContentType="oneTimeCode"
-              />
-              <TouchableOpacity
-                className={ui.togglebutton}
-                onPress={toggleShowPassword}
-              >
-                <Feather name={showPassword ? "eye-off" : "eye"} size={20} />
-              </TouchableOpacity>
-            </View>
+            <PasswordInput
+              placeholder={t("authentification.password")}
+              value={value}
+              onChangeText={onChange}
+              onBlur={onBlur}
+            />
           )}
           name="password"
         />
@@ -147,26 +127,12 @@ export const SignUpForm = () => {
             },
           }}
           render={({ field: { onChange, onBlur, value } }) => (
-            <View className="self-stretch">
-              <TextInput
-                className={`${ui.inputAuth} ${ui.h3}`}
-                placeholder={t("authentification.confirmPassword")}
-                value={value}
-                onChangeText={onChange}
-                onBlur={onBlur}
-                secureTextEntry={!showConfirmPassword}
-                textContentType="oneTimeCode"
-              />
-              <TouchableOpacity
-                className={ui.togglebutton}
-                onPress={toggleShowConfirmPassword}
-              >
-                <Feather
-                  name={showConfirmPassword ? "eye-off" : "eye"}
-                  size={20}
-                />
-              </TouchableOpacity>
-            </View>
+            <PasswordInput
+              placeholder={t("authentification.confirmPassword")}
+              value={value}
+              onChangeText={onChange}
+              onBlur={onBlur}
+            />
           )}
           name="confirmpassword"
         />

@@ -2,19 +2,17 @@ import { Text, TextInput, TouchableOpacity, View } from "react-native";
 import AppButton from "../shared/AppButton";
 import { router } from "expo-router";
 import { useTranslation } from "react-i18next";
-import { ui, loader } from "../../../constants/theme/styles";
-import LottieView from "lottie-react-native";
-import broccolisLoader from "../../../assets/loader/brocolis-loader.json";
-import { useToggle } from "../../hooks/auth/useToggle";
+import { ui } from "../../../constants/theme/styles";
 import { TLoginData, useLogin } from "../../hooks/auth/useLogin";
+import { EMAIL_REGEX } from "../../utils/validators";
+import LoadingScreen from "../shared/LoadingScreen";
 import { Controller, useForm } from "react-hook-form";
-import { Feather } from "@expo/vector-icons";
 import { AuthContext } from "../../contexts/AuthContext";
 import { useContext } from "react";
+import PasswordInput from "../shared/PasswordInput";
 
 export const LoginForm = () => {
   const { t } = useTranslation();
-  const [showPassword, toggleShowPassword] = useToggle(false);
   const { login } = useContext(AuthContext);
   const { mutate, isPending, isError, error } = useLogin();
 
@@ -32,19 +30,13 @@ export const LoginForm = () => {
   const onLogin = (data: TLoginData) => {
     mutate(data, {
       onSuccess: async ({ token, username }) => {
-        await login(token, username);
+        await login(token);
         router.navigate("/home");
       },
     });
   };
 
-  if (isPending) {
-    return (
-      <View className={ui.container}>
-        <LottieView source={broccolisLoader} autoPlay loop style={loader} />
-      </View>
-    );
-  }
+  if (isPending) return <LoadingScreen />;
 
   return (
     <View className={ui.container}>
@@ -56,7 +48,7 @@ export const LoginForm = () => {
           rules={{
             required: t("authentification.fieldRequired"),
             pattern: {
-              value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
+              value: EMAIL_REGEX,
               message: t("authentification.invalidEmail"),
             },
           }}
@@ -83,23 +75,12 @@ export const LoginForm = () => {
             required: t("authentification.fieldRequired"),
           }}
           render={({ field: { onChange, onBlur, value } }) => (
-            <View className="self-stretch">
-              <TextInput
-                className={`${ui.inputAuth} ${ui.h3}`}
-                placeholder={t("authentification.password")}
-                value={value}
-                onChangeText={onChange}
-                onBlur={onBlur}
-                secureTextEntry={!showPassword}
-                textContentType="oneTimeCode"
-              />
-              <TouchableOpacity
-                className={ui.togglebutton}
-                onPress={toggleShowPassword}
-              >
-                <Feather name={showPassword ? "eye-off" : "eye"} size={20} />
-              </TouchableOpacity>
-            </View>
+            <PasswordInput
+              placeholder={t("authentification.password")}
+              value={value}
+              onChangeText={onChange}
+              onBlur={onBlur}
+            />
           )}
           name="password"
         />

@@ -1,4 +1,3 @@
-import React from "react";
 import { render, fireEvent, waitFor } from "@testing-library/react-native";
 import { router } from "expo-router";
 import { ResetPassword } from "../ResetPassword";
@@ -24,19 +23,8 @@ jest.mock("expo-router", () => ({
   useLocalSearchParams: jest.fn().mockReturnValue({ token: "test-token" }),
 }));
 
-jest.mock("react-i18next", () => ({
-  useTranslation: () => ({ t: (key: string) => key }),
-}));
-
-jest.mock("@expo/vector-icons", () => {
-  // eslint-disable-next-line @typescript-eslint/no-require-imports
-  const { Text } = require("react-native");
-  return {
-    Feather: ({ name }: { name: string }) => (
-      <Text testID={`icon-${name}`}>{name}</Text>
-    ),
-  };
-});
+jest.mock("react-i18next");
+jest.mock("@expo/vector-icons");
 
 jest.mock("lottie-react-native", () => {
   // eslint-disable-next-line @typescript-eslint/no-require-imports

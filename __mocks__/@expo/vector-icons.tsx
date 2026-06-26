@@ -1,0 +1,14 @@
+import React from "react";
+import { Text } from "react-native";
+
+const mockIcon = ({ name }: { name: string }) => (
+  <Text testID={`icon-${name}`}>{name}</Text>
+);
+
+module.exports = {
+  Feather: mockIcon,
+  FontAwesome5: mockIcon,
+  FontAwesome6: mockIcon,
+  Ionicons: mockIcon,
+  MaterialCommunityIcons: mockIcon,
+};

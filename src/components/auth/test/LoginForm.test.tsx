@@ -1,4 +1,4 @@
-import React from "react";
+import type { ReactNode } from "react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { useLogin } from "../../../hooks/auth/useLogin";
 import { LoginForm } from "../LoginForm";
@@ -18,21 +18,13 @@ jest.mock("expo-router", () => ({
   useRouter: () => ({ navigate: jest.fn() }),
 }));
 
-jest.mock("@expo/vector-icons", () => {
-  // eslint-disable-next-line @typescript-eslint/no-require-imports
-  const { Text } = require("react-native");
-  return {
-    Feather: ({ name }: { name: string }) => (
-      <Text testID={`icon-${name}`}>{name}</Text>
-    ),
-  };
-});
+jest.mock("@expo/vector-icons");
 
 const createWrapper = () => {
   const queryClient = new QueryClient({
     defaultOptions: { mutations: { retry: false } },
   });
-  return ({ children }: { children: React.ReactNode }) => (
+  return ({ children }: { children: ReactNode }) => (
     <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>
   );
 };
@@ -94,7 +86,7 @@ describe("LoginForm - fileds validation", () => {
     );
     fireEvent.press(getByText(t("authentification.login")));
     await waitFor(() => {
-      expect(getByText(t("authentification.invalidEmail")));
+      expect(getByText(t("authentification.invalidEmail"))).toBeOnTheScreen();
     });
   });
 });

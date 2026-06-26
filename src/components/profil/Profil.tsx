@@ -10,6 +10,7 @@ import { LanguageMenu } from "./LanguageMenu";
 import { DeleteAccountModal } from "./DeleteAccountModal";
 
 import { useProfilActions } from "../../hooks/profil/useProfilActions";
+import { EMAIL_REGEX } from "../../utils/validators";
 
 export const Profil = () => {
   const { t } = useTranslation();
@@ -33,9 +34,9 @@ export const Profil = () => {
   });
 
   return (
-    <View className="gap-[30px]">
+    <View className={ui.profilWrapper}>
       <BackButton />
-      <View className="gap-[50px]">
+      <View className={ui.profilContent}>
         <View className={ui.container}>
           <Ionicons name="person-circle-outline" size={70} color="black" />
           <Text className={ui.h1}>{t("profil.profilTitle")}</Text>
@@ -62,13 +63,13 @@ export const Profil = () => {
           {errors.username && (
             <Text className={ui.errorMessage}>{errors.username.message}</Text>
           )}
-          <Text className={ui.h2}>{t("authentification.email")}</Text>
+          <Text className={`${ui.h2} ml-6`}>{t("authentification.email")}</Text>
           <Controller
             control={control}
             rules={{
               required: t("authentification.fieldRequired"),
               pattern: {
-                value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
+                value: EMAIL_REGEX,
                 message: t("authentification.invalidEmail"),
               },
             }}

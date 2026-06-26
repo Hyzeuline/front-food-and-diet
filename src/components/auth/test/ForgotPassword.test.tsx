@@ -1,4 +1,3 @@
-import React from "react";
 import { render, fireEvent, waitFor } from "@testing-library/react-native";
 import { router } from "expo-router";
 import { ForgotPassword } from "../ForgotPassword";
@@ -23,9 +22,7 @@ jest.mock("expo-router", () => ({
   router: { navigate: jest.fn() },
 }));
 
-jest.mock("react-i18next", () => ({
-  useTranslation: () => ({ t: (key: string) => key }),
-}));
+jest.mock("react-i18next");
 
 jest.mock("lottie-react-native", () => {
   // eslint-disable-next-line @typescript-eslint/no-require-imports

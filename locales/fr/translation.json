@@ -23,7 +23,6 @@
     "logout": "Se déconnecter",
     "redirectSignup": "Pas encore de compte ? Inscris-toi !",
     "redirectSignin": "Déjà un compte ? Connecte-toi !",
-    "helloUser": "Bonjour {{username}}!",
     "fieldRequired": "* Ce champ est requis",
     "impossibleToSignUp": "Impossible de créer votre compte, veuillez réessayer",
     "impossibleToLogin": "Impossible de vous connecter, veuillez réessayer"
@@ -74,6 +73,7 @@
     "mustard": "Moutarde",
     "celery": "Céleri",
     "sulfites": "Sulfites",
-    "generate": "Générer"
+    "generate": "Générer",
+    "loadPreferencesError": "Impossible de charger vos préférences alimentaires"
   }
 }

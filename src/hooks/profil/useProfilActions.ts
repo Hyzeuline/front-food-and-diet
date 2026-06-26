@@ -17,8 +17,9 @@ export const useProfilActions = () => {
   const { showSuccess, showUpdateError, showDeleteError } = useSnackBarProfil();
 
   const onUpdate = (data: Omit<TUpdateData, "id">) => {
+    if (!user?.id) return;
     mutateUpdate(
-      { ...data, id: user!.id! },
+      { ...data, id: user.id },
       {
         onSuccess: () => {
           updateUser(data);
@@ -30,8 +31,9 @@ export const useProfilActions = () => {
   };
 
   const onConfirmDelete = () => {
+    if (!user?.id) return;
     mutateDelete(
-      { id: user!.id! },
+      { id: user.id },
       {
         onSuccess: () => logout(),
         onError: error => {
