@@ -3,11 +3,10 @@ import AppButton from "../shared/AppButton";
 import { router } from "expo-router";
 import { useTranslation } from "react-i18next";
 import { Controller, useForm } from "react-hook-form";
-import { ui, loader } from "../../../constants/theme/styles";
+import { ui } from "../../../constants/theme/styles";
 import { TSignUpData, useSignUp } from "../../hooks/auth/useSignUp";
-import LottieView from "lottie-react-native";
-import broccolisLoader from "../../../assets/loader/brocolis-loader.json";
 import PasswordInput from "../shared/PasswordInput";
+import LoadingScreen from "../shared/LoadingScreen";
 
 export const SignUpForm = () => {
   const { t } = useTranslation();
@@ -37,13 +36,7 @@ export const SignUpForm = () => {
     );
   };
 
-  if (isPending) {
-    return (
-      <View className={ui.container}>
-        <LottieView source={broccolisLoader} autoPlay loop style={loader} />
-      </View>
-    );
-  }
+  if (isPending) return <LoadingScreen />;
 
   return (
     <View className={ui.container}>

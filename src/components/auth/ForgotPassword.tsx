@@ -1,6 +1,6 @@
 import { Controller, useForm } from "react-hook-form";
 import { Text, TextInput, View } from "react-native";
-import { loader, ui } from "../../../constants/theme/styles";
+import { ui } from "../../../constants/theme/styles";
 import { useTranslation } from "react-i18next";
 import AppButton from "../shared/AppButton";
 import {
@@ -8,9 +8,8 @@ import {
   useForgotPassword,
 } from "../../hooks/auth/useForgotPassword";
 import { router } from "expo-router";
-import LottieView from "lottie-react-native";
-import broccolisLoader from "../../../assets/loader/brocolis-loader.json";
 import { useSnackBarAuth } from "../../hooks/auth/useSnackBarAuth";
+import LoadingScreen from "../shared/LoadingScreen";
 
 export const ForgotPassword = () => {
   const { t } = useTranslation();
@@ -39,13 +38,7 @@ export const ForgotPassword = () => {
     );
   };
 
-  if (isPending) {
-    return (
-      <View className={ui.container}>
-        <LottieView source={broccolisLoader} autoPlay loop style={loader} />
-      </View>
-    );
-  }
+  if (isPending) return <LoadingScreen />;
 
   return (
     <View className={ui.container}>

@@ -1,14 +1,13 @@
 import { Controller, useForm } from "react-hook-form";
 import { Text, View } from "react-native";
-import { loader, ui } from "../../../constants/theme/styles";
+import { ui } from "../../../constants/theme/styles";
 import { useTranslation } from "react-i18next";
 import AppButton from "../shared/AppButton";
 import { router, useLocalSearchParams } from "expo-router";
-import LottieView from "lottie-react-native";
-import broccolisLoader from "../../../assets/loader/brocolis-loader.json";
 import { useSnackBarAuth } from "../../hooks/auth/useSnackBarAuth";
 import { useResetPassword } from "../../hooks/auth/useResetPassword";
 import PasswordInput from "../shared/PasswordInput";
+import LoadingScreen from "../shared/LoadingScreen";
 
 export const ResetPassword = () => {
   const { t } = useTranslation();
@@ -41,13 +40,7 @@ export const ResetPassword = () => {
     );
   };
 
-  if (isPending) {
-    return (
-      <View className={ui.container}>
-        <LottieView source={broccolisLoader} autoPlay loop style={loader} />
-      </View>
-    );
-  }
+  if (isPending) return <LoadingScreen />;
 
   return (
     <View className={ui.container}>
