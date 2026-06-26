@@ -1,5 +1,5 @@
 import { Controller, useForm } from "react-hook-form";
-import { Text, TextInput, TouchableOpacity, View } from "react-native";
+import { Text, View } from "react-native";
 import { loader, ui } from "../../../constants/theme/styles";
 import { useTranslation } from "react-i18next";
 import AppButton from "../shared/AppButton";
@@ -7,15 +7,12 @@ import { router, useLocalSearchParams } from "expo-router";
 import LottieView from "lottie-react-native";
 import broccolisLoader from "../../../assets/loader/brocolis-loader.json";
 import { useSnackBarAuth } from "../../hooks/auth/useSnackBarAuth";
-import { Feather } from "@expo/vector-icons";
 import { useResetPassword } from "../../hooks/auth/useResetPassword";
-import { useToggle } from "../../hooks/shared/useToggle";
+import PasswordInput from "../shared/PasswordInput";
 
 export const ResetPassword = () => {
   const { t } = useTranslation();
   const { token } = useLocalSearchParams<{ token: string }>();
-  const [showPassword, toggleShowPassword] = useToggle(false);
-  const [showConfirmPassword, toggleShowConfirmPassword] = useToggle(false);
 
   const { mutate, isPending } = useResetPassword();
   const {
@@ -67,23 +64,12 @@ export const ResetPassword = () => {
             },
           }}
           render={({ field: { onChange, onBlur, value } }) => (
-            <View className="self-stretch">
-              <TextInput
-                className={`${ui.inputAuth} ${ui.h3}`}
-                placeholder={t("authentification.password")}
-                value={value}
-                onChangeText={onChange}
-                onBlur={onBlur}
-                secureTextEntry={!showPassword}
-                textContentType="oneTimeCode"
-              />
-              <TouchableOpacity
-                className={ui.togglebutton}
-                onPress={toggleShowPassword}
-              >
-                <Feather name={showPassword ? "eye-off" : "eye"} size={20} />
-              </TouchableOpacity>
-            </View>
+            <PasswordInput
+              placeholder={t("authentification.password")}
+              value={value}
+              onChangeText={onChange}
+              onBlur={onBlur}
+            />
           )}
           name="password"
         />
@@ -104,26 +90,12 @@ export const ResetPassword = () => {
             },
           }}
           render={({ field: { onChange, onBlur, value } }) => (
-            <View className="self-stretch">
-              <TextInput
-                className={`${ui.inputAuth} ${ui.h3}`}
-                placeholder={t("authentification.confirmPassword")}
-                value={value}
-                onChangeText={onChange}
-                onBlur={onBlur}
-                secureTextEntry={!showConfirmPassword}
-                textContentType="oneTimeCode"
-              />
-              <TouchableOpacity
-                className={ui.togglebutton}
-                onPress={toggleShowConfirmPassword}
-              >
-                <Feather
-                  name={showConfirmPassword ? "eye-off" : "eye"}
-                  size={20}
-                />
-              </TouchableOpacity>
-            </View>
+            <PasswordInput
+              placeholder={t("authentification.confirmPassword")}
+              value={value}
+              onChangeText={onChange}
+              onBlur={onBlur}
+            />
           )}
           name="confirmpassword"
         />

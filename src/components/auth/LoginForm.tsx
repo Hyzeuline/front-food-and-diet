@@ -5,16 +5,14 @@ import { useTranslation } from "react-i18next";
 import { ui, loader } from "../../../constants/theme/styles";
 import LottieView from "lottie-react-native";
 import broccolisLoader from "../../../assets/loader/brocolis-loader.json";
-import { useToggle } from "../../hooks/shared/useToggle";
 import { TLoginData, useLogin } from "../../hooks/auth/useLogin";
 import { Controller, useForm } from "react-hook-form";
-import { Feather } from "@expo/vector-icons";
 import { AuthContext } from "../../contexts/AuthContext";
 import { useContext } from "react";
+import PasswordInput from "../shared/PasswordInput";
 
 export const LoginForm = () => {
   const { t } = useTranslation();
-  const [showPassword, toggleShowPassword] = useToggle(false);
   const { login } = useContext(AuthContext);
   const { mutate, isPending, isError, error } = useLogin();
 
@@ -83,23 +81,12 @@ export const LoginForm = () => {
             required: t("authentification.fieldRequired"),
           }}
           render={({ field: { onChange, onBlur, value } }) => (
-            <View className="self-stretch">
-              <TextInput
-                className={`${ui.inputAuth} ${ui.h3}`}
-                placeholder={t("authentification.password")}
-                value={value}
-                onChangeText={onChange}
-                onBlur={onBlur}
-                secureTextEntry={!showPassword}
-                textContentType="oneTimeCode"
-              />
-              <TouchableOpacity
-                className={ui.togglebutton}
-                onPress={toggleShowPassword}
-              >
-                <Feather name={showPassword ? "eye-off" : "eye"} size={20} />
-              </TouchableOpacity>
-            </View>
+            <PasswordInput
+              placeholder={t("authentification.password")}
+              value={value}
+              onChangeText={onChange}
+              onBlur={onBlur}
+            />
           )}
           name="password"
         />
