@@ -32,9 +32,7 @@ jest.mock("expo-router", () => ({
   router: { back: jest.fn(), navigate: jest.fn() },
 }));
 
-jest.mock("react-i18next", () => ({
-  useTranslation: () => ({ t: (key: string) => key }),
-}));
+jest.mock("react-i18next");
 
 jest.mock("../../../hooks/profil/useLanguage", () => ({
   useLanguage: jest.fn().mockReturnValue({
@@ -43,15 +41,7 @@ jest.mock("../../../hooks/profil/useLanguage", () => ({
   }),
 }));
 
-jest.mock("@expo/vector-icons", () => {
-  // eslint-disable-next-line @typescript-eslint/no-require-imports
-  const { Text } = require("react-native");
-  return {
-    Ionicons: ({ name }: { name: string }) => (
-      <Text testID={`icon-${name}`}>{name}</Text>
-    ),
-  };
-});
+jest.mock("@expo/vector-icons");
 
 jest.mock("react-native-modal", () => {
   // eslint-disable-next-line @typescript-eslint/no-require-imports

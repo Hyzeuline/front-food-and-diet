@@ -23,9 +23,7 @@ jest.mock("expo-router", () => ({
   router: { navigate: jest.fn() },
 }));
 
-jest.mock("react-i18next", () => ({
-  useTranslation: () => ({ t: (key: string) => key }),
-}));
+jest.mock("react-i18next");
 
 jest.mock("lottie-react-native", () => {
   // eslint-disable-next-line @typescript-eslint/no-require-imports

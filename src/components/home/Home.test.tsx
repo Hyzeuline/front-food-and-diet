@@ -12,30 +12,8 @@ jest.mock("expo-router", () => ({
   router: { navigate: jest.fn() },
 }));
 
-jest.mock("react-i18next", () => ({
-  useTranslation: () => ({
-    t: (key: string, params?: { username?: string }) => {
-      if (params?.username) return `${key} ${params.username}`;
-      return key;
-    },
-  }),
-}));
-
-jest.mock("@expo/vector-icons", () => {
-  // eslint-disable-next-line @typescript-eslint/no-require-imports
-  const { Text } = require("react-native");
-  return {
-    FontAwesome5: ({ name }: { name: string }) => (
-      <Text testID={`icon-${name}`}>{name}</Text>
-    ),
-    MaterialCommunityIcons: ({ name }: { name: string }) => (
-      <Text testID={`icon-${name}`}>{name}</Text>
-    ),
-    Ionicons: ({ name }: { name: string }) => (
-      <Text testID={`icon-${name}`}>{name}</Text>
-    ),
-  };
-});
+jest.mock("react-i18next");
+jest.mock("@expo/vector-icons");
 
 const renderHome = (username = "testuser") =>
   render(

@@ -20,15 +20,7 @@ jest.mock("expo-router", () => ({
   useRouter: () => ({ navigate: jest.fn() }),
 }));
 
-jest.mock("@expo/vector-icons", () => {
-  // eslint-disable-next-line @typescript-eslint/no-require-imports
-  const { Text } = require("react-native");
-  return {
-    Feather: ({ name }: { name: string }) => (
-      <Text testID={`icon-${name}`}>{name}</Text>
-    ),
-  };
-});
+jest.mock("@expo/vector-icons");
 
 const createWrapper = () => {
   const queryClient = new QueryClient({
