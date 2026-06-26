@@ -104,7 +104,7 @@ describe("SignUpForm - fileds validation", () => {
     );
     fireEvent.press(getByText(t("authentification.signup")));
     await waitFor(() => {
-      expect(getByText(t("authentification.invalidEmail")));
+      expect(getByText(t("authentification.invalidEmail"))).toBeOnTheScreen();
     });
   });
 
@@ -133,34 +133,34 @@ describe("SignUpForm - fileds validation", () => {
       ).toBeOnTheScreen();
     });
   });
+
+  it("should display length error when password is shorter than 12 characters", async () => {
+    const { getByText, getAllByText, getByPlaceholderText } = renderForm();
+    fireEvent.changeText(
+      getByPlaceholderText(t("authentification.username")),
+      "testuser",
+    );
+    fireEvent.changeText(
+      getByPlaceholderText(t("authentification.email")),
+      "test@test.com",
+    );
+    fireEvent.changeText(
+      getByPlaceholderText(t("authentification.password")),
+      "short",
+    );
+    fireEvent.changeText(
+      getByPlaceholderText(t("authentification.confirmPassword")),
+      "short",
+    );
+    fireEvent.press(getByText(t("authentification.signup")));
+    await waitFor(() => {
+      expect(
+        getAllByText(t("authentification.lengthPassword"))[0],
+      ).toBeOnTheScreen();
+    });
+  });
 });
 
-it("should display length error when password length < 12 ", async () => {
-  const { getByText, getByPlaceholderText } = renderForm({
-    isError: true,
-    error: { message: t("authentifcation.lengthPassword") },
-  });
-  fireEvent.changeText(
-    getByPlaceholderText(t("authentification.username")),
-    "testuser",
-  );
-  fireEvent.changeText(
-    getByPlaceholderText(t("authentification.email")),
-    "test@test.com",
-  );
-  fireEvent.changeText(
-    getByPlaceholderText(t("authentification.password")),
-    "password",
-  );
-  fireEvent.changeText(
-    getByPlaceholderText(t("authentification.confirmPassword")),
-    "password",
-  );
-  fireEvent.press(getByText(t("authentification.signup")));
-  await waitFor(() => {
-    expect(getByText(t("authentifcation.lengthPassword"))).toBeOnTheScreen();
-  });
-});
 
 describe("SignUpForm - toggle password", () => {
   it("should hide and show password when pressing eye icon", () => {

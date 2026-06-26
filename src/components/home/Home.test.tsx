@@ -56,7 +56,7 @@ describe("Home - display elements", () => {
 });
 
 describe("Home - navigation", () => {
-  it("should navigate to /user/menus when pressing menuMachine button", () => {
+  it("should navigate to /menu when pressing menuMachine button", () => {
     const { getByText } = renderHome();
     fireEvent.press(getByText(t("home.menuMachine")));
     expect(router.navigate).toHaveBeenCalledWith("/menu");
@@ -76,7 +76,7 @@ describe("Home - navigation", () => {
 });
 
 describe("Home - actions", () => {
-  it("should call logout when pressing the logout icon and redirect to welcomeScrenne", () => {
+  it("should call logout when pressing the logout icon", () => {
     const { getByTestId } = renderHome();
     fireEvent.press(getByTestId("icon-logout"));
     expect(mockLogout).toHaveBeenCalled();

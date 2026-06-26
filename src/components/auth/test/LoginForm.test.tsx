@@ -86,7 +86,7 @@ describe("LoginForm - fileds validation", () => {
     );
     fireEvent.press(getByText(t("authentification.login")));
     await waitFor(() => {
-      expect(getByText(t("authentification.invalidEmail")));
+      expect(getByText(t("authentification.invalidEmail"))).toBeOnTheScreen();
     });
   });
 });

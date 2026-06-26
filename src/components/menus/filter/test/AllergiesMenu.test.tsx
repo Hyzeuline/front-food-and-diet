@@ -78,4 +78,11 @@ describe("AllergiesMenu - selection", () => {
     fireEvent.press(getByTestId("icon-close-circle"));
     expect(mockSetAllergies).toHaveBeenCalledWith([]);
   });
+
+  it("should call setAllergies removing the allergy when deselecting it", () => {
+    const { getByText, getAllByText } = renderAllergiesMenu(["gluten"]);
+    fireEvent.press(getByText(t("menus.gluten")));
+    fireEvent.press(getAllByText(t("menus.gluten"))[1]);
+    expect(mockSetAllergies).toHaveBeenCalledWith([]);
+  });
 });
