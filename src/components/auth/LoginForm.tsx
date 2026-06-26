@@ -5,7 +5,7 @@ import { useTranslation } from "react-i18next";
 import { ui, loader } from "../../../constants/theme/styles";
 import LottieView from "lottie-react-native";
 import broccolisLoader from "../../../assets/loader/brocolis-loader.json";
-import { useToggle } from "../../hooks/auth/useToggle";
+import { useToggle } from "../../hooks/shared/useToggle";
 import { TLoginData, useLogin } from "../../hooks/auth/useLogin";
 import { Controller, useForm } from "react-hook-form";
 import { Feather } from "@expo/vector-icons";

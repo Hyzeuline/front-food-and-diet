@@ -9,7 +9,7 @@ import broccolisLoader from "../../../assets/loader/brocolis-loader.json";
 import { useSnackBarAuth } from "../../hooks/auth/useSnackBarAuth";
 import { Feather } from "@expo/vector-icons";
 import { useResetPassword } from "../../hooks/auth/useResetPassword";
-import { useToggle } from "../../hooks/auth/useToggle";
+import { useToggle } from "../../hooks/shared/useToggle";
 
 export const ResetPassword = () => {
   const { t } = useTranslation();

@@ -8,7 +8,7 @@ import { TSignUpData, useSignUp } from "../../hooks/auth/useSignUp";
 import { Feather } from "@expo/vector-icons";
 import LottieView from "lottie-react-native";
 import broccolisLoader from "../../../assets/loader/brocolis-loader.json";
-import { useToggle } from "../../hooks/auth/useToggle";
+import { useToggle } from "../../hooks/shared/useToggle";
 
 export const SignUpForm = () => {
   const { t } = useTranslation();
