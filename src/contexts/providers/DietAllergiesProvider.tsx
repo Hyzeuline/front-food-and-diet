@@ -24,7 +24,8 @@ const DietAllergiesProvider = ({ children }: TProps) => {
         setDiet(res.data.diet as Diet);
         setAllergies(res.data.allergies);
       })
-      .catch(() => {
+      .catch((err) => {
+        if (err?.response?.status === 404) return;
         showToast({
           type: "error",
           message: t("menus.loadPreferencesError"),
