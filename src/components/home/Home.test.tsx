@@ -81,7 +81,7 @@ describe("Home - navigation", () => {
   it("should navigate to /user/menus when pressing menuMachine button", () => {
     const { getByText } = renderHome();
     fireEvent.press(getByText(t("home.menuMachine")));
-    expect(router.navigate).toHaveBeenCalledWith("/user/menus");
+    expect(router.navigate).toHaveBeenCalledWith("/menu");
   });
 
   it("should navigate to /user/food-dairy when pressing myFoodDairy button", () => {
