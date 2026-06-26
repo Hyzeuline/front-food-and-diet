@@ -23,7 +23,6 @@
     "logout": "Logout",
     "redirectSignup": "Don't have an account? Sign up!",
     "redirectSignin": "Already have an account? Sign in!",
-    "helloUser": "Hello {{username}} !",
     "fieldRequired": "* This field is required",
     "impossibleToSignUp": "Unable to sign up, please try again",
     "impossibleToLogin": "Unable to sign in, please try again"
@@ -60,7 +59,8 @@
     "mustard": "Mustard",
     "celery": "Celery",
     "sulfites": "Sulphites",
-    "generate": "Generate"
+    "generate": "Generate",
+    "loadPreferencesError": "Unable to load your food preferences"
   },
   "profil": {
     "profilTitle": "Profile",

@@ -1,4 +1,3 @@
-import React from "react";
 import { render, fireEvent } from "@testing-library/react-native";
 import { BackButton } from "../BackButton";
 import { router } from "expo-router";

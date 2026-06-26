@@ -1,4 +1,3 @@
-import React from "react";
 import { render, fireEvent } from "@testing-library/react-native";
 import { LanguageMenu } from "../LanguageMenu";
 import { useLanguage } from "../../../hooks/profil/useLanguage";

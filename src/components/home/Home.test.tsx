@@ -1,4 +1,3 @@
-import React from "react";
 import { render, fireEvent } from "@testing-library/react-native";
 import { router } from "expo-router";
 import { AuthContext } from "../../contexts/AuthContext";

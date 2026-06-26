@@ -1,4 +1,3 @@
-import React from "react";
 import { render, fireEvent } from "@testing-library/react-native";
 import { Welcome } from "./Welcome";
 import { AuthContext, TAuthContext } from "../contexts/AuthContext";

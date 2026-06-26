@@ -2,12 +2,16 @@ import { useState, useEffect, useContext, type ReactNode } from "react";
 import { DietAllergiesContext, Diet } from "../DietAllergiesContext";
 import { AuthContext } from "../AuthContext";
 import { api } from "../../../lib/axios";
+import { useTranslation } from "react-i18next";
+import { showToast } from "../../components/shared/SnackBar";
+import { colors } from "../../../constants/theme/colors";
 
 type TProps = {
   children: ReactNode;
 };
 
 const DietAllergiesProvider = ({ children }: TProps) => {
+  const { t } = useTranslation();
   const { user } = useContext(AuthContext);
   const [diet, setDiet] = useState<Diet>("omnivore");
   const [allergies, setAllergies] = useState<string[]>([]);
@@ -20,7 +24,14 @@ const DietAllergiesProvider = ({ children }: TProps) => {
         setDiet(res.data.diet as Diet);
         setAllergies(res.data.allergies);
       })
-      .catch(() => {});
+      .catch(() => {
+        showToast({
+          type: "error",
+          message: t("menus.loadPreferencesError"),
+          bg: colors.labelBgError,
+          textColor: colors.textError,
+        });
+      });
   }, [user?.id]);
 
   return (

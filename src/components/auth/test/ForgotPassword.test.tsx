@@ -1,4 +1,3 @@
-import React from "react";
 import { render, fireEvent, waitFor } from "@testing-library/react-native";
 import { router } from "expo-router";
 import { ForgotPassword } from "../ForgotPassword";

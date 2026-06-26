@@ -1,4 +1,4 @@
-import React from "react";
+import type { ReactNode } from "react";
 import { render, fireEvent, waitFor } from "@testing-library/react-native";
 import { AuthContext } from "../../../contexts/AuthContext";
 import { useUpdate } from "../../../hooks/profil/useUpdateProfil";
@@ -50,7 +50,7 @@ jest.mock("react-native-modal", () => {
     children,
     isVisible,
   }: {
-    children: React.ReactNode;
+    children: ReactNode;
     isVisible: boolean;
   }) => (isVisible ? <View>{children}</View> : null);
 });

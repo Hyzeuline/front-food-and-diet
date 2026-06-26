@@ -1,4 +1,3 @@
-import React from "react";
 import { render, fireEvent } from "@testing-library/react-native";
 import { DietMenu } from "../DietMenu";
 import { DietAllergiesContext } from "../../../../contexts/DietAllergiesContext";

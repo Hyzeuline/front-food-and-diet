@@ -20,7 +20,7 @@ export const useForgotPassword = () => {
         .then(res => res.data)
         .catch(err => {
           throw new Error(
-            err.response?.data?.message ?? t("authentification.emailNotsend"),
+            err.response?.data?.message ?? t("authentification.emailNotSend"),
           );
         }),
   });

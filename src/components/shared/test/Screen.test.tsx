@@ -1,10 +1,10 @@
-import React from "react";
+import type { ReactNode } from "react";
 import { Text } from "react-native";
 import { render } from "@testing-library/react-native";
 import Screen from "../Screen";
 
 jest.mock("react-native-safe-area-context", () => ({
-  SafeAreaView: ({ children }: { children: React.ReactNode }) => children,
+  SafeAreaView: ({ children }: { children: ReactNode }) => children,
 }));
 
 describe("Screen", () => {

@@ -2,6 +2,7 @@ import { useState, useEffect, type ReactNode } from "react";
 import { AuthContext } from "../AuthContext";
 import * as SecureStore from "expo-secure-store";
 import { jwtDecode } from "jwt-decode";
+import { TOKEN_KEY } from "../../../constants/storageKeys";
 
 type TTokenPayload = {
   id: string;
@@ -33,7 +34,7 @@ const AuthContextProvider = ({ children }: TProps) => {
   useEffect(() => {
     const loadToken = async () => {
       try {
-        const token = await SecureStore.getItemAsync("token");
+        const token = await SecureStore.getItemAsync(TOKEN_KEY);
         if (token) {
           const { username, email, id } = jwtDecode<TTokenPayload>(token);
           setAuthState({
@@ -43,7 +44,7 @@ const AuthContextProvider = ({ children }: TProps) => {
           });
         }
       } catch (error) {
-        await SecureStore.deleteItemAsync("token");
+        await SecureStore.deleteItemAsync(TOKEN_KEY);
       } finally {
         setAuthState(prev => ({ ...prev, isLoading: false }));
       }
@@ -53,7 +54,7 @@ const AuthContextProvider = ({ children }: TProps) => {
 
   const login = async (token: string) => {
     const { id, username, email } = jwtDecode<TTokenPayload>(token);
-    await SecureStore.setItemAsync("token", token);
+    await SecureStore.setItemAsync(TOKEN_KEY, token);
     setAuthState({
       isAuthenticated: true,
       isLoading: false,
@@ -62,7 +63,7 @@ const AuthContextProvider = ({ children }: TProps) => {
   };
 
   const logout = async () => {
-    await SecureStore.deleteItemAsync("token");
+    await SecureStore.deleteItemAsync(TOKEN_KEY);
     setAuthState({ isAuthenticated: false, isLoading: false, user: null });
   };
 
