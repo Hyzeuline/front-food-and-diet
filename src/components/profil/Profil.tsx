@@ -10,6 +10,7 @@ import { LanguageMenu } from "./LanguageMenu";
 import { DeleteAccountModal } from "./DeleteAccountModal";
 
 import { useProfilActions } from "../../hooks/profil/useProfilActions";
+import { EMAIL_REGEX } from "../../utils/validators";
 
 export const Profil = () => {
   const { t } = useTranslation();
@@ -68,7 +69,7 @@ export const Profil = () => {
             rules={{
               required: t("authentification.fieldRequired"),
               pattern: {
-                value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
+                value: EMAIL_REGEX,
                 message: t("authentification.invalidEmail"),
               },
             }}

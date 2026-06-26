@@ -10,6 +10,7 @@ import {
 import { router } from "expo-router";
 import { useSnackBarAuth } from "../../hooks/auth/useSnackBarAuth";
 import LoadingScreen from "../shared/LoadingScreen";
+import { EMAIL_REGEX } from "../../utils/validators";
 
 export const ForgotPassword = () => {
   const { t } = useTranslation();
@@ -50,7 +51,7 @@ export const ForgotPassword = () => {
           rules={{
             required: t("authentification.fieldRequired"),
             pattern: {
-              value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
+              value: EMAIL_REGEX,
               message: t("authentification.invalidEmail"),
             },
           }}

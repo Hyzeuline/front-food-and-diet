@@ -5,6 +5,7 @@ import { useTranslation } from "react-i18next";
 import { Controller, useForm } from "react-hook-form";
 import { ui } from "../../../constants/theme/styles";
 import { TSignUpData, useSignUp } from "../../hooks/auth/useSignUp";
+import { EMAIL_REGEX } from "../../utils/validators";
 import PasswordInput from "../shared/PasswordInput";
 import LoadingScreen from "../shared/LoadingScreen";
 
@@ -69,7 +70,7 @@ export const SignUpForm = () => {
           rules={{
             required: t("authentification.fieldRequired"),
             pattern: {
-              value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
+              value: EMAIL_REGEX,
               message: t("authentification.invalidEmail"),
             },
           }}

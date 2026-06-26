@@ -4,6 +4,7 @@ import { router } from "expo-router";
 import { useTranslation } from "react-i18next";
 import { ui } from "../../../constants/theme/styles";
 import { TLoginData, useLogin } from "../../hooks/auth/useLogin";
+import { EMAIL_REGEX } from "../../utils/validators";
 import LoadingScreen from "../shared/LoadingScreen";
 import { Controller, useForm } from "react-hook-form";
 import { AuthContext } from "../../contexts/AuthContext";
@@ -47,7 +48,7 @@ export const LoginForm = () => {
           rules={{
             required: t("authentification.fieldRequired"),
             pattern: {
-              value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
+              value: EMAIL_REGEX,
               message: t("authentification.invalidEmail"),
             },
           }}
