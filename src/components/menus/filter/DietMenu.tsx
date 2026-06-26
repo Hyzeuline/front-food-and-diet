@@ -1,7 +1,7 @@
 import { useTranslation } from "react-i18next";
 import { useContext } from "react";
 import { DropdownMenu } from "../../shared/DropdownMenu";
-import { DietAllergiesContext } from "../../../contexts/DietAllergiesContext";
+import { DietAllergiesContext, Diet } from "../../../contexts/DietAllergiesContext";
 
 export const DietMenu = () => {
   const { t } = useTranslation();
@@ -17,7 +17,7 @@ export const DietMenu = () => {
       label={t("menus.dietLabel")}
       items={DIETS}
       value={diet}
-      onChange={setDiet}
+      onChange={(value) => setDiet(value as Diet)}
     />
   );
 };

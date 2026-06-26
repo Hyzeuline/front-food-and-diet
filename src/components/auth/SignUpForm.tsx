@@ -4,7 +4,7 @@ import { router } from "expo-router";
 import { useTranslation } from "react-i18next";
 import { Controller, useForm } from "react-hook-form";
 import { ui } from "../../../constants/theme/styles";
-import { TSignUpData, useSignUp } from "../../hooks/auth/useSignUp";
+import { TSignUpFormData, useSignUp } from "../../hooks/auth/useSignUp";
 import { EMAIL_REGEX } from "../../utils/validators";
 import PasswordInput from "../shared/PasswordInput";
 import LoadingScreen from "../shared/LoadingScreen";
@@ -28,7 +28,7 @@ export const SignUpForm = () => {
     },
   });
 
-  const onSignUp = (data: TSignUpData) => {
+  const onSignUp = (data: TSignUpFormData) => {
     mutate(
       { email: data.email, username: data.username, password: data.password },
       {

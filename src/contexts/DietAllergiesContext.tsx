@@ -1,9 +1,11 @@
 import { createContext } from "react";
 
+export type Diet = "omnivore" | "vegetarian";
+
 export type TDietAllergiesContext = {
-  diet: string;
+  diet: Diet;
   allergies: string[];
-  setDiet: (diet: string) => void;
+  setDiet: (diet: Diet) => void;
   setAllergies: (allergies: string[]) => void;
 };
 
