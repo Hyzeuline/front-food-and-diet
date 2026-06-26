@@ -11,10 +11,16 @@ interface DropdownMenuProps {
   activeColor?: string;
 }
 
-export const DropdownMenu = ({ label, items, value, onChange, activeColor = "bg-buttonBgGreen" }: DropdownMenuProps) => {
+export const DropdownMenu = ({
+  label,
+  items,
+  value,
+  onChange,
+  activeColor = "bg-buttonBgGreen",
+}: DropdownMenuProps) => {
   const [open, setOpen] = useState(false);
 
-  const selectedLabel = items.find((item) => item.value === value)?.label;
+  const selectedLabel = items.find(item => item.value === value)?.label;
 
   const handleSelect = (val: string) => {
     onChange(val);
@@ -22,7 +28,7 @@ export const DropdownMenu = ({ label, items, value, onChange, activeColor = "bg-
   };
 
   const itemClass = (val: string) =>
-    `px-4 py-3 ${val === value ? activeColor : "bg-white"}`;
+    `px-4 py-3 ${val === value ? activeColor : "bg-buttonBgWhite"}`;
 
   const labelClass = (val: string) =>
     `${ui.h3} ${val === value ? "text-white" : ""}`;
@@ -31,10 +37,7 @@ export const DropdownMenu = ({ label, items, value, onChange, activeColor = "bg-
     <View className={ui.filterSection}>
       <Text className={ui.h2}>{label}</Text>
       <View>
-        <Pressable
-          onPress={() => setOpen(!open)}
-          className={ui.languageButton}
-        >
+        <Pressable onPress={() => setOpen(!open)} className={ui.languageButton}>
           <Text className={ui.h3}>{selectedLabel ?? label}</Text>
           <Ionicons
             name={open ? "chevron-up" : "chevron-down"}
@@ -44,7 +47,7 @@ export const DropdownMenu = ({ label, items, value, onChange, activeColor = "bg-
         </Pressable>
         {open && (
           <View className={ui.dropDown}>
-            {items.map((item) => (
+            {items.map(item => (
               <Pressable
                 key={item.value}
                 onPress={() => handleSelect(item.value)}
