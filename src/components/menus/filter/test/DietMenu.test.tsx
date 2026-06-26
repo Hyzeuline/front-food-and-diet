@@ -1,6 +1,6 @@
 import { render, fireEvent } from "@testing-library/react-native";
 import { DietMenu } from "../DietMenu";
-import { DietAllergiesContext } from "../../../../contexts/DietAllergiesContext";
+import { DietAllergiesContext, Diet } from "../../../../contexts/DietAllergiesContext";
 
 const t = (key: string) => key;
 const mockSetDiet = jest.fn();
@@ -8,7 +8,7 @@ const mockSetDiet = jest.fn();
 jest.mock("react-i18next");
 jest.mock("@expo/vector-icons");
 
-const renderDietMenu = (diet = "omnivore") =>
+const renderDietMenu = (diet: Diet = "omnivore") =>
   render(
     <DietAllergiesContext.Provider
       value={{ diet, allergies: [], setDiet: mockSetDiet, setAllergies: jest.fn() }}
