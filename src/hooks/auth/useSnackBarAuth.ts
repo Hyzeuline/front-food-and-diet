@@ -1,45 +1,14 @@
 import { useTranslation } from "react-i18next";
-import { showToast } from "../../components/shared/SnackBar";
-import { colors } from "../../../constants/theme/colors";
+import { useSnackBar } from "../shared/useSnackBar";
 
 export const useSnackBarAuth = () => {
   const { t } = useTranslation();
+  const { showSuccess, showError } = useSnackBar();
 
-  const showEmailSuccess = () => {
-    showToast({
-      type: "success",
-      message: t("authentification.emailSend"),
-      bg: colors.labelBgSuccess,
-      textColor: colors.textSuccess,
-    });
+  return {
+    showEmailSuccess: () => showSuccess(t("authentification.emailSend")),
+    showResetSuccess: () => showSuccess(t("authentification.successResetPassword")),
+    showEmailError: (message?: string) => showError(message ?? t("authentification.emailNotSend")),
+    showResetError: (message?: string) => showError(message ?? t("authentification.errorResetPassword")),
   };
-
-  const showResetSuccess = () => {
-    showToast({
-      type: "success",
-      message: t("authentification.successResetPassword"),
-      bg: colors.labelBgSuccess,
-      textColor: colors.textSuccess,
-    });
-  };
-
-  const showEmailError = (message?: string) => {
-    showToast({
-      type: "error",
-      message: message ?? t("authentification.emailNotSend"),
-      bg: colors.labelBgError,
-      textColor: colors.textError,
-    });
-  };
-
-  const showResetError = (message?: string) => {
-    showToast({
-      type: "error",
-      message: message ?? t("authentification.errorResetPassword"),
-      bg: colors.labelBgError,
-      textColor: colors.textError,
-    });
-  };
-
-  return { showEmailSuccess, showResetSuccess, showEmailError, showResetError };
 };
