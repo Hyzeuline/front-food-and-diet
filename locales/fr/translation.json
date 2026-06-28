@@ -74,6 +74,20 @@
     "celery": "Céleri",
     "sulfites": "Sulfites",
     "generate": "Générer",
-    "loadPreferencesError": "Impossible de charger vos préférences alimentaires"
+    "regenerate": "Regénérer",
+    "generateError": "Impossible de générer le menu, veuillez réessayer",
+    "addToJournal": "Ajouter au journal",
+    "updateDietAllergies": "Modifier mes préférences",
+    "updateSuccess": "Vos préférences ont été mises à jour !",
+    "updateError": "Impossible de mettre à jour vos préférences, veuillez réessayer",
+    "loadPreferencesError": "Impossible de charger vos préférences alimentaires",
+    "day": "Jour",
+    "breakfast": "Petit-déjeuner",
+    "lunch": "Déjeuner",
+    "dinner": "Dîner",
+    "weekTitle": "Menus de la semaine",
+    "weekSubtitle": "Des repas équilibrés, générés pour toi",
+    "regenerateTitle": "Générer des nouveaux menus",
+    "regenerateWarning": "Attention la génération de nouveaux menus va écraser la version actuelle définitivement. Etes-vous sûr(e) de cette action ?"
   }
 }

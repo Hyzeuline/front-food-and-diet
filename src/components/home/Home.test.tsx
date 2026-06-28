@@ -1,5 +1,7 @@
 import { render, fireEvent } from "@testing-library/react-native";
 import { router } from "expo-router";
+import { createElement } from "react";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { AuthContext } from "../../contexts/AuthContext";
 import { Home } from "./Home";
 
@@ -14,21 +16,27 @@ jest.mock("expo-router", () => ({
 jest.mock("react-i18next");
 jest.mock("@expo/vector-icons");
 
-const renderHome = (username = "testuser") =>
-  render(
-    <AuthContext.Provider
-      value={{
-        isAuthenticated: true,
-        isLoading: false,
-        user: { username, email: null, id: null },
-        login: jest.fn(),
-        logout: mockLogout,
-        updateUser: jest.fn(),
-      }}
-    >
-      <Home />
-    </AuthContext.Provider>,
+const renderHome = (username = "testuser") => {
+  const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+  return render(
+    createElement(
+      QueryClientProvider,
+      { client: queryClient },
+      <AuthContext.Provider
+        value={{
+          isAuthenticated: true,
+          isLoading: false,
+          user: { username, email: null, id: null },
+          login: jest.fn(),
+          logout: mockLogout,
+          updateUser: jest.fn(),
+        }}
+      >
+        <Home />
+      </AuthContext.Provider>,
+    ),
   );
+};
 
 beforeEach(() => {
   jest.clearAllMocks();
@@ -55,10 +63,10 @@ describe("Home - display elements", () => {
 });
 
 describe("Home - navigation", () => {
-  it("should navigate to /menu when pressing menuMachine button", () => {
+  it("should navigate to /menu/filter when pressing menuMachine button and no menu cached", () => {
     const { getByText } = renderHome();
     fireEvent.press(getByText(t("home.menuMachine")));
-    expect(router.navigate).toHaveBeenCalledWith("/menu");
+    expect(router.navigate).toHaveBeenCalledWith("/menu/filter");
   });
 
   it("should navigate to /user/food-dairy when pressing myFoodDairy button", () => {

@@ -1,4 +1,5 @@
 import { useContext } from "react";
+import { useQueryClient } from "@tanstack/react-query";
 import { useVisibleModal } from "../shared/useVisibleModal";
 import { TUpdateData, useUpdate } from "./useUpdateProfil";
 import { useSnackBarProfil } from "./useSnackBarProfil";
@@ -7,6 +8,7 @@ import { useDelete } from "./useDeleteAccount";
 
 export const useProfilActions = () => {
   const { user, updateUser, logout } = useContext(AuthContext);
+  const queryClient = useQueryClient();
   const {
     isVisible: isModalVisible,
     open: openModal,
@@ -35,7 +37,11 @@ export const useProfilActions = () => {
     mutateDelete(
       { id: user.id },
       {
-        onSuccess: () => logout(),
+        onSuccess: () => {
+          queryClient.removeQueries({ queryKey: ["menu", user?.id] });
+          queryClient.removeQueries({ queryKey: ["menu-generated-at", user?.id] });
+          logout();
+        },
         onError: error => {
           closeModal();
           showDeleteError(error.message);

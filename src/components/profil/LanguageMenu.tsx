@@ -17,7 +17,6 @@ export const LanguageMenu = () => {
       items={LANGUAGES}
       value={currentLanguage}
       onChange={changeLanguage}
-      activeColor="bg-buttonBgBlue"
     />
   );
 };

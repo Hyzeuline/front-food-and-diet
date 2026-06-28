@@ -1,10 +1,10 @@
-import { ListMenu } from "../../../src/components/menus/ListMenu";
+import { Menus } from "../../../src/components/menus/Menus";
 import Screen from "../../../src/components/shared/Screen";
 
 const MenuScreen = () => {
   return (
-    <Screen>
-      <ListMenu />
+    <Screen bg="bg-white" scrollable={false}>
+      <Menus />
     </Screen>
   );
 };

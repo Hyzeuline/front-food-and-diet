@@ -16,7 +16,7 @@ const PasswordInput = ({ value, onChangeText, onBlur, placeholder }: Props) => {
   return (
     <View className="self-stretch">
       <TextInput
-        className={`${ui.inputAuth} ${ui.h3}`}
+        className={`${ui.user.inputAuth} ${ui.common.h3}`}
         placeholder={placeholder}
         value={value}
         onChangeText={onChangeText}
@@ -24,7 +24,7 @@ const PasswordInput = ({ value, onChangeText, onBlur, placeholder }: Props) => {
         secureTextEntry={!showPassword}
         textContentType="oneTimeCode"
       />
-      <TouchableOpacity className={ui.togglebutton} onPress={toggleShowPassword}>
+      <TouchableOpacity className={ui.user.togglebutton} onPress={toggleShowPassword}>
         <Feather name={showPassword ? "eye-off" : "eye"} size={20} />
       </TouchableOpacity>
     </View>

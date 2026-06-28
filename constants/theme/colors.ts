@@ -4,6 +4,7 @@ export const colors = {
   buttonBgGreen: "#ADD2B0",
   buttonBgPurple: "#D3AEC8",
   buttonBgRed: "#F41F1F",
+  buttonBgRedLight: "#FDD2D2",
   buttonBgBlue: "#A2C8C8",
   buttonBgWhite: "#FFFFFF",
   labelBgSuccess: "#D7F7DA",

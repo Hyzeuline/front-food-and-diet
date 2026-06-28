@@ -60,7 +60,21 @@
     "celery": "Celery",
     "sulfites": "Sulphites",
     "generate": "Generate",
-    "loadPreferencesError": "Unable to load your food preferences"
+    "regenerate": "Regenerate",
+    "generateError": "Unable to generate the menu, please try again",
+    "updateDietAllergies": "Update my preferences",
+    "addToJournal": "Add to journal",
+    "updateSuccess": "Your preferences have been updated !",
+    "updateError": "Unable to update your preferences, please try again",
+    "loadPreferencesError": "Unable to load your food preferences",
+    "day": "Day",
+    "breakfast": "Breakfast",
+    "lunch": "Lunch",
+    "dinner": "Dinner",
+    "weekTitle": "Weekly menus",
+    "weekSubtitle": "Balanced meals, generated for you",
+    "regenerateTitle": "Generate new menus",
+    "regenerateWarning": "Warning, generating new menus will permanently overwrite the current version. Are you sure about this action?"
   },
   "profil": {
     "profilTitle": "Profile",

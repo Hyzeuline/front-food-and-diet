@@ -1,5 +1,6 @@
 import { Controller, useForm } from "react-hook-form";
 import { Text, TextInput, View } from "react-native";
+import { BackButton } from "../shared/BackButton";
 import { ui } from "../../../constants/theme/styles";
 import { useTranslation } from "react-i18next";
 import AppButton from "../shared/AppButton";
@@ -42,42 +43,45 @@ export const ForgotPassword = () => {
   if (isPending) return <LoadingScreen />;
 
   return (
-    <View className={ui.container}>
-      <Text className={ui.h1}>{t("authentification.resetPassword")}</Text>
-      <View className={ui.containerForm}>
-        <Text className={ui.h2}>{t("authentification.email")}</Text>
-        <Controller
-          control={control}
-          rules={{
-            required: t("authentification.fieldRequired"),
-            pattern: {
-              value: EMAIL_REGEX,
-              message: t("authentification.invalidEmail"),
-            },
-          }}
-          render={({ field: { onChange, onBlur, value } }) => (
-            <TextInput
-              className={`${ui.inputAuth} ${ui.h3}`}
-              placeholder={t("authentification.email")}
-              value={value}
-              onChangeText={onChange}
-              onBlur={onBlur}
-              keyboardType="email-address"
-              autoCapitalize="none"
-            />
-          )}
-          name="email"
+    <View className="flex-1">
+      <BackButton />
+      <View className={ui.common.container}>
+        <Text className={ui.common.h1}>{t("authentification.resetPassword")}</Text>
+        <View className={ui.common.containerForm}>
+          <Text className={ui.common.h2}>{t("authentification.email")}</Text>
+          <Controller
+            control={control}
+            rules={{
+              required: t("authentification.fieldRequired"),
+              pattern: {
+                value: EMAIL_REGEX,
+                message: t("authentification.invalidEmail"),
+              },
+            }}
+            render={({ field: { onChange, onBlur, value } }) => (
+              <TextInput
+                className={`${ui.user.inputAuth} ${ui.common.h3}`}
+                placeholder={t("authentification.email")}
+                value={value}
+                onChangeText={onChange}
+                onBlur={onBlur}
+                keyboardType="email-address"
+                autoCapitalize="none"
+              />
+            )}
+            name="email"
+          />
+        </View>
+        {errors.email && (
+          <Text className={ui.common.errorMessage}>{errors.email.message}</Text>
+        )}
+        <AppButton
+          distinctStyle="bg-buttonBgGreen"
+          label={t("authentification.forgotAction")}
+          onPress={handleSubmit(onForgot)}
+          disabled={isPending}
         />
       </View>
-      {errors.email && (
-        <Text className={ui.errorMessage}>{errors.email.message}</Text>
-      )}
-      <AppButton
-        distinctStyle="bg-buttonBgGreen"
-        label={t("authentification.forgotAction")}
-        onPress={handleSubmit(onForgot)}
-        disabled={isPending}
-      />
     </View>
   );
 };

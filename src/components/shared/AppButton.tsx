@@ -21,12 +21,12 @@ const AppButton = ({
 }: ButtonProps) => {
   return (
     <TouchableOpacity
-      className={`${ui.button} ${distinctStyle}`}
+      className={`${ui.common.button} ${distinctStyle}`}
       style={shadows.bottomRight}
       onPress={onPress}
       disabled={disabled}
     >
-      <Text className={labelStyle ?? ui.buttonLabel}>{label}</Text>
+      <Text className={labelStyle ?? ui.common.buttonLabel}>{label}</Text>
       <View>{icon}</View>
     </TouchableOpacity>
   );

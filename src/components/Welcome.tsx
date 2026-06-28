@@ -14,8 +14,8 @@ export const Welcome = () => {
   if (isAuthenticated) return <Redirect href="/home" />;
 
   return (
-    <View className={ui.container}>
-      <Text className={ui.h1}> {t("authentification.appName")}</Text>
+    <View className={ui.common.container}>
+      <Text className={ui.common.h1}> {t("authentification.appName")}</Text>
       <AppButton
         distinctStyle="bg-buttonBgPurple"
         label={t("authentification.signup")}

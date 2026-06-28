@@ -1,5 +1,6 @@
-import type { ReactNode } from "react";
 import { render, fireEvent, waitFor } from "@testing-library/react-native";
+import { createElement } from "react";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { AuthContext } from "../../../contexts/AuthContext";
 import { useUpdate } from "../../../hooks/profil/useUpdateProfil";
 import { useDelete } from "../../../hooks/profil/useDeleteAccount";
@@ -43,35 +44,29 @@ jest.mock("../../../hooks/profil/useLanguage", () => ({
 
 jest.mock("@expo/vector-icons");
 
-jest.mock("react-native-modal", () => {
-  // eslint-disable-next-line @typescript-eslint/no-require-imports
-  const { View } = require("react-native");
-  return ({
-    children,
-    isVisible,
-  }: {
-    children: ReactNode;
-    isVisible: boolean;
-  }) => (isVisible ? <View>{children}</View> : null);
-});
-
 const defaultUser = { id: "1", username: "testuser", email: "test@test.com" };
 
-const renderProfil = () =>
-  render(
-    <AuthContext.Provider
-      value={{
-        isAuthenticated: true,
-        isLoading: false,
-        user: defaultUser,
-        login: jest.fn(),
-        logout: mockLogout,
-        updateUser: mockUpdateUser,
-      }}
-    >
-      <Profil />
-    </AuthContext.Provider>,
+const renderProfil = () => {
+  const queryClient = new QueryClient({ defaultOptions: { mutations: { retry: false } } });
+  return render(
+    createElement(
+      QueryClientProvider,
+      { client: queryClient },
+      <AuthContext.Provider
+        value={{
+          isAuthenticated: true,
+          isLoading: false,
+          user: defaultUser,
+          login: jest.fn(),
+          logout: mockLogout,
+          updateUser: mockUpdateUser,
+        }}
+      >
+        <Profil />
+      </AuthContext.Provider>,
+    ),
   );
+};
 
 beforeEach(() => {
   jest.clearAllMocks();

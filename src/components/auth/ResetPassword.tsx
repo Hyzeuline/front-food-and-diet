@@ -43,10 +43,10 @@ export const ResetPassword = () => {
   if (isPending) return <LoadingScreen />;
 
   return (
-    <View className={ui.container}>
-      <Text className={ui.h1}>{t("authentification.resetPassword")}</Text>
-      <View className={ui.containerForm}>
-        <Text className={ui.h2}>{t("authentification.newPassword")}</Text>
+    <View className={ui.common.container}>
+      <Text className={ui.common.h1}>{t("authentification.resetPassword")}</Text>
+      <View className={ui.common.containerForm}>
+        <Text className={ui.common.h2}>{t("authentification.newPassword")}</Text>
         <Controller
           control={control}
           rules={{
@@ -67,9 +67,9 @@ export const ResetPassword = () => {
           name="password"
         />
         {errors.password && (
-          <Text className={ui.errorMessage}>{errors.password.message}</Text>
+          <Text className={ui.common.errorMessage}>{errors.password.message}</Text>
         )}
-        <Text className={ui.h2}>{t("authentification.confirmPassword")}</Text>
+        <Text className={ui.common.h2}>{t("authentification.confirmPassword")}</Text>
         <Controller
           control={control}
           rules={{
@@ -93,7 +93,7 @@ export const ResetPassword = () => {
           name="confirmpassword"
         />
         {errors.confirmpassword && (
-          <Text className={ui.errorMessage}>
+          <Text className={ui.common.errorMessage}>
             {errors.confirmpassword.message}
           </Text>
         )}

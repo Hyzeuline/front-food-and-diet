@@ -1,14 +1,13 @@
 import { Text, View, Pressable } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
-import { useState } from "react";
 import { ui } from "../../../constants/theme/styles";
+import { useToggle } from "../../hooks/shared/useToggle";
 
 interface DropdownMenuProps {
   label: string;
   items: { label: string; value: string }[];
   value: string | null;
   onChange: (value: string) => void;
-  activeColor?: string;
 }
 
 export const DropdownMenu = ({
@@ -16,37 +15,33 @@ export const DropdownMenu = ({
   items,
   value,
   onChange,
-  activeColor = "bg-buttonBgGreen",
 }: DropdownMenuProps) => {
-  const [open, setOpen] = useState(false);
+  const [open, toggle] = useToggle(false);
 
+  const chevronIcon = open ? "chevron-up" : "chevron-down";
   const selectedLabel = items.find(item => item.value === value)?.label;
 
   const handleSelect = (val: string) => {
     onChange(val);
-    setOpen(false);
+    toggle();
   };
 
   const itemClass = (val: string) =>
-    `px-4 py-3 ${val === value ? activeColor : "bg-buttonBgWhite"}`;
+    `${ui.filter.dropDownOption} ${val === value ? "bg-buttonBgGreen" : "bg-buttonBgWhite"}`;
 
   const labelClass = (val: string) =>
-    `${ui.h3} ${val === value ? "text-white" : ""}`;
+    `${ui.common.h3} ${val === value ? "text-white" : ""}`;
 
   return (
-    <View className={ui.filterSection}>
-      <Text className={ui.h2}>{label}</Text>
+    <View className={ui.filter.filterSection}>
+      <Text className={ui.common.h3}>{label}</Text>
       <View>
-        <Pressable onPress={() => setOpen(!open)} className={ui.languageButton}>
-          <Text className={ui.h3}>{selectedLabel ?? label}</Text>
-          <Ionicons
-            name={open ? "chevron-up" : "chevron-down"}
-            size={16}
-            color="gray"
-          />
+        <Pressable onPress={toggle} className={ui.filter.filterButton}>
+          <Text className={ui.common.h4}>{selectedLabel ?? label}</Text>
+          <Ionicons name={chevronIcon} size={16} color="gray" />
         </Pressable>
         {open && (
-          <View className={ui.dropDown}>
+          <View className={ui.filter.dropDown}>
             {items.map(item => (
               <Pressable
                 key={item.value}
