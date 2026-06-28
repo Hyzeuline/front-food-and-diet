@@ -4,5 +4,6 @@ module.exports = {
       if (params?.username) return `${key} ${params.username}`;
       return key;
     },
+    i18n: { language: "fr" },
   }),
 };

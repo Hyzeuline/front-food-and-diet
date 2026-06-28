@@ -7,8 +7,10 @@ const mockIcon = ({ name }: { name: string }) => (
 
 module.exports = {
   Feather: mockIcon,
+  FontAwesome: mockIcon,
   FontAwesome5: mockIcon,
   FontAwesome6: mockIcon,
   Ionicons: mockIcon,
   MaterialCommunityIcons: mockIcon,
+  Octicons: mockIcon,
 };

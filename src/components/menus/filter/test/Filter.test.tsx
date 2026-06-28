@@ -10,6 +10,10 @@ jest.mock("../../../../hooks/menus/useGenerateMenu", () => ({
   useGenerateMenu: jest.fn(),
 }));
 
+jest.mock("../../../../hooks/menus/useUpdateDietAllergies", () => ({
+  useUpdateDietAllergies: jest.fn().mockReturnValue({ mutate: jest.fn(), isPending: false }),
+}));
+
 jest.mock("react-i18next");
 jest.mock("@expo/vector-icons");
 
