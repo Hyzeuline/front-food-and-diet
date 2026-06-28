@@ -34,15 +34,14 @@ export const Profil = () => {
   });
 
   return (
-    <View className={ui.profilWrapper}>
-      <BackButton />
-      <View className={ui.profilContent}>
-        <View className={ui.container}>
+    <View className={ui.profil.profilWrapper}>
+      <View className={ui.profil.profilContent}>
+        <View className={ui.common.container}>
           <Ionicons name="person-circle-outline" size={70} color="black" />
-          <Text className={ui.h1}>{t("profil.profilTitle")}</Text>
+          <Text className={ui.common.h1}>{t("profil.profilTitle")}</Text>
         </View>
-        <View className={ui.containerForm}>
-          <Text className={ui.h2}>{t("authentification.username")}</Text>
+        <View className={ui.common.containerForm}>
+          <Text className={ui.common.h2}>{t("authentification.username")}</Text>
           <Controller
             control={control}
             rules={{
@@ -50,7 +49,7 @@ export const Profil = () => {
             }}
             render={({ field: { onChange, onBlur, value } }) => (
               <TextInput
-                className={`${ui.inputAuth} ${ui.h3}`}
+                className={`${ui.user.inputAuth} ${ui.common.h3}`}
                 placeholder={t("authentification.username")}
                 value={value}
                 onChangeText={onChange}
@@ -61,9 +60,13 @@ export const Profil = () => {
             name="username"
           />
           {errors.username && (
-            <Text className={ui.errorMessage}>{errors.username.message}</Text>
+            <Text className={ui.common.errorMessage}>
+              {errors.username.message}
+            </Text>
           )}
-          <Text className={`${ui.h2} ml-6`}>{t("authentification.email")}</Text>
+          <Text className={`${ui.common.h2} ml-6`}>
+            {t("authentification.email")}
+          </Text>
           <Controller
             control={control}
             rules={{
@@ -75,7 +78,7 @@ export const Profil = () => {
             }}
             render={({ field: { onChange, onBlur, value } }) => (
               <TextInput
-                className={`${ui.inputAuth} ${ui.h3}`}
+                className={`${ui.user.inputAuth} ${ui.common.h3}`}
                 placeholder={t("authentification.email")}
                 value={value}
                 onChangeText={onChange}
@@ -87,21 +90,23 @@ export const Profil = () => {
             name="email"
           />
           {errors.email && (
-            <Text className={ui.errorMessage}>{errors.email.message}</Text>
+            <Text className={ui.common.errorMessage}>
+              {errors.email.message}
+            </Text>
           )}
           <LanguageMenu />
         </View>
-        <View className={ui.containerButton}>
+        <View className={ui.common.containerButton}>
           <AppButton
-            distinctStyle={ui.updateButton}
+            distinctStyle={ui.common.updateButton}
             label={t("profil.updateProfil")}
             onPress={handleSubmit(onUpdate)}
           />
           <AppButton
-            distinctStyle={ui.deleteButton}
+            distinctStyle={ui.profil.deleteButton}
             label={t("profil.deleteAccount")}
             onPress={openModal}
-            labelStyle={ui.deleteLabelButton}
+            labelStyle={ui.profil.deleteLabelButton}
           />
         </View>
       </View>

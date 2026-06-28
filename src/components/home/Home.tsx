@@ -10,14 +10,22 @@ import {
   Ionicons,
 } from "@expo/vector-icons";
 import { ui } from "../../../constants/theme/styles";
+import { useQueryClient } from "@tanstack/react-query";
+import { type DayResponse } from "../../types/menu";
 
 export const Home = () => {
   const { t } = useTranslation();
   const { user, logout } = useContext(AuthContext);
+  const queryClient = useQueryClient();
+
+  const navigateToMenu = () => {
+    const menu = queryClient.getQueryData<DayResponse[]>(["menu", user?.id]);
+    router.navigate(menu && menu.length > 0 ? "/menu/list" : "/menu/filter");
+  };
 
   return (
     <>
-      <View className={ui.headerButton}>
+      <View className={ui.home.headerButton}>
         <TouchableOpacity onPress={() => router.navigate("/profil")}>
           <Ionicons name="person-circle-outline" size={40} color="black" />
         </TouchableOpacity>
@@ -25,26 +33,26 @@ export const Home = () => {
           <MaterialCommunityIcons name="logout" size={40} color="black" />
         </TouchableOpacity>
       </View>
-      <View className={ui.container}>
-        <Text className={ui.h1}>
+      <View className={ui.common.container}>
+        <Text className={ui.common.h1}>
           {t("home.helloUser", { username: user?.username })}
         </Text>
         <AppButton
-          distinctStyle={`bg-buttonBgPurple ${ui.homePageButton}`}
+          distinctStyle={`bg-buttonBgPurple ${ui.home.homePageButton}`}
           label={t("home.menuMachine")}
-          onPress={() => router.navigate("/menu")}
+          onPress={navigateToMenu}
           icon={
             <MaterialCommunityIcons name="chef-hat" size={60} color="white" />
           }
         />
         <AppButton
-          distinctStyle={`bg-buttonBgGreen ${ui.homePageButton}`}
+          distinctStyle={`bg-buttonBgGreen ${ui.home.homePageButton}`}
           label={t("home.myFoodDairy")}
           onPress={() => router.navigate("/user/food-dairy")}
           icon={<FontAwesome5 name="book" size={50} color="white" />}
         />
         <AppButton
-          distinctStyle={`bg-buttonBgBlue ${ui.homePageButton}`}
+          distinctStyle={`bg-buttonBgBlue ${ui.home.homePageButton}`}
           label={t("home.myRecipes")}
           onPress={() => router.navigate("/user/recipes")}
           icon={
