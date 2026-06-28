@@ -1,4 +1,4 @@
-import { render, fireEvent } from "@testing-library/react-native";
+import { render, fireEvent, waitFor } from "@testing-library/react-native";
 import { Filter } from "../Filter";
 import { DietAllergiesContext } from "../../../../contexts/DietAllergiesContext";
 import { useGenerateMenu } from "../../../../hooks/menus/useGenerateMenu";
@@ -11,7 +11,10 @@ jest.mock("../../../../hooks/menus/useGenerateMenu", () => ({
 }));
 
 jest.mock("../../../../hooks/menus/useUpdateDietAllergies", () => ({
-  useUpdateDietAllergies: jest.fn().mockReturnValue({ mutate: jest.fn(), isPending: false }),
+  useUpdateDietAllergies: jest.fn().mockReturnValue({
+    mutateAsync: jest.fn().mockResolvedValue(undefined),
+    isPending: false,
+  }),
 }));
 
 jest.mock("react-i18next");
@@ -57,9 +60,9 @@ describe("Filter - display", () => {
 });
 
 describe("Filter - actions", () => {
-  it("should call generateMenu when pressing the generate button", () => {
+  it("should call generateMenu when pressing the generate button", async () => {
     const { getByText } = renderFilter();
     fireEvent.press(getByText(t("menus.generate")));
-    expect(mockGenerateMenu).toHaveBeenCalled();
+    await waitFor(() => expect(mockGenerateMenu).toHaveBeenCalled());
   });
 });

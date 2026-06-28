@@ -42,6 +42,7 @@ const RootLayout = () => {
         client={queryClient}
         persistOptions={{
           persister: asyncStoragePersister,
+          maxAge: 7 * 24 * 60 * 60 * 1000,
           dehydrateOptions: {
             shouldDehydrateQuery: (query) => query.queryKey[0] === "menu",
           },

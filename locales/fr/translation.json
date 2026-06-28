@@ -79,6 +79,7 @@
     "addToJournal": "Ajouter au journal",
     "updateDietAllergies": "Modifier mes préférences",
     "updateSuccess": "Vos préférences ont été mises à jour !",
+    "updateError": "Impossible de mettre à jour vos préférences, veuillez réessayer",
     "loadPreferencesError": "Impossible de charger vos préférences alimentaires",
     "day": "Jour",
     "breakfast": "Petit-déjeuner",

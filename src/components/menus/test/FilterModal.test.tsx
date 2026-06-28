@@ -1,13 +1,19 @@
-import { render, fireEvent } from "@testing-library/react-native";
+import { render, fireEvent, waitFor } from "@testing-library/react-native";
 import { FilterModal } from "../FilterModal";
 import { useUpdateDietAllergies } from "../../../hooks/menus/useUpdateDietAllergies";
+import { useGenerateMenu } from "../../../hooks/menus/useGenerateMenu";
 import { DietAllergiesContext } from "../../../contexts/DietAllergiesContext";
 
 const t = (key: string) => key;
-const mockUpdateDietAllergies = jest.fn();
+const mockUpdateDietAllergiesAsync = jest.fn();
+const mockGenerateMenu = jest.fn();
 
 jest.mock("../../../hooks/menus/useUpdateDietAllergies", () => ({
   useUpdateDietAllergies: jest.fn(),
+}));
+
+jest.mock("../../../hooks/menus/useGenerateMenu", () => ({
+  useGenerateMenu: jest.fn(),
 }));
 
 jest.mock("react-i18next");
@@ -30,7 +36,11 @@ const renderModal = (isVisible: boolean, onCancel = jest.fn()) =>
 beforeEach(() => {
   jest.clearAllMocks();
   (useUpdateDietAllergies as jest.Mock).mockReturnValue({
-    mutate: mockUpdateDietAllergies,
+    mutateAsync: mockUpdateDietAllergiesAsync.mockResolvedValue(undefined),
+    isPending: false,
+  });
+  (useGenerateMenu as jest.Mock).mockReturnValue({
+    mutate: mockGenerateMenu,
     isPending: false,
   });
 });
@@ -55,9 +65,28 @@ describe("FilterModal - actions", () => {
     expect(onCancel).toHaveBeenCalled();
   });
 
-  it("should call updateDietAllergies when pressing the confirm button", () => {
-    const { getByText } = renderModal(true);
+  it("should call updateDietAllergies then onCancel then generateMenu when pressing confirm", async () => {
+    const onCancel = jest.fn();
+    const { getByText } = renderModal(true, onCancel);
     fireEvent.press(getByText(t("profil.confirm")));
-    expect(mockUpdateDietAllergies).toHaveBeenCalled();
+
+    await waitFor(() => {
+      expect(mockUpdateDietAllergiesAsync).toHaveBeenCalled();
+      expect(onCancel).toHaveBeenCalled();
+      expect(mockGenerateMenu).toHaveBeenCalled();
+    });
+  });
+
+  it("should call onCancel but not generateMenu when updateDietAllergies fails", async () => {
+    mockUpdateDietAllergiesAsync.mockRejectedValue(new Error("fail"));
+    const onCancel = jest.fn();
+    const { getByText } = renderModal(true, onCancel);
+    fireEvent.press(getByText(t("profil.confirm")));
+
+    await waitFor(() => {
+      expect(onCancel).toHaveBeenCalled();
+      expect(mockUpdateDietAllergiesAsync).toHaveBeenCalled();
+    });
+    expect(mockGenerateMenu).not.toHaveBeenCalled();
   });
 });

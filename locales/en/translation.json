@@ -65,6 +65,7 @@
     "updateDietAllergies": "Update my preferences",
     "addToJournal": "Add to journal",
     "updateSuccess": "Your preferences have been updated !",
+    "updateError": "Unable to update your preferences, please try again",
     "loadPreferencesError": "Unable to load your food preferences",
     "day": "Day",
     "breakfast": "Breakfast",

@@ -8,5 +8,6 @@ export const useSnackBarMenus = () => {
   return {
     showGenerateError: () => showError(t("menus.generateError")),
     showUpdateSuccess: () => showSuccess(t("menus.updateSuccess")),
+    showUpdateError: () => showError(t("menus.updateError")),
   };
 };

@@ -4,6 +4,7 @@ import { ui } from "../../../constants/theme/styles";
 import { DietMenu } from "./filter/DietMenu";
 import { AllergiesMenu } from "./filter/AllergiesMenu";
 import { useUpdateDietAllergies } from "../../hooks/menus/useUpdateDietAllergies";
+import { useGenerateMenu } from "../../hooks/menus/useGenerateMenu";
 import AppModal from "../shared/AppModal";
 
 interface FilterModalProps {
@@ -13,10 +14,17 @@ interface FilterModalProps {
 
 export const FilterModal = ({ isVisible, onCancel }: FilterModalProps) => {
   const { t } = useTranslation();
-  const { mutate: updateDietAllergies, isPending } = useUpdateDietAllergies();
+  const { mutateAsync: updateDietAllergiesAsync, isPending: isUpdating } = useUpdateDietAllergies();
+  const { mutate: generateMenu, isPending: isGenerating } = useGenerateMenu();
 
-  const handleUpdate = () => {
-    updateDietAllergies(undefined, { onSettled: onCancel });
+  const handleConfirm = async () => {
+    onCancel();
+    try {
+      await updateDietAllergiesAsync();
+      generateMenu();
+    } catch {
+      // onError in useUpdateDietAllergies handles the error toast
+    }
   };
 
   return (
@@ -24,8 +32,8 @@ export const FilterModal = ({ isVisible, onCancel }: FilterModalProps) => {
       isVisible={isVisible}
       title={t("menus.updateDietAllergies")}
       onCancel={onCancel}
-      onConfirm={handleUpdate}
-      isPending={isPending}
+      onConfirm={handleConfirm}
+      isPending={isUpdating || isGenerating}
     >
       <View className={ui.common.containerForm}>
         <DietMenu />

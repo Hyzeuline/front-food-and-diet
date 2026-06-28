@@ -21,8 +21,8 @@ export const useMenuSwipe = (setSelectedIndex: React.Dispatch<React.SetStateActi
         onPanResponderTerminationRequest: () => true,
         onShouldBlockNativeResponder: () => true,
         onPanResponderRelease: (e, { dx, vx }) => {
-          const isSwipeLeft = dx < -SWIPE_THRESHOLD || vx < -VELOCITY_THRESHOLD;
-          const isSwipeRight = dx > SWIPE_THRESHOLD || vx > VELOCITY_THRESHOLD;
+          const isSwipeLeft = dx < -SWIPE_THRESHOLD || (vx < -VELOCITY_THRESHOLD && dx < 0);
+          const isSwipeRight = dx > SWIPE_THRESHOLD || (vx > VELOCITY_THRESHOLD && dx > 0);
           const delta = isSwipeLeft ? 1 : isSwipeRight ? -1 : 0;
 
           if (delta !== 0) {

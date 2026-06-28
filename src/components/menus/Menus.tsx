@@ -1,5 +1,5 @@
 import { useState, useContext } from "react";
-import { useQueryClient } from "@tanstack/react-query";
+import { useQuery } from "@tanstack/react-query";
 import { View } from "react-native";
 import { useMenuSwipe } from "../../hooks/menus/useMenuSwipe";
 import { type DayResponse } from "../../types/menu";
@@ -12,9 +12,13 @@ import { RegenerateModal } from "./RegenerateModal";
 import { AuthContext } from "../../contexts/AuthContext";
 
 export const Menus = () => {
-  const queryClient = useQueryClient();
   const { user } = useContext(AuthContext);
-  const menu = queryClient.getQueryData<DayResponse[]>(["menu", user?.id]);
+  const { data: menu } = useQuery<DayResponse[]>({
+    queryKey: ["menu", user?.id],
+    queryFn: () => [],
+    enabled: false,
+    staleTime: Infinity,
+  });
   const [selectedIndex, setSelectedIndex] = useState(0);
 
   const [isFilterModalVisible, setIsFilterModalVisible] = useState(false);

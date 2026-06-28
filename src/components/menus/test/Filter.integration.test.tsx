@@ -84,20 +84,25 @@ const renderFilter = () => {
 beforeEach(() => jest.clearAllMocks());
 
 describe("Filter - intégration génération de menu", () => {
-  it("should navigate to /menu/list and store menu in cache after pressing generate", async () => {
+  it("should call PUT then GET, store menu in cache and navigate to /menu/list after pressing generate", async () => {
+    (api.put as jest.Mock).mockResolvedValue({ data: {} });
     (api.get as jest.Mock).mockResolvedValue({ data: mockMenu });
 
     const { getByText } = renderFilter();
     fireEvent.press(getByText("menus.generate"));
 
     await waitFor(() => {
+      expect(api.put).toHaveBeenCalledWith(
+        "/users/1/diet-allergies",
+        { diet: "omnivore", allergies: [] },
+      );
       expect(router.navigate).toHaveBeenCalledWith("/menu/list");
       expect(queryClient.getQueryData(["menu", "1"])).toEqual(mockMenu);
     });
   });
 
-  it("should show an error toast when the API fails during generation", async () => {
-    (api.get as jest.Mock).mockRejectedValue(new Error("Network error"));
+  it("should show an error toast and not call GET when PUT fails", async () => {
+    (api.put as jest.Mock).mockRejectedValue(new Error("Network error"));
 
     const { getByText } = renderFilter();
     fireEvent.press(getByText("menus.generate"));
@@ -106,24 +111,20 @@ describe("Filter - intégration génération de menu", () => {
       expect(Toast.show).toHaveBeenCalledWith(
         expect.objectContaining({ type: "error" }),
       );
+      expect(api.get).not.toHaveBeenCalled();
     });
   });
-});
 
-describe("Filter - intégration mise à jour régime/allergies", () => {
-  it("should show a success toast after successfully updating diet and allergies", async () => {
+  it("should show an error toast when GET fails after a successful PUT", async () => {
     (api.put as jest.Mock).mockResolvedValue({ data: {} });
+    (api.get as jest.Mock).mockRejectedValue(new Error("Network error"));
 
     const { getByText } = renderFilter();
-    fireEvent.press(getByText("menus.updateDietAllergies"));
+    fireEvent.press(getByText("menus.generate"));
 
     await waitFor(() => {
-      expect(api.put).toHaveBeenCalledWith(
-        "/users/1/diet-allergies",
-        { diet: "omnivore", allergies: [] },
-      );
       expect(Toast.show).toHaveBeenCalledWith(
-        expect.objectContaining({ type: "success" }),
+        expect.objectContaining({ type: "error" }),
       );
     });
   });

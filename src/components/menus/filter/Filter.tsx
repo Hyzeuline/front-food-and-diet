@@ -11,8 +11,17 @@ import { useUpdateDietAllergies } from "../../../hooks/menus/useUpdateDietAllerg
 export const Filter = () => {
   const { t } = useTranslation();
   const { mutate: generateMenu, isPending } = useGenerateMenu();
-  const { mutate: updateDietAllergies, isPending: isUpdating } =
+  const { mutateAsync: updateDietAllergiesAsync, isPending: isUpdating } =
     useUpdateDietAllergies();
+
+  const handleGenerate = async () => {
+    try {
+      await updateDietAllergiesAsync();
+      generateMenu();
+    } catch {
+      // onError in useUpdateDietAllergies handles the error toast
+    }
+  };
 
   return (
     <View className={`${ui.common.container} gap-[100px]`}>
@@ -22,16 +31,10 @@ export const Filter = () => {
         <AllergiesMenu />
       </View>
       <AppButton
-        distinctStyle={ui.common.updateButton}
-        label={t("menus.updateDietAllergies")}
-        onPress={() => updateDietAllergies()}
-        disabled={isUpdating}
-      />
-      <AppButton
         distinctStyle="bg-white border-2 border-black flex-row-reverse gap-4"
         label={t("menus.generate")}
-        onPress={() => generateMenu()}
-        disabled={isPending}
+        onPress={handleGenerate}
+        disabled={isPending || isUpdating}
         icon={
           <MaterialCommunityIcons name="chef-hat" size={40} color="black" />
         }
