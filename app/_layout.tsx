@@ -6,14 +6,27 @@ import {
   Quicksand_400Regular,
   Quicksand_700Bold,
 } from "@expo-google-fonts/quicksand";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { QueryClient } from "@tanstack/react-query";
+import { PersistQueryClientProvider } from "@tanstack/react-query-persist-client";
+import { createAsyncStoragePersister } from "@tanstack/query-async-storage-persister";
+import AsyncStorage from "@react-native-async-storage/async-storage";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 import { colors } from "../constants/theme/colors";
 import AuthContextProvider from "../src/contexts/providers/AuthContextProvider";
 import Toast from "react-native-toast-message";
 import { toastConfig } from "../src/components/shared/SnackBar";
 
-const queryClient = new QueryClient();
+const queryClient = new QueryClient({
+  defaultOptions: {
+    queries: {
+      gcTime: Infinity,
+    },
+  },
+});
+
+const asyncStoragePersister = createAsyncStoragePersister({
+  storage: AsyncStorage,
+});
 
 const RootLayout = () => {
   const [fontsLoaded] = useFonts({
@@ -25,7 +38,15 @@ const RootLayout = () => {
 
   return (
     <SafeAreaProvider>
-      <QueryClientProvider client={queryClient}>
+      <PersistQueryClientProvider
+        client={queryClient}
+        persistOptions={{
+          persister: asyncStoragePersister,
+          dehydrateOptions: {
+            shouldDehydrateQuery: (query) => query.queryKey[0] === "menu",
+          },
+        }}
+      >
         <AuthContextProvider>
           <Stack
             screenOptions={{
@@ -34,7 +55,7 @@ const RootLayout = () => {
             }}
           />
         </AuthContextProvider>
-      </QueryClientProvider>
+      </PersistQueryClientProvider>
       <Toast config={toastConfig} />
     </SafeAreaProvider>
   );

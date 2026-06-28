@@ -1,13 +1,15 @@
 import { Redirect } from "expo-router";
+import { useContext } from "react";
+import { useQueryClient } from "@tanstack/react-query";
+import { type DayResponse } from "../../../src/types/menu";
+import { AuthContext } from "../../../src/contexts/AuthContext";
 
 const MenuIndex = () => {
-  const hasMenus = false; // TODO: remplacer par ton vrai check (store, AsyncStorage...)
+  const queryClient = useQueryClient();
+  const { user } = useContext(AuthContext);
+  const menu = queryClient.getQueryData<DayResponse[]>(["menu", user?.id]);
 
-  if (hasMenus) {
-    return <Redirect href="/menu/list" />;
-  }
-
-  return <Redirect href="/menu/filter" />;
+  return <Redirect href={menu && menu.length > 0 ? "/menu/list" : "/menu/filter"} />;
 };
 
 export default MenuIndex;

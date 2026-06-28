@@ -40,10 +40,10 @@ export const SignUpForm = () => {
   if (isPending) return <LoadingScreen />;
 
   return (
-    <View className={ui.container}>
-      <Text className={ui.h1}>{t("authentification.welcome")}</Text>
-      <View className={ui.containerForm}>
-        <Text className={ui.h2}>{t("authentification.username")}</Text>
+    <View className={ui.common.container}>
+      <Text className={ui.common.h1}>{t("authentification.welcome")}</Text>
+      <View className={ui.common.containerForm}>
+        <Text className={ui.common.h2}>{t("authentification.username")}</Text>
         <Controller
           control={control}
           rules={{
@@ -51,7 +51,7 @@ export const SignUpForm = () => {
           }}
           render={({ field: { onChange, onBlur, value } }) => (
             <TextInput
-              className={`${ui.inputAuth} ${ui.h3}`}
+              className={`${ui.user.inputAuth} ${ui.common.h3}`}
               placeholder={t("authentification.username")}
               value={value}
               onChangeText={onChange}
@@ -62,9 +62,9 @@ export const SignUpForm = () => {
           name="username"
         />
         {errors.username && (
-          <Text className={ui.errorMessage}>{errors.username.message}</Text>
+          <Text className={ui.common.errorMessage}>{errors.username.message}</Text>
         )}
-        <Text className={ui.h2}>{t("authentification.email")}</Text>
+        <Text className={ui.common.h2}>{t("authentification.email")}</Text>
         <Controller
           control={control}
           rules={{
@@ -76,7 +76,7 @@ export const SignUpForm = () => {
           }}
           render={({ field: { onChange, onBlur, value } }) => (
             <TextInput
-              className={`${ui.inputAuth} ${ui.h3}`}
+              className={`${ui.user.inputAuth} ${ui.common.h3}`}
               placeholder={t("authentification.email")}
               value={value}
               onChangeText={onChange}
@@ -88,9 +88,9 @@ export const SignUpForm = () => {
           name="email"
         />
         {errors.email && (
-          <Text className={ui.errorMessage}>{errors.email.message}</Text>
+          <Text className={ui.common.errorMessage}>{errors.email.message}</Text>
         )}
-        <Text className={ui.h2}>{t("authentification.password")}</Text>
+        <Text className={ui.common.h2}>{t("authentification.password")}</Text>
         <Controller
           control={control}
           rules={{
@@ -111,9 +111,9 @@ export const SignUpForm = () => {
           name="password"
         />
         {errors.password && (
-          <Text className={ui.errorMessage}>{errors.password.message}</Text>
+          <Text className={ui.common.errorMessage}>{errors.password.message}</Text>
         )}
-        <Text className={ui.h2}>{t("authentification.confirmPassword")}</Text>
+        <Text className={ui.common.h2}>{t("authentification.confirmPassword")}</Text>
         <Controller
           control={control}
           rules={{
@@ -137,13 +137,13 @@ export const SignUpForm = () => {
           name="confirmpassword"
         />
         {errors.confirmpassword && (
-          <Text className={ui.errorMessage}>
+          <Text className={ui.common.errorMessage}>
             {errors.confirmpassword.message}
           </Text>
         )}
-        {isError && <Text className={ui.errorMessage}>{error?.message}</Text>}
+        {isError && <Text className={ui.common.errorMessage}>{error?.message}</Text>}
       </View>
-      <View className={ui.containerButton}>
+      <View className={ui.common.containerButton}>
         <AppButton
           distinctStyle="bg-buttonBgPurple"
           label={t("authentification.signup")}
@@ -151,7 +151,7 @@ export const SignUpForm = () => {
           disabled={isPending}
         />
         <TouchableOpacity onPress={() => router.navigate("/auth/login")}>
-          <Text className={ui.buttonLabel}>
+          <Text className={ui.common.buttonLabel}>
             {t("authentification.redirectSignin")}
           </Text>
         </TouchableOpacity>

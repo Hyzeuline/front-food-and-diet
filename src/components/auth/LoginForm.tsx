@@ -39,10 +39,10 @@ export const LoginForm = () => {
   if (isPending) return <LoadingScreen />;
 
   return (
-    <View className={ui.container}>
-      <View className={ui.containerForm}>
-        <Text className={ui.h1}>{t("authentification.welcome")}</Text>
-        <Text className={ui.h2}>{t("authentification.email")}</Text>
+    <View className={ui.common.container}>
+      <View className={ui.common.containerForm}>
+        <Text className={ui.common.h1}>{t("authentification.welcome")}</Text>
+        <Text className={ui.common.h2}>{t("authentification.email")}</Text>
         <Controller
           control={control}
           rules={{
@@ -54,7 +54,7 @@ export const LoginForm = () => {
           }}
           render={({ field: { onChange, onBlur, value } }) => (
             <TextInput
-              className={`${ui.inputAuth} ${ui.h3}`}
+              className={`${ui.user.inputAuth} ${ui.common.h3}`}
               placeholder={t("authentification.email")}
               value={value}
               onChangeText={onChange}
@@ -66,9 +66,9 @@ export const LoginForm = () => {
           name="email"
         />
         {errors.email && (
-          <Text className={ui.errorMessage}>{errors.email.message}</Text>
+          <Text className={ui.common.errorMessage}>{errors.email.message}</Text>
         )}
-        <Text className={ui.h2}>{t("authentification.password")}</Text>
+        <Text className={ui.common.h2}>{t("authentification.password")}</Text>
         <Controller
           control={control}
           rules={{
@@ -86,15 +86,15 @@ export const LoginForm = () => {
         />
 
         {errors.password && (
-          <Text className={ui.errorMessage}>{errors.password.message}</Text>
+          <Text className={ui.common.errorMessage}>{errors.password.message}</Text>
         )}
-        {isError && <Text className={ui.errorMessage}>{error?.message}</Text>}
+        {isError && <Text className={ui.common.errorMessage}>{error?.message}</Text>}
       </View>
-      <View className={ui.containerButton}>
+      <View className={ui.common.containerButton}>
         <TouchableOpacity
           onPress={() => router.navigate("/auth/forgot-password")}
         >
-          <Text className={ui.buttonLabel}>
+          <Text className={ui.common.buttonLabel}>
             {t("authentification.forgotPassword")}
           </Text>
         </TouchableOpacity>
@@ -105,7 +105,7 @@ export const LoginForm = () => {
           disabled={isPending}
         />
         <TouchableOpacity onPress={() => router.navigate("/auth/signup")}>
-          <Text className={ui.buttonLabel}>
+          <Text className={ui.common.buttonLabel}>
             {t("authentification.redirectSignup")}
           </Text>
         </TouchableOpacity>
