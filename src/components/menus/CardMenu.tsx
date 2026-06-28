@@ -5,7 +5,7 @@ import {
   Octicons,
   FontAwesome,
 } from "@expo/vector-icons";
-import { shadows, ui } from "../../../constants/theme/styles";
+import { ui } from "../../../constants/theme/styles";
 import AppButton from "../shared/AppButton";
 
 type MealType = "breakfast" | "lunch" | "dinner";

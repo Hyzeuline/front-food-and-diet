@@ -3,7 +3,6 @@ import { Text, TextInput, View } from "react-native";
 import { ui } from "../../../constants/theme/styles";
 import { useTranslation } from "react-i18next";
 import AppButton from "../shared/AppButton";
-import { BackButton } from "../shared/BackButton";
 import { Ionicons } from "@expo/vector-icons";
 
 import { LanguageMenu } from "./LanguageMenu";

@@ -13,7 +13,6 @@ jest.mock("@expo/vector-icons");
 jest.mock("../../../hooks/menus/useMenuSwipe", () => ({
   useMenuSwipe: () => ({
     panHandlers: {},
-    selectedIndexRef: { current: 0 },
   }),
 }));
 

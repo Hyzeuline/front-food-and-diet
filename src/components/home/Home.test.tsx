@@ -1,6 +1,6 @@
 import { render, fireEvent } from "@testing-library/react-native";
 import { router } from "expo-router";
-import { createElement, type ReactNode } from "react";
+import { createElement } from "react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { AuthContext } from "../../contexts/AuthContext";
 import { Home } from "./Home";

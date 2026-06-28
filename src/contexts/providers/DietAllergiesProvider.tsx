@@ -33,7 +33,7 @@ const DietAllergiesProvider = ({ children }: TProps) => {
           textColor: colors.textError,
         });
       });
-  }, [user?.id]);
+  }, [user?.id, t]);
 
   return (
     <DietAllergiesContext.Provider value={{ diet, allergies, setDiet, setAllergies }}>

@@ -29,7 +29,7 @@ export const LoginForm = () => {
 
   const onLogin = (data: TLoginData) => {
     mutate(data, {
-      onSuccess: async ({ token, username }) => {
+      onSuccess: async ({ token }) => {
         await login(token);
         router.navigate("/home");
       },

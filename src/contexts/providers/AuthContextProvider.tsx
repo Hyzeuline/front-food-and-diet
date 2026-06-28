@@ -43,7 +43,7 @@ const AuthContextProvider = ({ children }: TProps) => {
             user: { id, username, email },
           });
         }
-      } catch (error) {
+      } catch {
         await SecureStore.deleteItemAsync(TOKEN_KEY);
       } finally {
         setAuthState(prev => ({ ...prev, isLoading: false }));

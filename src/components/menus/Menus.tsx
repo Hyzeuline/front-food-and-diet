@@ -21,8 +21,7 @@ export const Menus = () => {
   const [isGenerateModalVisible, setIsGenerateModalVisible] = useState(false);
   const selectedDay = menu?.[selectedIndex];
 
-  const { panHandlers, selectedIndexRef } = useMenuSwipe(setSelectedIndex);
-  selectedIndexRef.current = selectedIndex;
+  const { panHandlers } = useMenuSwipe(setSelectedIndex);
 
   return (
     <View className={ui.menus.wrapper}>
