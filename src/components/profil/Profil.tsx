@@ -1,3 +1,4 @@
+import { colors } from "../../../constants/theme/colors";
 import { Controller, useForm } from "react-hook-form";
 import { Text, TextInput, View } from "react-native";
 import { ui } from "../../../constants/theme/styles";
@@ -36,7 +37,7 @@ export const Profil = () => {
     <View className={ui.profil.profilWrapper}>
       <View className={ui.profil.profilContent}>
         <View className={ui.common.container}>
-          <Ionicons name="person-circle-outline" size={70} color="black" />
+          <Ionicons name="person-circle-outline" size={70} color={colors.iconPrimary} />
           <Text className={ui.common.h1}>{t("profil.profilTitle")}</Text>
         </View>
         <View className={ui.common.containerForm}>
