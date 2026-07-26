@@ -12,7 +12,7 @@ jest.mock("../../../../hooks/menus/useGenerateMenu", () => ({
 
 jest.mock("../../../../hooks/menus/useUpdateDietAllergies", () => ({
   useUpdateDietAllergies: jest.fn().mockReturnValue({
-    mutateAsync: jest.fn().mockResolvedValue(undefined),
+    mutate: jest.fn((_, { onSuccess }) => onSuccess?.()),
     isPending: false,
   }),
 }));

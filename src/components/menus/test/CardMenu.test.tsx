@@ -8,10 +8,9 @@ const t = (key: string) => key;
 
 const defaultProps = {
   type: "lunch" as const,
-  title: "Déjeuner",
   dishes: ["Poulet rôti", "Haricots verts"],
   imageUrl: null,
-  onAddToJournal: jest.fn(),
+  onAddToDiary: jest.fn(),
 };
 
 const renderCard = (props = {}) =>
@@ -22,7 +21,7 @@ beforeEach(() => jest.clearAllMocks());
 describe("CardMenu - display", () => {
   it("should display the meal title", () => {
     const { getByText } = renderCard();
-    expect(getByText("Déjeuner")).toBeOnTheScreen();
+    expect(getByText("menus.lunch")).toBeOnTheScreen();
   });
 
   it("should display all dishes", () => {
@@ -31,9 +30,9 @@ describe("CardMenu - display", () => {
     expect(getByText("Haricots verts")).toBeOnTheScreen();
   });
 
-  it("should display the addToJournal button", () => {
+  it("should display the addToDiary button", () => {
     const { getByText } = renderCard();
-    expect(getByText(t("menus.addToJournal"))).toBeOnTheScreen();
+    expect(getByText(t("menus.addToDiary"))).toBeOnTheScreen();
   });
 
   it("should not render image when imageUrl is null", () => {
@@ -48,10 +47,10 @@ describe("CardMenu - display", () => {
 });
 
 describe("CardMenu - actions", () => {
-  it("should call onAddToJournal when pressing the button", () => {
-    const onAddToJournal = jest.fn();
-    const { getByText } = renderCard({ onAddToJournal });
-    fireEvent.press(getByText(t("menus.addToJournal")));
-    expect(onAddToJournal).toHaveBeenCalled();
+  it("should call onAddToDiary when pressing the button", () => {
+    const onAddToDiary = jest.fn();
+    const { getByText } = renderCard({ onAddToDiary });
+    fireEvent.press(getByText(t("menus.addToDiary")));
+    expect(onAddToDiary).toHaveBeenCalled();
   });
 });

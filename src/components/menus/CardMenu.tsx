@@ -1,67 +1,38 @@
+import { colors } from "../../../constants/theme/colors";
 import { Image, Text, View } from "react-native";
 import { useTranslation } from "react-i18next";
-import {
-  MaterialCommunityIcons,
-  Octicons,
-  FontAwesome,
-} from "@expo/vector-icons";
 import { ui } from "../../../constants/theme/styles";
+import { MEAL_CONFIG } from "../../config/mealConfig";
 import AppButton from "../shared/AppButton";
+import Card from "../shared/Card";
+import Entypo from "@expo/vector-icons/Entypo";
 
 type MealType = "breakfast" | "lunch" | "dinner";
 
 type CardMenuProps = {
   type: MealType;
-  title: string;
   dishes: string[];
   imageUrl: string | null;
-  onAddToJournal: () => void;
-};
-
-const MEAL_CONFIG: Record<
-  MealType,
-  { iconCircleBg: string; icon: React.ReactNode }
-> = {
-  breakfast: {
-    iconCircleBg: "bg-buttonBgGreen",
-    icon: (
-      <MaterialCommunityIcons name="weather-sunset" size={24} color="black" />
-    ),
-  },
-  lunch: {
-    iconCircleBg: "bg-background",
-    icon: <Octicons name="sun" size={24} color="black" />,
-  },
-  dinner: {
-    iconCircleBg: "bg-buttonBgPurple",
-    icon: <FontAwesome name="moon-o" size={24} color="black" />,
-  },
+  onAddToDiary: () => void;
 };
 
 export const CardMenu = ({
   type,
-  title,
   dishes,
   imageUrl,
-  onAddToJournal,
+  onAddToDiary,
 }: CardMenuProps) => {
   const { t } = useTranslation();
-  const { iconCircleBg, icon } = MEAL_CONFIG[type];
+  const { iconCircleBg, icon, labelKey } = MEAL_CONFIG[type];
 
   return (
-    <View className={ui.menus.card}>
-      <View className={ui.menus.cardHeader}>
-        <View className={`${ui.menus.cardIconCircle} ${iconCircleBg}`}>
-          {icon}
-        </View>
-        <Text className={ui.common.h3}>{title}</Text>
-      </View>
-      <View className={ui.menus.cardContent}>
+    <Card icon={icon} iconCircleBg={iconCircleBg} title={t(labelKey)}>
+      <View className={ui.common.cardContent}>
         <View className={ui.menus.cardDishes}>
           {dishes.map((dish, index) => (
             <View key={index} className={ui.menus.cardDishItem}>
               <Text className={ui.menus.cardBullet}>•</Text>
-              <Text className={ui.menus.cardDishText}>{dish}</Text>
+              <Text className={ui.common.cardDishText}>{dish}</Text>
             </View>
           ))}
         </View>
@@ -78,11 +49,12 @@ export const CardMenu = ({
         )}
       </View>
       <AppButton
-        distinctStyle={ui.menus.addToJournalBtn}
-        labelStyle={ui.menus.addToJournalBtnLabel}
-        label={t("menus.addToJournal")}
-        onPress={onAddToJournal}
+        distinctStyle={ui.menus.addToDiaryBtn}
+        labelStyle={ui.menus.addToDiaryBtnLabel}
+        label={t("menus.addToDiary")}
+        icon={<Entypo name="plus" size={24} color={colors.iconPrimary} />}
+        onPress={onAddToDiary}
       />
-    </View>
+    </Card>
   );
 };

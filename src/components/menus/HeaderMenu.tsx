@@ -1,3 +1,4 @@
+import { colors } from "../../../constants/theme/colors";
 import { Text, View } from "react-native";
 import { useTranslation } from "react-i18next";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
@@ -32,7 +33,7 @@ export const HeaderMenu = ({
           label={t("menus.regenerate")}
           onPress={onOpenRegenerateModal}
           icon={
-            <MaterialCommunityIcons name="chef-hat" size={24} color="black" />
+            <MaterialCommunityIcons name="chef-hat" size={24} color={colors.iconPrimary} />
           }
         />
       </View>
