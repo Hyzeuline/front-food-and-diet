@@ -14,4 +14,6 @@ export const colors = {
   textSuccess: "#05B222",
   textAnalyse: "#FFFFFF",
   iconSecondary: "#555555",
+  iconPrimary: "#000000",
+  iconOnAccent: "#FFFFFF",
 } as const;

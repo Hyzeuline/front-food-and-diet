@@ -1,3 +1,4 @@
+import { colors } from "../../../constants/theme/colors";
 import { Text, View, Pressable, ScrollView } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { ReactNode } from "react";
@@ -34,31 +35,35 @@ export const MultiSelectMenu = ({
   const chevronIcon = open ? "chevron-up" : "chevron-down";
 
   const selectedLabel =
-    values.length === 1 ? items.find(i => i.value === values[0])?.label : undefined;
+    values.length === 1
+      ? items.find(i => i.value === values[0])?.label
+      : undefined;
 
-  const buttonLabel = !hasValues ? (emptyLabel ?? label) : (selectedLabel ?? label);
+  const buttonLabel = !hasValues
+    ? (emptyLabel ?? label)
+    : (selectedLabel ?? label);
 
   return (
     <View className={ui.filter.filterSection}>
       <Text className={ui.common.h3}>{label}</Text>
       <View>
         <Pressable onPress={toggle} className={ui.filter.filterButton}>
-          <Text className={`${ui.common.h4} flex-1`}>{buttonLabel}</Text>
+          <Text className={ui.filter.dropdownLabel}>{buttonLabel}</Text>
           {hasValues && (
             <View className={ui.filter.badgeWrapper}>
               <View className={ui.filter.badgeBg}>
                 <Text className={ui.filter.badge}>{values.length}</Text>
               </View>
               <Pressable onPress={handleClear}>
-                <Ionicons name="close-circle" size={22} color="black" />
+                <Ionicons
+                  name="close-circle"
+                  size={22}
+                  color={colors.iconPrimary}
+                />
               </Pressable>
             </View>
           )}
-          <Ionicons
-            name={chevronIcon}
-            size={16}
-            color="gray"
-          />
+          <Ionicons name={chevronIcon} size={16} color={colors.iconSecondary} />
         </Pressable>
         {open && (
           <View className={`${ui.filter.dropDown} max-h-52`}>
@@ -69,16 +74,20 @@ export const MultiSelectMenu = ({
                   <Pressable
                     key={item.value}
                     onPress={() => toggleItem(item.value)}
-                    className={`${ui.filter.dropDownItem} ${selected ? "bg-buttonBgGreen" : "bg-buttonBgWhite"}`}
+                    className={`${ui.filter.dropDownItem} ${selected ? ui.filter.dropdownItemActive : ui.filter.dropdownItemInactive}`}
                   >
                     {item.icon && <View>{item.icon}</View>}
                     <Text
-                      className={`${ui.common.h3} flex-1 ${selected ? "text-white" : ""}`}
+                      className={`${ui.filter.dropdownItemLabel} ${selected ? ui.filter.dropdownItemLabelActive : ""}`}
                     >
                       {item.label}
                     </Text>
                     {selected && (
-                      <Ionicons name="checkmark" size={18} color="white" />
+                      <Ionicons
+                        name="checkmark"
+                        size={18}
+                        color={colors.iconOnAccent}
+                      />
                     )}
                   </Pressable>
                 );
