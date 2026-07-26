@@ -69,10 +69,10 @@ describe("Home - navigation", () => {
     expect(router.navigate).toHaveBeenCalledWith("/menu/filter");
   });
 
-  it("should navigate to /user/food-dairy when pressing myFoodDairy button", () => {
+  it("should navigate to /(tabs)/diary when pressing myFoodDairy button", () => {
     const { getByText } = renderHome();
     fireEvent.press(getByText(t("home.myFoodDairy")));
-    expect(router.navigate).toHaveBeenCalledWith("/user/food-dairy");
+    expect(router.navigate).toHaveBeenCalledWith("/(tabs)/diary");
   });
 
   it("should navigate to /user/recipes when pressing myRecipes button", () => {

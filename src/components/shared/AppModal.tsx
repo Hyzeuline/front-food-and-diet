@@ -1,5 +1,11 @@
 import { ReactNode } from "react";
-import { Modal, Text, View } from "react-native";
+import {
+  Modal,
+  ScrollView,
+  Text,
+  useWindowDimensions,
+  View,
+} from "react-native";
 
 import { useTranslation } from "react-i18next";
 import AppButton from "./AppButton";
@@ -12,6 +18,8 @@ interface AppModalProps {
   onConfirm: () => void;
   isPending?: boolean;
   children?: ReactNode;
+  contentStyle?: string;
+  scrollable?: boolean;
 }
 
 const AppModal = ({
@@ -21,8 +29,11 @@ const AppModal = ({
   onConfirm,
   isPending,
   children,
+  contentStyle,
+  scrollable = false,
 }: AppModalProps) => {
   const { t } = useTranslation();
+  const { height } = useWindowDimensions();
 
   return (
     <Modal
@@ -32,11 +43,23 @@ const AppModal = ({
       onRequestClose={onCancel}
     >
       <View className={ui.common.modalBackdrop}>
-        <View className={ui.common.modal}>
+        <View className={`${ui.common.modal} ${contentStyle ?? "bg-white"}`}>
           {title && (
             <Text className={`${ui.common.h1} text-center`}>{title}</Text>
           )}
-          {children}
+          {children &&
+            (scrollable ? (
+              <ScrollView
+                style={{ maxHeight: height * 0.6 }}
+                contentContainerStyle={{ gap: 24 }}
+                showsVerticalScrollIndicator={false}
+                keyboardShouldPersistTaps="handled"
+              >
+                {children}
+              </ScrollView>
+            ) : (
+              children
+            ))}
           <View className={ui.common.containerModalButton}>
             <AppButton
               label={t("profil.cancel")}

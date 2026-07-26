@@ -16,12 +16,12 @@ export const DateList = ({ selectedIndex, onSelect }: DateListProps) => {
   const { i18n } = useTranslation();
   const queryClient = useQueryClient();
   const { user } = useContext(AuthContext);
-  const generatedAt = queryClient.getQueryData<Date>([
+  const generatedAt = queryClient.getQueryData<Date | string>([
     "menu-generated-at",
     user?.id,
   ]);
 
-  const startDate = generatedAt ?? new Date();
+  const startDate = generatedAt ? new Date(generatedAt) : new Date();
   const days = getWeekDays(startDate, i18n.language);
 
   return (

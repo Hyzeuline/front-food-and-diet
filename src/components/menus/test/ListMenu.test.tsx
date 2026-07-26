@@ -35,7 +35,11 @@ const mockPanHandlers = {};
 describe("ListMenu - display", () => {
   it("should render nothing when selectedDay is undefined", () => {
     const { queryByText } = render(
-      <ListMenu selectedDay={undefined} panHandlers={mockPanHandlers as never} />,
+      <ListMenu
+        selectedDay={undefined}
+        panHandlers={mockPanHandlers as never}
+        onAddToDiary={jest.fn()}
+      />,
     );
     expect(queryByText(t("menus.breakfast"))).toBeNull();
     expect(queryByText(t("menus.lunch"))).toBeNull();
@@ -44,7 +48,11 @@ describe("ListMenu - display", () => {
 
   it("should render 3 meal cards when selectedDay is provided", () => {
     const { getByText } = render(
-      <ListMenu selectedDay={mockDay} panHandlers={mockPanHandlers as never} />,
+      <ListMenu
+        selectedDay={mockDay}
+        panHandlers={mockPanHandlers as never}
+        onAddToDiary={jest.fn()}
+      />,
     );
     expect(getByText(t("menus.breakfast"))).toBeOnTheScreen();
     expect(getByText(t("menus.lunch"))).toBeOnTheScreen();
@@ -53,7 +61,11 @@ describe("ListMenu - display", () => {
 
   it("should render the French dish titles when language is fr", () => {
     const { getByText } = render(
-      <ListMenu selectedDay={mockDay} panHandlers={mockPanHandlers as never} />,
+      <ListMenu
+        selectedDay={mockDay}
+        panHandlers={mockPanHandlers as never}
+        onAddToDiary={jest.fn()}
+      />,
     );
     expect(getByText("Tartines")).toBeOnTheScreen();
     expect(getByText("Poulet rôti")).toBeOnTheScreen();

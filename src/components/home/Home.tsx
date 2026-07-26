@@ -1,3 +1,4 @@
+import { colors } from "../../../constants/theme/colors";
 import { Text, TouchableOpacity, View } from "react-native";
 import AppButton from "../shared/AppButton";
 import { useTranslation } from "react-i18next";
@@ -27,10 +28,10 @@ export const Home = () => {
     <>
       <View className={ui.home.headerButton}>
         <TouchableOpacity onPress={() => router.navigate("/profil")}>
-          <Ionicons name="person-circle-outline" size={40} color="black" />
+          <Ionicons name="person-circle-outline" size={40} color={colors.iconPrimary} />
         </TouchableOpacity>
         <TouchableOpacity onPress={logout}>
-          <MaterialCommunityIcons name="logout" size={40} color="black" />
+          <MaterialCommunityIcons name="logout" size={40} color={colors.iconPrimary} />
         </TouchableOpacity>
       </View>
       <View className={ui.common.container}>
@@ -48,7 +49,7 @@ export const Home = () => {
         <AppButton
           distinctStyle={`bg-buttonBgGreen ${ui.home.homePageButton}`}
           label={t("home.myFoodDairy")}
-          onPress={() => router.navigate("/user/food-dairy")}
+          onPress={() => router.navigate("/(tabs)/diary")}
           icon={<FontAwesome5 name="book" size={50} color="white" />}
         />
         <AppButton

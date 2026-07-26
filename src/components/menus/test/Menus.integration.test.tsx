@@ -1,6 +1,6 @@
 /**
  * Tests d'intégration — Menus
- * Couches réelles : useGenerateMenu, useUpdateDietAllergies, useMenuSwipe, useSnackBarMenus,
+ * Couches réelles : useGenerateMenu, useUpdateDietAllergies, useMenuDateNavigation, useSnackBarMenus,
  *                   HeaderMenu, DateList, ListMenu, FilterModal, RegenerateModal
  * Couches mockées  : api (réseau), expo-router, react-native-toast-message, getWeekDays
  */

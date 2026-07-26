@@ -5,7 +5,7 @@ import { useGenerateMenu } from "../../../hooks/menus/useGenerateMenu";
 import { DietAllergiesContext } from "../../../contexts/DietAllergiesContext";
 
 const t = (key: string) => key;
-const mockUpdateDietAllergiesAsync = jest.fn();
+const mockUpdateDietAllergies = jest.fn();
 const mockGenerateMenu = jest.fn();
 
 jest.mock("../../../hooks/menus/useUpdateDietAllergies", () => ({
@@ -36,7 +36,9 @@ const renderModal = (isVisible: boolean, onCancel = jest.fn()) =>
 beforeEach(() => {
   jest.clearAllMocks();
   (useUpdateDietAllergies as jest.Mock).mockReturnValue({
-    mutateAsync: mockUpdateDietAllergiesAsync.mockResolvedValue(undefined),
+    mutate: mockUpdateDietAllergies.mockImplementation((_, { onSuccess }) =>
+      onSuccess?.(),
+    ),
     isPending: false,
   });
   (useGenerateMenu as jest.Mock).mockReturnValue({
@@ -71,21 +73,21 @@ describe("FilterModal - actions", () => {
     fireEvent.press(getByText(t("profil.confirm")));
 
     await waitFor(() => {
-      expect(mockUpdateDietAllergiesAsync).toHaveBeenCalled();
+      expect(mockUpdateDietAllergies).toHaveBeenCalled();
       expect(onCancel).toHaveBeenCalled();
       expect(mockGenerateMenu).toHaveBeenCalled();
     });
   });
 
   it("should call onCancel but not generateMenu when updateDietAllergies fails", async () => {
-    mockUpdateDietAllergiesAsync.mockRejectedValue(new Error("fail"));
+    mockUpdateDietAllergies.mockImplementation(() => {});
     const onCancel = jest.fn();
     const { getByText } = renderModal(true, onCancel);
     fireEvent.press(getByText(t("profil.confirm")));
 
     await waitFor(() => {
       expect(onCancel).toHaveBeenCalled();
-      expect(mockUpdateDietAllergiesAsync).toHaveBeenCalled();
+      expect(mockUpdateDietAllergies).toHaveBeenCalled();
     });
     expect(mockGenerateMenu).not.toHaveBeenCalled();
   });

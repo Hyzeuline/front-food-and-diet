@@ -14,17 +14,12 @@ interface FilterModalProps {
 
 export const FilterModal = ({ isVisible, onCancel }: FilterModalProps) => {
   const { t } = useTranslation();
-  const { mutateAsync: updateDietAllergiesAsync, isPending: isUpdating } = useUpdateDietAllergies();
+  const { mutate: updateDietAllergies, isPending: isUpdating } = useUpdateDietAllergies();
   const { mutate: generateMenu, isPending: isGenerating } = useGenerateMenu();
 
-  const handleConfirm = async () => {
+  const handleConfirm = () => {
     onCancel();
-    try {
-      await updateDietAllergiesAsync();
-      generateMenu();
-    } catch {
-      // onError in useUpdateDietAllergies handles the error toast
-    }
+    updateDietAllergies(undefined, { onSuccess: () => generateMenu() });
   };
 
   return (

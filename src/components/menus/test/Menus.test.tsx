@@ -10,8 +10,8 @@ const t = (key: string) => key;
 jest.mock("react-i18next");
 jest.mock("@expo/vector-icons");
 
-jest.mock("../../../hooks/menus/useMenuSwipe", () => ({
-  useMenuSwipe: () => ({
+jest.mock("../../../hooks/menus/useMenuDateNavigation", () => ({
+  useMenuDateNavigation: () => ({
     panHandlers: {},
   }),
 }));

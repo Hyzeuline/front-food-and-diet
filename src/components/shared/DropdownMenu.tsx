@@ -1,11 +1,13 @@
 import { Text, View, Pressable } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
+import { ReactNode } from "react";
 import { ui } from "../../../constants/theme/styles";
 import { useToggle } from "../../hooks/shared/useToggle";
+import { colors } from "../../../constants/theme/colors";
 
 interface DropdownMenuProps {
   label: string;
-  items: { label: string; value: string }[];
+  items: { label: string; value: string; icon?: ReactNode }[];
   value: string | null;
   onChange: (value: string) => void;
 }
@@ -19,7 +21,8 @@ export const DropdownMenu = ({
   const [open, toggle] = useToggle(false);
 
   const chevronIcon = open ? "chevron-up" : "chevron-down";
-  const selectedLabel = items.find(item => item.value === value)?.label;
+  const selectedItem = items.find(item => item.value === value);
+  const selectedLabel = selectedItem?.label;
 
   const handleSelect = (val: string) => {
     onChange(val);
@@ -27,18 +30,21 @@ export const DropdownMenu = ({
   };
 
   const itemClass = (val: string) =>
-    `${ui.filter.dropDownOption} ${val === value ? "bg-buttonBgGreen" : "bg-buttonBgWhite"}`;
+    `${ui.filter.dropDownItem} ${val === value ? ui.filter.dropdownItemActive : ui.filter.dropdownItemInactive}`;
 
   const labelClass = (val: string) =>
-    `${ui.common.h3} ${val === value ? "text-white" : ""}`;
+    `${ui.filter.dropdownItemLabel} ${val === value ? ui.filter.dropdownItemLabelActive : ""}`;
 
   return (
     <View className={ui.filter.filterSection}>
       <Text className={ui.common.h3}>{label}</Text>
       <View>
         <Pressable onPress={toggle} className={ui.filter.filterButton}>
-          <Text className={ui.common.h4}>{selectedLabel ?? label}</Text>
-          <Ionicons name={chevronIcon} size={16} color="gray" />
+          {selectedItem?.icon && <View>{selectedItem.icon}</View>}
+          <Text className={ui.filter.dropdownLabel}>
+            {selectedLabel ?? label}
+          </Text>
+          <Ionicons name={chevronIcon} size={16} color={colors.iconSecondary} />
         </Pressable>
         {open && (
           <View className={ui.filter.dropDown}>
@@ -48,7 +54,11 @@ export const DropdownMenu = ({
                 onPress={() => handleSelect(item.value)}
                 className={itemClass(item.value)}
               >
+                {item.icon && <View>{item.icon}</View>}
                 <Text className={labelClass(item.value)}>{item.label}</Text>
+                {item.value === value && (
+                  <Ionicons name="checkmark" size={18} color={colors.iconOnAccent} />
+                )}
               </Pressable>
             ))}
           </View>

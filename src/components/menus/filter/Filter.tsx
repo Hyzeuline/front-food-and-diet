@@ -1,3 +1,4 @@
+import { colors } from "../../../../constants/theme/colors";
 import { useTranslation } from "react-i18next";
 import { Text, View } from "react-native";
 import { ui } from "../../../../constants/theme/styles";
@@ -11,16 +12,11 @@ import { useUpdateDietAllergies } from "../../../hooks/menus/useUpdateDietAllerg
 export const Filter = () => {
   const { t } = useTranslation();
   const { mutate: generateMenu, isPending } = useGenerateMenu();
-  const { mutateAsync: updateDietAllergiesAsync, isPending: isUpdating } =
+  const { mutate: updateDietAllergies, isPending: isUpdating } =
     useUpdateDietAllergies();
 
-  const handleGenerate = async () => {
-    try {
-      await updateDietAllergiesAsync();
-      generateMenu();
-    } catch {
-      // onError in useUpdateDietAllergies handles the error toast
-    }
+  const handleGenerate = () => {
+    updateDietAllergies(undefined, { onSuccess: () => generateMenu() });
   };
 
   return (
@@ -36,7 +32,7 @@ export const Filter = () => {
         onPress={handleGenerate}
         disabled={isPending || isUpdating}
         icon={
-          <MaterialCommunityIcons name="chef-hat" size={40} color="black" />
+          <MaterialCommunityIcons name="chef-hat" size={40} color={colors.iconPrimary} />
         }
       />
     </View>
