@@ -1,3 +1,27 @@
+import { type EdgeInsets } from "react-native-safe-area-context";
+import { colors } from "./colors";
+
+export const tabScreenOptions = (insets: EdgeInsets) => ({
+  headerShown: false,
+  tabBarActiveTintColor: colors.buttonBgGreen,
+  tabBarInactiveTintColor: colors.tabInactive,
+  tabBarStyle: {
+    backgroundColor: colors.background,
+    borderTopColor: colors.ringTrack,
+    borderTopWidth: 1,
+    height: 64 + insets.bottom,
+    paddingTop: 10,
+    paddingBottom: insets.bottom + 8,
+  },
+  tabBarItemStyle: {
+    gap: 2,
+  },
+  tabBarLabelStyle: {
+    fontFamily: "Quicksand_700Bold",
+    fontSize: 12,
+  },
+});
+
 export const ui = {
   common: {
     screen: "flex-grow px-8 py-6",
@@ -73,8 +97,36 @@ export const ui = {
     deleteLinkLabel: "text-textError font-quicksand-bold text-base",
   },
   home: {
-    homePageButton: "w-80 h-40 gap-4",
     headerButton: "flex-row justify-between items-center",
+    container: "flex-1 gap-5",
+    title: "text-3xl font-poppins-bold text-textMain text-center",
+    nutritionCard:
+      "self-center w-2/3 bg-buttonBgWhite rounded-3xl border border-gray-300 p-5 items-center gap-2",
+    nutritionCount: "text-xl font-poppins-bold text-textMain text-center",
+    nutritionUnit: "text-lg font-poppins-bold text-textMuted text-center",
+    nutritionSubtitle: "text-sm font-poppins text-textMuted text-center",
+    balanceBadge: "rounded-full px-3 py-1 mt-1",
+    balanceBadgeLabel: "text-sm font-poppins-bold text-center",
+    actionsRow: "flex-row gap-4",
+    actionCard: "flex-1 rounded-2xl border-2 p-4 gap-6 min-h-[116px]",
+    actionCardLabel: "font-poppins-bold text-base",
+    sectionLabel: "text-sm font-poppins-bold text-textMuted tracking-widest",
+    nextMealCard:
+      "flex-row items-center gap-4 bg-background rounded-2xl border border-gray-300 p-4",
+    nextMealImage:
+      "w-20 h-20 rounded-2xl bg-buttonBgWhite border border-gray-300 items-center justify-center overflow-hidden",
+    nextMealImageFull: "w-full h-full",
+    nextMealBody: "flex-1 gap-1",
+    nextMealType: "text-base font-poppins-bold text-textMain",
+    nextMealDishes: "gap-1",
+    nextMealDishRow: "flex-row items-start gap-2",
+    nextMealBullet: "text-sm font-poppins text-textMuted",
+    nextMealDish: "text-sm font-poppins text-textMuted flex-1",
+    generateCard: "flex-row items-center gap-4 bg-buttonBgPurple rounded-2xl p-5",
+    generateIconBox: "w-11 h-11 rounded-full bg-white/20 items-center justify-center",
+    generateBody: "flex-1 gap-1",
+    generateTitle: "font-poppins-bold text-textAnalyse text-lg",
+    generateSubtitle: "font-poppins text-textAnalyse text-sm opacity-90",
   },
   filter: {
     filterSection: "self-stretch gap-3",

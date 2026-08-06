@@ -14,6 +14,7 @@ module.exports = {
       fontFamily: {
         quicksand: ["Quicksand_400Regular"],
         "quicksand-bold": ["Quicksand_700Bold"],
+        poppins: ["Poppins_400Regular"],
         "poppins-bold": ["Poppins_700Bold"],
       },
       boxShadow: {
