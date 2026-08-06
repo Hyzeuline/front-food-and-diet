@@ -20,7 +20,7 @@ export const EmptyStateDiary = ({ onAddMeal }: EmptyStateDiaryProps) => {
         {t("diary.emptyState")}
       </Text>
       <AppButton
-        distinctStyle={ui.menus.addToDiaryBtn}
+        className={ui.menus.addToDiaryBtn}
         labelStyle={ui.menus.addToDiaryBtnLabel}
         label={t("diary.addMeal")}
         icon={<Entypo name="plus" size={24} color={colors.iconPrimary} />}

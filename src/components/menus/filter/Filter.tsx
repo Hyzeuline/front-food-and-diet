@@ -27,7 +27,7 @@ export const Filter = () => {
         <AllergiesMenu />
       </View>
       <AppButton
-        distinctStyle="bg-white border-2 border-black flex-row-reverse gap-4"
+        className="bg-white border-2 border-black flex-row-reverse gap-4"
         label={t("menus.generate")}
         onPress={handleGenerate}
         disabled={isPending || isUpdating}

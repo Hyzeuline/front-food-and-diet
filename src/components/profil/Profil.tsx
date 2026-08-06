@@ -1,10 +1,10 @@
 import { colors } from "../../../constants/theme/colors";
 import { Controller, useForm } from "react-hook-form";
-import { Text, TextInput, View } from "react-native";
+import { Text, TextInput, TouchableOpacity, View } from "react-native";
 import { ui } from "../../../constants/theme/styles";
 import { useTranslation } from "react-i18next";
 import AppButton from "../shared/AppButton";
-import { Ionicons } from "@expo/vector-icons";
+import { Foundation, Ionicons } from "@expo/vector-icons";
 
 import { LanguageMenu } from "./LanguageMenu";
 import { DeleteAccountModal } from "./DeleteAccountModal";
@@ -34,14 +34,19 @@ export const Profil = () => {
   });
 
   return (
-    <View className={ui.profil.profilWrapper}>
-      <View className={ui.profil.profilContent}>
-        <View className={ui.common.container}>
-          <Ionicons name="person-circle-outline" size={70} color={colors.iconPrimary} />
-          <Text className={ui.common.h1}>{t("profil.profilTitle")}</Text>
+    <View className={ui.authForm.wrapper}>
+      <View className={ui.authForm.header}>
+        <View className={ui.profil.avatarBox}>
+          <Ionicons name="person-outline" size={36} color={colors.textAccent} />
         </View>
-        <View className={ui.common.containerForm}>
-          <Text className={ui.common.h2}>{t("authentification.username")}</Text>
+        <Text className={ui.authForm.title}>{t("profil.profilTitle")}</Text>
+      </View>
+
+      <View className={ui.authForm.fields}>
+        <View className={ui.authForm.field}>
+          <Text className={ui.authForm.label}>
+            {t("authentification.username")}
+          </Text>
           <Controller
             control={control}
             rules={{
@@ -49,8 +54,8 @@ export const Profil = () => {
             }}
             render={({ field: { onChange, onBlur, value } }) => (
               <TextInput
-                className={`${ui.user.inputAuth} ${ui.common.h3}`}
-                placeholder={t("authentification.username")}
+                testID="username-input"
+                className={ui.authForm.input}
                 value={value}
                 onChangeText={onChange}
                 onBlur={onBlur}
@@ -60,12 +65,13 @@ export const Profil = () => {
             name="username"
           />
           {errors.username && (
-            <Text className={ui.common.errorMessage}>
-              {errors.username.message}
-            </Text>
+            <Text className={ui.authForm.error}>{errors.username.message}</Text>
           )}
-          <Text className={`${ui.common.h2} ml-6`}>
-            {t("authentification.email")}
+        </View>
+
+        <View className={ui.authForm.field}>
+          <Text className={ui.authForm.label}>
+            {t("authentification.emailLabel")}
           </Text>
           <Controller
             control={control}
@@ -78,8 +84,8 @@ export const Profil = () => {
             }}
             render={({ field: { onChange, onBlur, value } }) => (
               <TextInput
-                className={`${ui.user.inputAuth} ${ui.common.h3}`}
-                placeholder={t("authentification.email")}
+                testID="email-input"
+                className={ui.authForm.input}
                 value={value}
                 onChangeText={onChange}
                 onBlur={onBlur}
@@ -90,26 +96,28 @@ export const Profil = () => {
             name="email"
           />
           {errors.email && (
-            <Text className={ui.common.errorMessage}>
-              {errors.email.message}
-            </Text>
+            <Text className={ui.authForm.error}>{errors.email.message}</Text>
           )}
-          <LanguageMenu />
         </View>
-        <View className={ui.common.containerButton}>
-          <AppButton
-            distinctStyle={ui.common.updateButton}
-            label={t("profil.updateProfil")}
-            onPress={handleSubmit(onUpdate)}
-          />
-          <AppButton
-            distinctStyle={ui.profil.deleteButton}
-            label={t("profil.deleteAccount")}
-            onPress={openModal}
-            labelStyle={ui.profil.deleteLabelButton}
-          />
-        </View>
+
+        <LanguageMenu />
+
+        <AppButton
+          className={`${ui.authForm.submit} flex-row-reverse gap-3`}
+          labelStyle={ui.authForm.submitLabel}
+          icon={<Foundation name="pencil" size={24} color={colors.textAnalyse} />}
+          label={t("profil.updateProfil")}
+          onPress={handleSubmit(onUpdate)}
+        />
+
+        <TouchableOpacity className={ui.profil.deleteLink} onPress={openModal}>
+          <Ionicons name="trash-outline" size={20} color={colors.textError} />
+          <Text className={ui.profil.deleteLinkLabel}>
+            {t("profil.deleteAccount")}
+          </Text>
+        </TouchableOpacity>
       </View>
+
       <DeleteAccountModal
         isVisible={isModalVisible}
         onCancel={closeModal}

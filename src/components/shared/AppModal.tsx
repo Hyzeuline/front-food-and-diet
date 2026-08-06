@@ -20,6 +20,7 @@ interface AppModalProps {
   children?: ReactNode;
   contentStyle?: string;
   scrollable?: boolean;
+  variant?: "default" | "danger";
 }
 
 const AppModal = ({
@@ -31,9 +32,18 @@ const AppModal = ({
   children,
   contentStyle,
   scrollable = false,
+  variant = "default",
 }: AppModalProps) => {
   const { t } = useTranslation();
   const { height } = useWindowDimensions();
+
+  const isDanger = variant === "danger";
+  const cancelStyle = isDanger
+    ? ui.common.modalButtonCancelDanger
+    : ui.common.modalButtonCancel;
+  const confirmStyle = isDanger
+    ? ui.common.modalButtonConfirmDanger
+    : ui.common.modalButtonConfirm;
 
   return (
     <Modal
@@ -64,15 +74,16 @@ const AppModal = ({
             <AppButton
               label={t("profil.cancel")}
               onPress={onCancel}
-              distinctStyle={ui.common.modalButtonCancel}
+              className={cancelStyle}
               labelStyle={ui.common.modalButtonLabel}
+              noShadow={isDanger}
             />
             <AppButton
               label={t("profil.confirm")}
               onPress={onConfirm}
               disabled={isPending}
-              distinctStyle={ui.common.modalButtonConfirm}
-              labelStyle={ui.common.modalButtonLabel}
+              className={confirmStyle}
+              labelStyle={ui.common.modalButtonLabelConfirm}
             />
           </View>
         </View>

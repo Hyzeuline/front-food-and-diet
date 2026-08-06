@@ -49,7 +49,7 @@ export const CardMenu = ({
         )}
       </View>
       <AppButton
-        distinctStyle={ui.menus.addToDiaryBtn}
+        className={ui.menus.addToDiaryBtn}
         labelStyle={ui.menus.addToDiaryBtnLabel}
         label={t("menus.addToDiary")}
         icon={<Entypo name="plus" size={24} color={colors.iconPrimary} />}

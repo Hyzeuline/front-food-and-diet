@@ -1,7 +1,9 @@
 import { Controller, useForm } from "react-hook-form";
 import { Text, TextInput, View } from "react-native";
+import { FontAwesome5 } from "@expo/vector-icons";
 import { BackButton } from "../shared/BackButton";
 import { ui } from "../../../constants/theme/styles";
+import { colors } from "../../../constants/theme/colors";
 import { useTranslation } from "react-i18next";
 import AppButton from "../shared/AppButton";
 import {
@@ -43,12 +45,23 @@ export const ForgotPassword = () => {
   if (isPending) return <LoadingScreen />;
 
   return (
-    <View className="flex-1">
+    <View className={ui.authForm.wrapperTop}>
       <BackButton />
-      <View className={ui.common.container}>
-        <Text className={ui.common.h1}>{t("authentification.resetPassword")}</Text>
-        <View className={ui.common.containerForm}>
-          <Text className={ui.common.h2}>{t("authentification.email")}</Text>
+
+      <View className={ui.authForm.header}>
+        <View className={ui.welcome.iconBox}>
+          <FontAwesome5 name="key" size={28} color={colors.textAccent} />
+        </View>
+        <Text className={ui.authForm.title}>
+          {t("authentification.resetPassword")}
+        </Text>
+      </View>
+
+      <View className={ui.authForm.fields}>
+        <View className={ui.authForm.field}>
+          <Text className={ui.authForm.label}>
+            {t("authentification.emailLabel")}
+          </Text>
           <Controller
             control={control}
             rules={{
@@ -60,8 +73,8 @@ export const ForgotPassword = () => {
             }}
             render={({ field: { onChange, onBlur, value } }) => (
               <TextInput
-                className={`${ui.user.inputAuth} ${ui.common.h3}`}
-                placeholder={t("authentification.email")}
+                testID="email-input"
+                className={ui.authForm.input}
                 value={value}
                 onChangeText={onChange}
                 onBlur={onBlur}
@@ -71,12 +84,14 @@ export const ForgotPassword = () => {
             )}
             name="email"
           />
+          {errors.email && (
+            <Text className={ui.authForm.error}>{errors.email.message}</Text>
+          )}
         </View>
-        {errors.email && (
-          <Text className={ui.common.errorMessage}>{errors.email.message}</Text>
-        )}
+
         <AppButton
-          distinctStyle="bg-buttonBgGreen"
+          className={ui.authForm.submit}
+          labelStyle={ui.authForm.submitLabel}
           label={t("authentification.forgotAction")}
           onPress={handleSubmit(onForgot)}
           disabled={isPending}

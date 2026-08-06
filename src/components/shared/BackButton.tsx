@@ -7,7 +7,7 @@ export const BackButton = () => {
   const back = () => router.back();
   return (
     <TouchableOpacity onPress={back}>
-      <Ionicons name="chevron-back" size={50} color={colors.textMain} />
+      <Ionicons name="chevron-back" size={36} color={colors.textMain} />
     </TouchableOpacity>
   );
 };

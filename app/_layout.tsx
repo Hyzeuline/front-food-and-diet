@@ -6,6 +6,7 @@ import {
   Quicksand_400Regular,
   Quicksand_700Bold,
 } from "@expo-google-fonts/quicksand";
+import { Poppins_700Bold } from "@expo-google-fonts/poppins";
 import { QueryClient } from "@tanstack/react-query";
 import { PersistQueryClientProvider } from "@tanstack/react-query-persist-client";
 import { createAsyncStoragePersister } from "@tanstack/query-async-storage-persister";
@@ -32,6 +33,7 @@ const RootLayout = () => {
   const [fontsLoaded] = useFonts({
     Quicksand_400Regular,
     Quicksand_700Bold,
+    Poppins_700Bold,
   });
 
   if (!fontsLoaded) return null;

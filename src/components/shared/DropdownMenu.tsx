@@ -36,8 +36,8 @@ export const DropdownMenu = ({
     `${ui.filter.dropdownItemLabel} ${val === value ? ui.filter.dropdownItemLabelActive : ""}`;
 
   return (
-    <View className={ui.filter.filterSection}>
-      <Text className={ui.common.h3}>{label}</Text>
+    <View className={ui.authForm.field}>
+      <Text className={ui.authForm.label}>{label}</Text>
       <View>
         <Pressable onPress={toggle} className={ui.filter.filterButton}>
           {selectedItem?.icon && <View>{selectedItem.icon}</View>}
