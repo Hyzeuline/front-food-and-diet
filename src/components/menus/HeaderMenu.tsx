@@ -22,13 +22,13 @@ export const HeaderMenu = ({
       <Text className={ui.common.h4}>{t("menus.weekSubtitle")}</Text>
       <View className={ui.menus.headerButtons}>
         <AppButton
-          distinctStyle={ui.menus.filterBtn}
+          className={ui.menus.filterBtn}
           labelStyle={ui.menus.filterBtnLabel}
           label={t("menus.updateDietAllergies")}
           onPress={onOpenFilterModal}
         />
         <AppButton
-          distinctStyle={ui.menus.generateBtn}
+          className={ui.menus.generateBtn}
           labelStyle={ui.menus.filterBtnLabel}
           label={t("menus.regenerate")}
           onPress={onOpenRegenerateModal}

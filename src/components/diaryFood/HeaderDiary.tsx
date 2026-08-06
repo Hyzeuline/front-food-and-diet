@@ -18,7 +18,7 @@ export const HeaderDiary = ({ onOpenFormMealModal }: HeaderDiaryProps) => {
       <Text className={ui.common.h1}>{t("home.myFoodDairy")}</Text>
       <Text className={`${ui.common.h4} ${ui.diary.headerSubtitle}`}>{t("diary.subtitle")}</Text>
       <AppButton
-        distinctStyle={ui.menus.addToDiaryBtn}
+        className={ui.menus.addToDiaryBtn}
         labelStyle={ui.menus.addToDiaryBtnLabel}
         label={t("diary.addMeal")}
         icon={<Entypo name="plus" size={24} color={colors.iconPrimary} />}

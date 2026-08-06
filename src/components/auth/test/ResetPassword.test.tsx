@@ -26,12 +26,6 @@ jest.mock("expo-router", () => ({
 jest.mock("react-i18next");
 jest.mock("@expo/vector-icons");
 
-jest.mock("lottie-react-native", () => {
-  // eslint-disable-next-line @typescript-eslint/no-require-imports
-  const { View } = require("react-native");
-  return ({ testID }: { testID?: string }) => <View testID={testID ?? "lottie"} />;
-});
-
 const renderForm = (overrides = {}) => {
   (useResetPassword as jest.Mock).mockReturnValue({
     mutate: mockMutate,
@@ -46,15 +40,15 @@ const renderForm = (overrides = {}) => {
 };
 
 const fillForm = (
-  getByPlaceholderText: ReturnType<typeof render>["getByPlaceholderText"],
+  getByTestId: ReturnType<typeof render>["getByTestId"],
   password = "validPassword123",
 ) => {
   fireEvent.changeText(
-    getByPlaceholderText(t("authentification.password")),
+    getByTestId("password-input"),
     password,
   );
   fireEvent.changeText(
-    getByPlaceholderText(t("authentification.confirmPassword")),
+    getByTestId("confirmpassword-input"),
     password,
   );
 };
@@ -65,16 +59,16 @@ beforeEach(() => {
 
 describe("ResetPassword - display", () => {
   it("should display title, inputs and submit button", () => {
-    const { getByText, getByPlaceholderText } = renderForm();
+    const { getByText, getByTestId } = renderForm();
     expect(getByText(t("authentification.resetPassword"))).toBeOnTheScreen();
-    expect(getByPlaceholderText(t("authentification.password"))).toBeOnTheScreen();
-    expect(getByPlaceholderText(t("authentification.confirmPassword"))).toBeOnTheScreen();
+    expect(getByTestId("password-input")).toBeOnTheScreen();
+    expect(getByTestId("confirmpassword-input")).toBeOnTheScreen();
     expect(getByText(t("authentification.resetAction"))).toBeOnTheScreen();
   });
 
   it("should show loader when isPending", () => {
     const { getByTestId } = renderForm({ isPending: true });
-    expect(getByTestId("lottie")).toBeOnTheScreen();
+    expect(getByTestId("loader")).toBeOnTheScreen();
   });
 });
 
@@ -88,9 +82,9 @@ describe("ResetPassword - validation", () => {
   });
 
   it("should display length error when password is too short", async () => {
-    const { getByText, getByPlaceholderText } = renderForm();
+    const { getByText, getByTestId } = renderForm();
     fireEvent.changeText(
-      getByPlaceholderText(t("authentification.password")),
+      getByTestId("password-input"),
       "short",
     );
     fireEvent.press(getByText(t("authentification.resetAction")));
@@ -100,13 +94,13 @@ describe("ResetPassword - validation", () => {
   });
 
   it("should display mismatch error when passwords are different", async () => {
-    const { getByText, getByPlaceholderText } = renderForm();
+    const { getByText, getByTestId } = renderForm();
     fireEvent.changeText(
-      getByPlaceholderText(t("authentification.password")),
+      getByTestId("password-input"),
       "validPassword123",
     );
     fireEvent.changeText(
-      getByPlaceholderText(t("authentification.confirmPassword")),
+      getByTestId("confirmpassword-input"),
       "differentPassword123",
     );
     fireEvent.press(getByText(t("authentification.resetAction")));
@@ -118,16 +112,16 @@ describe("ResetPassword - validation", () => {
 
 describe("ResetPassword - toggle password visibility", () => {
   it("should toggle password visibility when pressing the eye icon", () => {
-    const { getByPlaceholderText, getAllByTestId } = renderForm();
-    const input = getByPlaceholderText(t("authentification.password"));
+    const { getByTestId, getAllByTestId } = renderForm();
+    const input = getByTestId("password-input");
     expect(input.props.secureTextEntry).toBe(true);
     fireEvent.press(getAllByTestId("icon-eye")[0]);
     expect(input.props.secureTextEntry).toBe(false);
   });
 
   it("should toggle confirm password visibility when pressing the eye icon", () => {
-    const { getByPlaceholderText, getAllByTestId } = renderForm();
-    const input = getByPlaceholderText(t("authentification.confirmPassword"));
+    const { getByTestId, getAllByTestId } = renderForm();
+    const input = getByTestId("confirmpassword-input");
     expect(input.props.secureTextEntry).toBe(true);
     fireEvent.press(getAllByTestId("icon-eye")[1]);
     expect(input.props.secureTextEntry).toBe(false);
@@ -136,8 +130,8 @@ describe("ResetPassword - toggle password visibility", () => {
 
 describe("ResetPassword - submit", () => {
   it("should call mutate with password and token from params", async () => {
-    const { getByText, getByPlaceholderText } = renderForm();
-    fillForm(getByPlaceholderText);
+    const { getByText, getByTestId } = renderForm();
+    fillForm(getByTestId);
     fireEvent.press(getByText(t("authentification.resetAction")));
     await waitFor(() => {
       expect(mockMutate).toHaveBeenCalledWith(
@@ -156,8 +150,8 @@ describe("ResetPassword - submit", () => {
         options.onSuccess();
       },
     );
-    const { getByText, getByPlaceholderText } = renderForm();
-    fillForm(getByPlaceholderText);
+    const { getByText, getByTestId } = renderForm();
+    fillForm(getByTestId);
     fireEvent.press(getByText(t("authentification.resetAction")));
     await waitFor(() => {
       expect(mockShowResetSuccess).toHaveBeenCalled();
@@ -171,8 +165,8 @@ describe("ResetPassword - submit", () => {
         options.onError({ message: "authentification.errorResetPassword" });
       },
     );
-    const { getByText, getByPlaceholderText } = renderForm();
-    fillForm(getByPlaceholderText);
+    const { getByText, getByTestId } = renderForm();
+    fillForm(getByTestId);
     fireEvent.press(getByText(t("authentification.resetAction")));
     await waitFor(() => {
       expect(mockShowResetError).toHaveBeenCalledWith(

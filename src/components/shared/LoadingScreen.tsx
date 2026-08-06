@@ -1,11 +1,10 @@
-import { View } from "react-native";
-import LottieView from "lottie-react-native";
-import { loader, ui } from "../../../constants/theme/styles";
-import broccolisLoader from "../../../assets/loader/brocolis-loader.json";
+import { ActivityIndicator, View } from "react-native";
+import { ui } from "../../../constants/theme/styles";
+import { colors } from "../../../constants/theme/colors";
 
 const LoadingScreen = () => (
   <View className={ui.common.container}>
-    <LottieView source={broccolisLoader} autoPlay loop style={loader} />
+    <ActivityIndicator testID="loader" size="large" color={colors.textAccent} />
   </View>
 );
 

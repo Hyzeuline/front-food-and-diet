@@ -28,10 +28,18 @@ export const Home = () => {
     <>
       <View className={ui.home.headerButton}>
         <TouchableOpacity onPress={() => router.navigate("/profil")}>
-          <Ionicons name="person-circle-outline" size={40} color={colors.iconPrimary} />
+          <Ionicons
+            name="person-circle-outline"
+            size={40}
+            color={colors.iconPrimary}
+          />
         </TouchableOpacity>
         <TouchableOpacity onPress={logout}>
-          <MaterialCommunityIcons name="logout" size={40} color={colors.iconPrimary} />
+          <MaterialCommunityIcons
+            name="logout"
+            size={40}
+            color={colors.iconPrimary}
+          />
         </TouchableOpacity>
       </View>
       <View className={ui.common.container}>
@@ -39,7 +47,7 @@ export const Home = () => {
           {t("home.helloUser", { username: user?.username })}
         </Text>
         <AppButton
-          distinctStyle={`bg-buttonBgPurple ${ui.home.homePageButton}`}
+          className={`bg-buttonBgPurple ${ui.home.homePageButton}`}
           label={t("home.menuMachine")}
           onPress={navigateToMenu}
           icon={
@@ -47,13 +55,13 @@ export const Home = () => {
           }
         />
         <AppButton
-          distinctStyle={`bg-buttonBgGreen ${ui.home.homePageButton}`}
+          className={`bg-buttonBgGreen ${ui.home.homePageButton}`}
           label={t("home.myFoodDairy")}
           onPress={() => router.navigate("/(tabs)/diary")}
           icon={<FontAwesome5 name="book" size={50} color="white" />}
         />
-        <AppButton
-          distinctStyle={`bg-buttonBgBlue ${ui.home.homePageButton}`}
+        {/* <AppButton
+          className={`bg-buttonBgBlue ${ui.home.homePageButton}`}
           label={t("home.myRecipes")}
           onPress={() => router.navigate("/user/recipes")}
           icon={
@@ -63,7 +71,7 @@ export const Home = () => {
               color="white"
             />
           }
-        />
+        /> */}
       </View>
     </>
   );

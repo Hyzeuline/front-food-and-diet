@@ -33,7 +33,7 @@ beforeEach(() => jest.clearAllMocks());
 describe("Welcome - not authenticated", () => {
   it("should display the app name", () => {
     const { getByText } = renderWelcome();
-    expect(getByText(t("authentification.appName"))).toBeOnTheScreen();
+    expect(getByText(t("authentification.welcomePrefix"))).toBeOnTheScreen();
   });
 
   it("should display signup and login buttons", () => {
@@ -58,7 +58,7 @@ describe("Welcome - not authenticated", () => {
 describe("Welcome - authenticated", () => {
   it("should not show welcome content when authenticated", () => {
     const { queryByText } = renderWelcome({ isAuthenticated: true });
-    expect(queryByText(t("authentification.appName"))).toBeNull();
+    expect(queryByText(t("authentification.welcomePrefix"))).toBeNull();
   });
 });
 

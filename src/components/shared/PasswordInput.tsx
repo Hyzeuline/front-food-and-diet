@@ -7,24 +7,24 @@ type Props = {
   value: string;
   onChangeText: (text: string) => void;
   onBlur: () => void;
-  placeholder: string;
+  testID?: string;
 };
 
-const PasswordInput = ({ value, onChangeText, onBlur, placeholder }: Props) => {
+const PasswordInput = ({ value, onChangeText, onBlur, testID }: Props) => {
   const [showPassword, toggleShowPassword] = useToggle(false);
 
   return (
     <View className="self-stretch">
       <TextInput
-        className={`${ui.user.inputAuth} ${ui.common.h3}`}
-        placeholder={placeholder}
+        testID={testID}
+        className={ui.authForm.input}
         value={value}
         onChangeText={onChangeText}
         onBlur={onBlur}
         secureTextEntry={!showPassword}
         textContentType="oneTimeCode"
       />
-      <TouchableOpacity className={ui.user.togglebutton} onPress={toggleShowPassword}>
+      <TouchableOpacity className={ui.authForm.togglebutton} onPress={toggleShowPassword}>
         <Feather name={showPassword ? "eye-off" : "eye"} size={20} />
       </TouchableOpacity>
     </View>

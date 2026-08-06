@@ -58,7 +58,7 @@ export const ResetPassword = () => {
           }}
           render={({ field: { onChange, onBlur, value } }) => (
             <PasswordInput
-              placeholder={t("authentification.password")}
+              testID="password-input"
               value={value}
               onChangeText={onChange}
               onBlur={onBlur}
@@ -84,7 +84,7 @@ export const ResetPassword = () => {
           }}
           render={({ field: { onChange, onBlur, value } }) => (
             <PasswordInput
-              placeholder={t("authentification.confirmPassword")}
+              testID="confirmpassword-input"
               value={value}
               onChangeText={onChange}
               onBlur={onBlur}
@@ -99,7 +99,7 @@ export const ResetPassword = () => {
         )}
       </View>
       <AppButton
-        distinctStyle="bg-buttonBgGreen"
+        className="bg-buttonBgGreen"
         label={t("authentification.resetAction")}
         onPress={handleSubmit(onReset)}
         disabled={isPending}

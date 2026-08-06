@@ -8,16 +8,18 @@ export const ui = {
     h3: "text-xl font-quicksand-bold text-textMain",
     h4: "text-lg font-quicksand text-textMain",
     errorMessage: "text-textError ml-6",
-    containerButton: "justify-center items-center gap-5",
     button: "justify-center items-center rounded-[10px] p-4",
     buttonLabel: "font-quicksand-bold text-textMain text-2xl text-center",
-    updateButton: "bg-buttonBgBlue w-full h-[60px]",
-    modal: "rounded-2xl p-6 gap-6 w-full",
+    modal: "rounded-3xl p-6 gap-6 w-full",
     modalBackdrop: "flex-1 justify-center items-center px-6 bg-black/80",
+    modalText: "text-lg font-quicksand text-textMuted leading-relaxed text-center",
     containerModalButton: "flex-row justify-center items-center gap-5",
     modalButtonLabel: "font-quicksand-bold text-textMain text-xl text-center",
-    modalButtonConfirm: "bg-buttonBgGreen flex-1",
-    modalButtonCancel: "bg-buttonBgRedLight flex-1",
+    modalButtonLabelConfirm: "font-quicksand-bold text-textAnalyse text-xl text-center",
+    modalButtonConfirm: "bg-buttonBgGreen flex-1 rounded-2xl",
+    modalButtonCancel: "bg-buttonBgRedLight flex-1 rounded-2xl",
+    modalButtonConfirmDanger: "bg-buttonBgDanger flex-1 rounded-full",
+    modalButtonCancelDanger: "bg-buttonBgWhite border-2 border-gray-200 flex-1 rounded-full",
     card: "bg-white border-2 border-background rounded-[20px] p-4 gap-3 w-full",
     cardHeader: "flex-row items-center gap-4",
     cardIconCircle: "w-12 h-12 rounded-full justify-center items-center",
@@ -27,17 +29,48 @@ export const ui = {
     listScrollContent: "gap-4",
     listGroup: "gap-2 bg-white",
   },
-  user: {
-    inputAuth: "px-6 py-4 rounded-full bg-inputBg outline-none w-full",
+  welcome: {
+    container: "flex-1 items-center justify-center gap-6 px-2",
+    iconBox: "w-20 h-20 rounded-3xl bg-iconBoxBg items-center justify-center mb-2",
+    titleWrapper: "items-center gap-1",
+    titlePrefix: "text-center text-4xl font-poppins-bold text-textMain",
+    titleBrand: "text-center text-4xl font-poppins-bold text-textAccent",
+    tagline: "text-center text-lg font-quicksand text-textMuted",
+    buttons: "self-stretch gap-4 mt-4",
+    button: "rounded-full w-full py-5",
+    buttonLabel: "font-quicksand-bold text-textAnalyse text-xl text-center",
+  },
+  authForm: {
+    wrapper: "flex-1 justify-center gap-8",
+    wrapperTop: "flex-1 gap-8",
+    header: "items-center gap-4",
+    title: "text-center text-3xl font-poppins-bold text-textMain",
+    fields: "self-stretch gap-5",
+    field: "gap-2",
+    label: "text-lg font-quicksand-bold text-textMain",
+    input:
+      "px-5 py-4 rounded-2xl bg-buttonBgWhite border border-gray-200 w-full text-[18px] font-quicksand text-textMain outline-none focus:border-textAccent",
     togglebutton: "absolute right-4 top-1/2 -translate-y-1/2",
+    error: "text-textError font-quicksand text-sm",
+    forgot: "self-end mt-1",
+    forgotLabel: "text-base font-quicksand-bold text-textAccent underline",
+    submit: "bg-buttonBgGreen rounded-full w-full py-5 mt-2",
+    submitPurple: "bg-buttonBgPurple rounded-full w-full py-5 mt-2",
+    submitLabel: "font-quicksand-bold text-textAnalyse text-xl text-center",
+    checkboxRow: "flex-row items-center gap-3",
+    checkbox:
+      "w-6 h-6 rounded-md border-2 border-textAccent items-center justify-center",
+    checkboxChecked: "bg-buttonBgPurple",
+    checkboxLabel: "text-base font-quicksand text-textMain flex-1",
+    redirect: "flex-row justify-center items-center gap-1 flex-wrap",
+    redirectText: "text-base font-quicksand text-textMain",
+    redirectLink: "text-base font-quicksand-bold text-textAccent underline",
   },
   profil: {
-    profilWrapper: "flex-1 gap-[30px]",
-    profilContent: "flex-1 gap-[50px]",
-    deleteButton:
-      "bg-buttonBgRedLight border-2 border-textError w-full h-[60px]",
-    deleteLabelButton:
-      "text-textError text-2xl justify-center font-quicksand-bold text-center",
+    avatarBox: "w-20 h-20 rounded-full bg-iconBoxBg items-center justify-center",
+    deleteIconBox: "w-16 h-16 rounded-full bg-iconBoxDanger items-center justify-center",
+    deleteLink: "flex-row items-center justify-center gap-2 self-center mt-2",
+    deleteLinkLabel: "text-textError font-quicksand-bold text-base",
   },
   home: {
     homePageButton: "w-80 h-40 gap-4",
@@ -45,18 +78,16 @@ export const ui = {
   },
   filter: {
     filterSection: "self-stretch gap-3",
-    filterLabel: "text-2xl font-quicksand-bold text-textMain",
     filterButton:
-      "flex-row items-center justify-between rounded-lg px-4 h-14 gap-5 bg-inputBg w-full border border-black",
+      "flex-row items-center justify-between rounded-2xl px-5 h-14 gap-5 bg-buttonBgWhite w-full border border-gray-200",
     dropDown:
-      "absolute top-14 left-0 w-full bg-white rounded-lg border border-gray-200 shadow-md z-10",
+      "absolute top-16 left-0 w-full bg-buttonBgWhite rounded-2xl border border-gray-200 shadow-md z-10",
     dropDownItem: "flex-row items-center gap-3 px-4 py-3",
-    dropDownOption: "px-4 py-3",
     badgeWrapper: "flex-row items-center gap-2 mr-2",
     badgeBg:
       "bg-buttonBgGreen rounded-full w-8 h-8 items-center justify-center",
     badge: "text-textMain text-sm font-quicksand-bold",
-    dropdownLabel: "text-lg font-quicksand-bold text-textMain flex-1",
+    dropdownLabel: "text-[18px] font-quicksand text-textMain flex-1",
     dropdownItemActive: "bg-buttonBgGreen",
     dropdownItemInactive: "bg-buttonBgWhite",
     dropdownItemLabel: "text-xl font-quicksand-bold text-textMain flex-1",
@@ -74,7 +105,6 @@ export const ui = {
     dateItem: "flex-1 h-[42px] rounded-full justify-center items-center",
     dateItemDay: "text-sm font-quicksand text-textMain",
     dateItemNumber: "text-xl font-quicksand-bold text-textMain",
-    cardTitle: "text-2xl font-quicksand-bold text-textMain",
     cardDishes: "flex-1 gap-2",
     cardDishItem: "flex-row items-start gap-2",
     cardBullet: "text-textMain mt-0.5",
@@ -123,20 +153,5 @@ export const ui = {
     sheetText: "font-quicksand-bold text-textAnalyse text-lg leading-7",
     sheetContent: "gap-3",
     sheetBulletRow: "flex-row gap-2",
-  },
-};
-
-export const loader = {
-  width: 300,
-  height: 300,
-};
-
-export const shadows = {
-  bottomRight: {
-    shadowColor: "#000",
-    shadowOffset: { width: 3, height: 3 },
-    shadowOpacity: 0.3,
-    shadowRadius: 4,
-    elevation: 4,
   },
 };
