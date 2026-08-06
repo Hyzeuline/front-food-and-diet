@@ -3,6 +3,7 @@ import { renderHook, act, waitFor } from "@testing-library/react-native";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { useGenerateMenu } from "../useGenerateMenu";
 import { api } from "../../../../lib/axios";
+import { toLocalDateString } from "../../../utils/formatDate";
 import { router } from "expo-router";
 
 jest.mock("../../../../lib/axios", () => ({
@@ -38,8 +39,8 @@ const createWrapper = () => {
 beforeEach(() => jest.clearAllMocks());
 
 describe("useGenerateMenu", () => {
-  it("should store menu in query cache and navigate to /menu/list on success", async () => {
-    const mockMenu = [{ day: 1 }];
+  it("should store menu with a calendar date per day and navigate to /menu/list on success", async () => {
+    const mockMenu = [{ day: 1 }, { day: 2 }];
     (api.get as jest.Mock).mockResolvedValue({ data: mockMenu });
 
     const { result } = renderHook(() => useGenerateMenu(), {
@@ -51,7 +52,17 @@ describe("useGenerateMenu", () => {
     });
 
     await waitFor(() => {
-      expect(queryClient.getQueryData(["menu", undefined])).toEqual(mockMenu);
+      const cached = queryClient.getQueryData(["menu", undefined]) as {
+        day: number;
+        date: string;
+      }[];
+      const today = new Date();
+      const tomorrow = new Date();
+      tomorrow.setDate(today.getDate() + 1);
+      expect(cached).toEqual([
+        { day: 1, date: toLocalDateString(today) },
+        { day: 2, date: toLocalDateString(tomorrow) },
+      ]);
       expect(router.navigate).toHaveBeenCalledWith("/menu/list");
     });
   });
