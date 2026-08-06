@@ -8,7 +8,7 @@ jest.mock("react-i18next", () => ({
   useTranslation: () => ({ t: (k: string) => k, i18n: { language: "fr" } }),
 }));
 
-jest.mock("../../../utils/getWeekDays", () => ({
+jest.mock("../../../utils/menus/getWeekDays", () => ({
   getWeekDays: () => [
     { id: 0, day: "lun.", number: 1 },
     { id: 1, day: "mar.", number: 2 },

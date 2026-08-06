@@ -24,7 +24,7 @@ jest.mock("../../../hooks/menus/useGenerateMenu", () => ({
   useGenerateMenu: jest.fn().mockReturnValue({ mutate: jest.fn(), isPending: false }),
 }));
 
-jest.mock("../../../utils/getWeekDays", () => ({
+jest.mock("../../../utils/menus/getWeekDays", () => ({
   getWeekDays: () =>
     Array.from({ length: 7 }, (_, i) => ({ id: i, day: `day${i}`, number: i + 1 })),
 }));

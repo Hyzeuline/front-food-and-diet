@@ -2,6 +2,7 @@ type WeekDay = {
   id: number;
   day: string;
   number: number;
+  month: string;
 };
 
 export const getWeekDays = (from: Date, locale: string): WeekDay[] => {
@@ -13,6 +14,7 @@ export const getWeekDays = (from: Date, locale: string): WeekDay[] => {
       id: i,
       day: date.toLocaleDateString(locale, { weekday: "short" }),
       number: date.getDate(),
+      month: date.toLocaleDateString(locale, { month: "short" }),
     });
   }
   return days;
