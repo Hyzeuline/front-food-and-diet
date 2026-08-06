@@ -68,8 +68,8 @@ describe("Profil - intégration mise à jour", () => {
   it("should call updateUser and show success toast on successful update", async () => {
     (api.put as jest.Mock).mockResolvedValue({ data: { message: "ok" } });
 
-    const { getByText, getByPlaceholderText } = renderProfil();
-    fireEvent.changeText(getByPlaceholderText("authentification.username"), "newname");
+    const { getByText, getByTestId } = renderProfil();
+    fireEvent.changeText(getByTestId("username-input"), "newname");
     fireEvent.press(getByText("profil.updateProfil"));
 
     await waitFor(() => {

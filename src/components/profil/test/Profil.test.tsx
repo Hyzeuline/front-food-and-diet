@@ -86,12 +86,12 @@ describe("Profil - display elements", () => {
   });
 
   it("should display username and email inputs pre-filled with user data", () => {
-    const { getByPlaceholderText } = renderProfil();
+    const { getByTestId } = renderProfil();
     expect(
-      getByPlaceholderText(t("authentification.username")).props.value,
+      getByTestId("username-input").props.value,
     ).toBe("testuser");
     expect(
-      getByPlaceholderText(t("authentification.email")).props.value,
+      getByTestId("email-input").props.value,
     ).toBe("test@test.com");
   });
 
@@ -104,9 +104,9 @@ describe("Profil - display elements", () => {
 
 describe("Profil - form validation", () => {
   it("should display required error when username is empty", async () => {
-    const { getByText, getByPlaceholderText } = renderProfil();
+    const { getByText, getByTestId } = renderProfil();
     fireEvent.changeText(
-      getByPlaceholderText(t("authentification.username")),
+      getByTestId("username-input"),
       "",
     );
     fireEvent.press(getByText(t("profil.updateProfil")));
@@ -118,9 +118,9 @@ describe("Profil - form validation", () => {
   });
 
   it("should display required error when email is empty", async () => {
-    const { getByText, getByPlaceholderText } = renderProfil();
+    const { getByText, getByTestId } = renderProfil();
     fireEvent.changeText(
-      getByPlaceholderText(t("authentification.email")),
+      getByTestId("email-input"),
       "",
     );
     fireEvent.press(getByText(t("profil.updateProfil")));
@@ -132,9 +132,9 @@ describe("Profil - form validation", () => {
   });
 
   it("should display invalid email error when email format is wrong", async () => {
-    const { getByText, getByPlaceholderText } = renderProfil();
+    const { getByText, getByTestId } = renderProfil();
     fireEvent.changeText(
-      getByPlaceholderText(t("authentification.email")),
+      getByTestId("email-input"),
       "invalid-email",
     );
     fireEvent.press(getByText(t("profil.updateProfil")));
@@ -148,13 +148,13 @@ describe("Profil - form validation", () => {
 
 describe("Profil - update", () => {
   it("should call mutateUpdate with correct data on submit", async () => {
-    const { getByText, getByPlaceholderText } = renderProfil();
+    const { getByText, getByTestId } = renderProfil();
     fireEvent.changeText(
-      getByPlaceholderText(t("authentification.username")),
+      getByTestId("username-input"),
       "newuser",
     );
     fireEvent.changeText(
-      getByPlaceholderText(t("authentification.email")),
+      getByTestId("email-input"),
       "new@test.com",
     );
     fireEvent.press(getByText(t("profil.updateProfil")));

@@ -44,24 +44,25 @@ const renderForm = (overrides = {}) => {
 
 //simulation d'un user qui rempli le formulaire fireEvent outil qui similue interactions utilisateurs
 const fillForm = (
-  getByPlaceholderText: ReturnType<typeof render>["getByPlaceholderText"],
+  getByTestId: ReturnType<typeof render>["getByTestId"],
 ) => {
   fireEvent.changeText(
-    getByPlaceholderText(t("authentification.username")),
+    getByTestId("username-input"),
     "testuser",
   );
   fireEvent.changeText(
-    getByPlaceholderText(t("authentification.email")),
+    getByTestId("email-input"),
     "test@test.com",
   );
   fireEvent.changeText(
-    getByPlaceholderText(t("authentification.password")),
+    getByTestId("password-input"),
     "password123456",
   );
   fireEvent.changeText(
-    getByPlaceholderText(t("authentification.confirmPassword")),
+    getByTestId("confirmpassword-input"),
     "password123456",
   );
+  fireEvent.press(getByTestId("accept-terms"));
 };
 
 beforeEach(() => {
@@ -70,20 +71,20 @@ beforeEach(() => {
 
 describe("SignUpForm - display elements", () => {
   it("should display all elements of the form", () => {
-    const { getByText, getByPlaceholderText } = renderForm();
-    expect(getByText(t("authentification.welcome"))).toBeOnTheScreen();
+    const { getByText, getByTestId } = renderForm();
+    expect(getByText(t("authentification.welcomePrefix"))).toBeOnTheScreen();
     expect(
-      getByPlaceholderText(t("authentification.username")),
+      getByTestId("username-input"),
     ).toBeOnTheScreen();
-    expect(getByPlaceholderText(t("authentification.email"))).toBeOnTheScreen();
+    expect(getByTestId("email-input")).toBeOnTheScreen();
     expect(
-      getByPlaceholderText(t("authentification.password")),
+      getByTestId("password-input"),
     ).toBeOnTheScreen();
     expect(
-      getByPlaceholderText(t("authentification.confirmPassword")),
+      getByTestId("confirmpassword-input"),
     ).toBeOnTheScreen();
     expect(getByText(t("authentification.signup"))).toBeOnTheScreen();
-    expect(getByText(t("authentification.redirectSignin"))).toBeOnTheScreen();
+    expect(getByText(t("authentification.comeHere"))).toBeOnTheScreen();
   });
 });
 
@@ -97,9 +98,9 @@ describe("SignUpForm - fileds validation", () => {
   });
 
   it("should display invalid error when format email", async () => {
-    const { getByText, getByPlaceholderText } = renderForm();
+    const { getByText, getByTestId } = renderForm();
     fireEvent.changeText(
-      getByPlaceholderText(t("authentification.email")),
+      getByTestId("email-input"),
       "test.com",
     );
     fireEvent.press(getByText(t("authentification.signup")));
@@ -109,21 +110,21 @@ describe("SignUpForm - fileds validation", () => {
   });
 
   it("should display mismatch error when passwords don't match", async () => {
-    const { getByText, getByPlaceholderText } = renderForm();
+    const { getByText, getByTestId } = renderForm();
     fireEvent.changeText(
-      getByPlaceholderText(t("authentification.username")),
+      getByTestId("username-input"),
       "testuser",
     );
     fireEvent.changeText(
-      getByPlaceholderText(t("authentification.email")),
+      getByTestId("email-input"),
       "test@test.com",
     );
     fireEvent.changeText(
-      getByPlaceholderText(t("authentification.password")),
+      getByTestId("password-input"),
       "password123456",
     );
     fireEvent.changeText(
-      getByPlaceholderText(t("authentification.confirmPassword")),
+      getByTestId("confirmpassword-input"),
       "differentpass",
     );
     fireEvent.press(getByText(t("authentification.signup")));
@@ -135,21 +136,21 @@ describe("SignUpForm - fileds validation", () => {
   });
 
   it("should display length error when password is shorter than 12 characters", async () => {
-    const { getByText, getAllByText, getByPlaceholderText } = renderForm();
+    const { getByText, getAllByText, getByTestId } = renderForm();
     fireEvent.changeText(
-      getByPlaceholderText(t("authentification.username")),
+      getByTestId("username-input"),
       "testuser",
     );
     fireEvent.changeText(
-      getByPlaceholderText(t("authentification.email")),
+      getByTestId("email-input"),
       "test@test.com",
     );
     fireEvent.changeText(
-      getByPlaceholderText(t("authentification.password")),
+      getByTestId("password-input"),
       "short",
     );
     fireEvent.changeText(
-      getByPlaceholderText(t("authentification.confirmPassword")),
+      getByTestId("confirmpassword-input"),
       "short",
     );
     fireEvent.press(getByText(t("authentification.signup")));
@@ -164,8 +165,8 @@ describe("SignUpForm - fileds validation", () => {
 
 describe("SignUpForm - toggle password", () => {
   it("should hide and show password when pressing eye icon", () => {
-    const { getByPlaceholderText, getAllByTestId } = renderForm();
-    const input = getByPlaceholderText(t("authentification.password"));
+    const { getByTestId, getAllByTestId } = renderForm();
+    const input = getByTestId("password-input");
 
     expect(input.props.secureTextEntry).toBe(true);
     fireEvent.press(getAllByTestId("icon-eye")[0]);
@@ -173,8 +174,8 @@ describe("SignUpForm - toggle password", () => {
   });
 
   it("should hide and show confirmPassword when pressing eye icon", () => {
-    const { getByPlaceholderText, getAllByTestId } = renderForm();
-    const input = getByPlaceholderText(t("authentification.confirmPassword"));
+    const { getByTestId, getAllByTestId } = renderForm();
+    const input = getByTestId("confirmpassword-input");
 
     expect(input.props.secureTextEntry).toBe(true);
     fireEvent.press(getAllByTestId("icon-eye")[1]);
@@ -184,8 +185,8 @@ describe("SignUpForm - toggle password", () => {
 
 describe("SignUpForm - submitting form", () => {
   it("should call mutate with data when form is valid", async () => {
-    const { getByText, getByPlaceholderText } = renderForm();
-    fillForm(getByPlaceholderText);
+    const { getByText, getByTestId } = renderForm();
+    fillForm(getByTestId);
     fireEvent.press(getByText(t("authentification.signup")));
     await waitFor(() => {
       expect(mockMutate).toHaveBeenCalledWith(
@@ -222,8 +223,8 @@ describe("SignUpForm - navigate", () => {
       const { onSuccess } = options as { onSuccess?: () => void };
       onSuccess?.();
     });
-    const { getByText, getByPlaceholderText } = renderForm();
-    fillForm(getByPlaceholderText);
+    const { getByText, getByTestId } = renderForm();
+    fillForm(getByTestId);
     fireEvent.press(getByText("authentification.signup"));
     await waitFor(() => {
       expect(router.navigate).toHaveBeenCalledWith("/auth/login");
@@ -232,7 +233,7 @@ describe("SignUpForm - navigate", () => {
 
   it("should navigate to /auth/login when press button login", () => {
     const { getByText } = renderForm();
-    fireEvent.press(getByText(t("authentification.redirectSignin")));
+    fireEvent.press(getByText(t("authentification.comeHere")));
     expect(router.navigate).toHaveBeenCalledWith("/auth/login");
   });
 });

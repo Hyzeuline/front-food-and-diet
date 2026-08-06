@@ -24,12 +24,6 @@ jest.mock("expo-router", () => ({
 
 jest.mock("react-i18next");
 
-jest.mock("lottie-react-native", () => {
-  // eslint-disable-next-line @typescript-eslint/no-require-imports
-  const { View } = require("react-native");
-  return ({ testID }: { testID?: string }) => <View testID={testID ?? "lottie"} />;
-});
-
 const renderForm = (overrides = {}) => {
   (useForgotPassword as jest.Mock).mockReturnValue({
     mutate: mockMutate,
@@ -49,15 +43,15 @@ beforeEach(() => {
 
 describe("ForgotPassword - display", () => {
   it("should display the title, email input and submit button", () => {
-    const { getByText, getByPlaceholderText } = renderForm();
+    const { getByText, getByTestId } = renderForm();
     expect(getByText(t("authentification.resetPassword"))).toBeOnTheScreen();
-    expect(getByPlaceholderText(t("authentification.email"))).toBeOnTheScreen();
+    expect(getByTestId("email-input")).toBeOnTheScreen();
     expect(getByText(t("authentification.forgotAction"))).toBeOnTheScreen();
   });
 
   it("should show loader when isPending", () => {
     const { getByTestId } = renderForm({ isPending: true });
-    expect(getByTestId("lottie")).toBeOnTheScreen();
+    expect(getByTestId("loader")).toBeOnTheScreen();
   });
 });
 
@@ -71,9 +65,9 @@ describe("ForgotPassword - validation", () => {
   });
 
   it("should display invalid email error when format is wrong", async () => {
-    const { getByText, getByPlaceholderText } = renderForm();
+    const { getByText, getByTestId } = renderForm();
     fireEvent.changeText(
-      getByPlaceholderText(t("authentification.email")),
+      getByTestId("email-input"),
       "not-an-email",
     );
     fireEvent.press(getByText(t("authentification.forgotAction")));
@@ -85,9 +79,9 @@ describe("ForgotPassword - validation", () => {
 
 describe("ForgotPassword - submit", () => {
   it("should call mutate with the correct email", async () => {
-    const { getByText, getByPlaceholderText } = renderForm();
+    const { getByText, getByTestId } = renderForm();
     fireEvent.changeText(
-      getByPlaceholderText(t("authentification.email")),
+      getByTestId("email-input"),
       "test@test.com",
     );
     fireEvent.press(getByText(t("authentification.forgotAction")));
@@ -108,9 +102,9 @@ describe("ForgotPassword - submit", () => {
         options.onSuccess();
       },
     );
-    const { getByText, getByPlaceholderText } = renderForm();
+    const { getByText, getByTestId } = renderForm();
     fireEvent.changeText(
-      getByPlaceholderText(t("authentification.email")),
+      getByTestId("email-input"),
       "test@test.com",
     );
     fireEvent.press(getByText(t("authentification.forgotAction")));
@@ -126,9 +120,9 @@ describe("ForgotPassword - submit", () => {
         options.onError({ message: "authentification.emailNotSend" });
       },
     );
-    const { getByText, getByPlaceholderText } = renderForm();
+    const { getByText, getByTestId } = renderForm();
     fireEvent.changeText(
-      getByPlaceholderText(t("authentification.email")),
+      getByTestId("email-input"),
       "test@test.com",
     );
     fireEvent.press(getByText(t("authentification.forgotAction")));

@@ -48,11 +48,10 @@ describe("Home - display elements", () => {
     expect(getByText(`${t("home.helloUser")} Alice`)).toBeOnTheScreen();
   });
 
-  it("should display the 3 buttons with their labels", () => {
+  it("should display the 2 buttons with their labels", () => {
     const { getByText } = renderHome();
     expect(getByText(t("home.menuMachine"))).toBeOnTheScreen();
     expect(getByText(t("home.myFoodDairy"))).toBeOnTheScreen();
-    expect(getByText(t("home.myRecipes"))).toBeOnTheScreen();
   });
 
   it("should display the profile and logout icons", () => {
@@ -73,12 +72,6 @@ describe("Home - navigation", () => {
     const { getByText } = renderHome();
     fireEvent.press(getByText(t("home.myFoodDairy")));
     expect(router.navigate).toHaveBeenCalledWith("/(tabs)/diary");
-  });
-
-  it("should navigate to /user/recipes when pressing myRecipes button", () => {
-    const { getByText } = renderHome();
-    fireEvent.press(getByText(t("home.myRecipes")));
-    expect(router.navigate).toHaveBeenCalledWith("/user/recipes");
   });
 });
 
