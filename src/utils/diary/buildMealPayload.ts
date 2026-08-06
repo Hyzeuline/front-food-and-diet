@@ -1,4 +1,4 @@
-import { type DiaryEntry } from "../types/diary";
+import { type DiaryEntry } from "../../types/diary";
 
 type MealFormData = {
   date: Date;

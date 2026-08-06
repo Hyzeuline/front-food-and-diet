@@ -10,7 +10,7 @@ import { LanguageMenu } from "./LanguageMenu";
 import { DeleteAccountModal } from "./DeleteAccountModal";
 
 import { useProfilActions } from "../../hooks/profil/useProfilActions";
-import { EMAIL_REGEX } from "../../utils/validators";
+import { EMAIL_REGEX } from "../../utils/emailValidators";
 
 export const Profil = () => {
   const { t } = useTranslation();
@@ -105,7 +105,9 @@ export const Profil = () => {
         <AppButton
           className={`${ui.authForm.submit} flex-row-reverse gap-3`}
           labelStyle={ui.authForm.submitLabel}
-          icon={<Foundation name="pencil" size={24} color={colors.textAnalyse} />}
+          icon={
+            <Foundation name="pencil" size={24} color={colors.textAnalyse} />
+          }
           label={t("profil.updateProfil")}
           onPress={handleSubmit(onUpdate)}
         />

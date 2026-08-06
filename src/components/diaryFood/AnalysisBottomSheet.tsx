@@ -3,7 +3,7 @@ import { useTranslation } from "react-i18next";
 import { Ionicons, MaterialCommunityIcons } from "@expo/vector-icons";
 import { ui } from "../../../constants/theme/styles";
 import { colors } from "../../../constants/theme/colors";
-import { parseAnalysisLines } from "../../utils/parseAnalysisLines";
+import { parseAnalysisLines } from "../../utils/diary/parseAnalysisLines";
 
 interface AnalysisBottomSheetProps {
   isVisible: boolean;

@@ -2,7 +2,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { api } from "../../../lib/axios";
 import { type DiaryEntry } from "../../types/diary";
 import { toLocalDateString } from "../../utils/formatDate";
-import { toFilePart } from "../../utils/toFilePart";
+import { toFilePart } from "../../utils/diary/toFilePart";
 import { useSnackBarDiary } from "./useSnackBarDiary";
 
 type UpdateMealData = {

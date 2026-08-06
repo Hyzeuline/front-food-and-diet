@@ -13,7 +13,7 @@ import {
 import { router } from "expo-router";
 import { useSnackBarAuth } from "../../hooks/auth/useSnackBarAuth";
 import LoadingScreen from "../shared/LoadingScreen";
-import { EMAIL_REGEX } from "../../utils/validators";
+import { EMAIL_REGEX } from "../../utils/emailValidators";
 
 export const ForgotPassword = () => {
   const { t } = useTranslation();
