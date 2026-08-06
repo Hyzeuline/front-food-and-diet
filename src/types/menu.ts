@@ -24,3 +24,7 @@ export type DayResponse = {
   lunch: MealSlotResponse;
   dinner: MealSlotResponse;
 };
+
+export type MenuDay = DayResponse & {
+  date: string;
+};

@@ -3,6 +3,7 @@ import { router } from "expo-router";
 import { useContext } from "react";
 import { api } from "../../../lib/axios";
 import { type DayResponse } from "../../types/menu";
+import { assignMenuDates } from "../../utils/menus/assignMenuDates";
 import { useSnackBarMenus } from "./useSnackBarMenus";
 import { AuthContext } from "../../contexts/AuthContext";
 
@@ -17,8 +18,10 @@ export const useGenerateMenu = () => {
       return data;
     },
     onSuccess: async data => {
-      queryClient.setQueryData(["menu", user?.id], data);
-      queryClient.setQueryData(["menu-generated-at", user?.id], new Date());
+      const firstMealDate = new Date();
+      const menu = assignMenuDates(data, firstMealDate);
+      queryClient.setQueryData(["menu", user?.id], menu);
+      queryClient.setQueryData(["menu-generated-at", user?.id], firstMealDate);
       router.navigate("/menu/list");
     },
     onError: () => showGenerateError(),

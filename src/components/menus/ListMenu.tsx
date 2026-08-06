@@ -1,7 +1,7 @@
 import { PanResponder } from "react-native";
 import { useTranslation } from "react-i18next";
-import { type DayResponse, type MealSlotResponse } from "../../types/menu";
-import { getLocalTitle, getLocalTitleIfExists } from "../../utils/getLocalTitle";
+import { type DayResponse } from "../../types/menu";
+import { getMealDishes } from "../../utils/getMealDishes";
 import SwipeableCardList from "../shared/SwipeableCardList";
 import { CardMenu } from "./CardMenu";
 
@@ -15,36 +15,25 @@ export const ListMenu = ({ selectedDay, panHandlers, onAddToDiary }: ListMenuPro
   const { i18n } = useTranslation();
   const lang = i18n.language;
 
-  const getDishList = (meal: MealSlotResponse) =>
-    [
-      getLocalTitleIfExists(meal.starter, lang),
-      getLocalTitle(meal.maindish, lang),
-      getLocalTitleIfExists(meal.garniture, lang),
-      getLocalTitleIfExists(meal.dessert, lang),
-    ].filter(Boolean) as string[];
-
   return (
     <SwipeableCardList panHandlers={panHandlers}>
       {selectedDay && (
         <>
           <CardMenu
             type="breakfast"
-            dishes={[
-              getLocalTitle(selectedDay.breakfast.meal, lang),
-              getLocalTitle(selectedDay.breakfast.fruit, lang),
-            ]}
+            dishes={getMealDishes(selectedDay.breakfast, lang)}
             imageUrl={selectedDay.breakfast.meal.imageUrl}
             onAddToDiary={() => onAddToDiary("breakfast")}
           />
           <CardMenu
             type="lunch"
-            dishes={getDishList(selectedDay.lunch)}
+            dishes={getMealDishes(selectedDay.lunch, lang)}
             imageUrl={selectedDay.lunch.maindish.imageUrl}
             onAddToDiary={() => onAddToDiary("lunch")}
           />
           <CardMenu
             type="dinner"
-            dishes={getDishList(selectedDay.dinner)}
+            dishes={getMealDishes(selectedDay.dinner, lang)}
             imageUrl={selectedDay.dinner.maindish.imageUrl}
             onAddToDiary={() => onAddToDiary("dinner")}
           />

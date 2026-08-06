@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { type DayResponse } from "../../types/menu";
 import { type DiaryEntry } from "../../types/diary";
-import { getMealDescription } from "../../utils/getMealDescription";
+import { getMealDishes } from "../../utils/getMealDishes";
 import { useVisibleModal } from "../shared/useVisibleModal";
 import { useAddToDiary } from "../diaryFood/useAddToDiary";
 import { useSnackBarDiary } from "../diaryFood/useSnackBarDiary";
@@ -37,7 +37,7 @@ export const useDiaryModal = (lang: string) => {
     setData({
       date: new Date(),
       mealType: selectedMealType as DiaryEntry["mealType"],
-      description: getMealDescription(meal, lang) || null,
+      description: getMealDishes(meal, lang).join(", ") || null,
       photo:
         selectedMealType === "breakfast"
           ? selectedDay.breakfast.meal.imageUrl ?? undefined
