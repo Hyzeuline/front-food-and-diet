@@ -14,6 +14,7 @@ import { AuthContext } from "../../../contexts/AuthContext";
 import { DietAllergiesContext } from "../../../contexts/DietAllergiesContext";
 import { api } from "../../../../lib/axios";
 import { type DayResponse } from "../../../types/menu";
+import { toLocalDateString } from "../../../utils/formatDate";
 
 jest.mock("../../../../lib/axios", () => ({
   api: { get: jest.fn(), put: jest.fn() },
@@ -30,7 +31,7 @@ jest.mock("react-native-toast-message", () => ({
 
 jest.mock("@expo/vector-icons");
 
-jest.mock("../../../utils/getWeekDays", () => ({
+jest.mock("../../../utils/menus/getWeekDays", () => ({
   getWeekDays: () =>
     Array.from({ length: 7 }, (_, i) => ({ id: i, day: `J${i + 1}`, number: i + 1 })),
 }));
@@ -124,7 +125,9 @@ describe("Menus - intégration régénération de menu", () => {
 
     await waitFor(() => {
       expect(api.get).toHaveBeenCalledWith("/menus/generate");
-      expect(queryClient.getQueryData(["menu", "1"])).toEqual(newMenu);
+      expect(queryClient.getQueryData(["menu", "1"])).toEqual(
+        newMenu.map(day => ({ ...day, date: toLocalDateString(new Date()) })),
+      );
       expect(router.navigate).toHaveBeenCalledWith("/menu/list");
     });
   });

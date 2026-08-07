@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { type DiaryEntry } from "../../types/diary";
-import { buildMealPayload } from "../../utils/buildMealPayload";
+import { buildMealPayload } from "../../utils/diary/buildMealPayload";
 import { patchState } from "../../utils/patchState";
 import { useVisibleModal } from "../shared/useVisibleModal";
 import { useAddToDiary } from "./useAddToDiary";

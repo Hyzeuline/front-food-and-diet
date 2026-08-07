@@ -13,6 +13,7 @@ import { AuthContext } from "../../../contexts/AuthContext";
 import { DietAllergiesContext } from "../../../contexts/DietAllergiesContext";
 import { api } from "../../../../lib/axios";
 import { type DayResponse } from "../../../types/menu";
+import { toLocalDateString } from "../../../utils/formatDate";
 
 jest.mock("../../../../lib/axios", () => ({
   api: { get: jest.fn(), put: jest.fn() },
@@ -97,7 +98,9 @@ describe("Filter - intégration génération de menu", () => {
         { diet: "omnivore", allergies: [] },
       );
       expect(router.navigate).toHaveBeenCalledWith("/menu/list");
-      expect(queryClient.getQueryData(["menu", "1"])).toEqual(mockMenu);
+      expect(queryClient.getQueryData(["menu", "1"])).toEqual(
+        mockMenu.map(day => ({ ...day, date: toLocalDateString(new Date()) })),
+      );
     });
   });
 

@@ -8,7 +8,7 @@ import { Controller, useForm } from "react-hook-form";
 import { ui } from "../../../constants/theme/styles";
 import { colors } from "../../../constants/theme/colors";
 import { TSignUpFormData, useSignUp } from "../../hooks/auth/useSignUp";
-import { EMAIL_REGEX } from "../../utils/validators";
+import { EMAIL_REGEX } from "../../utils/emailValidators";
 import PasswordInput from "../shared/PasswordInput";
 import LoadingScreen from "../shared/LoadingScreen";
 
@@ -183,7 +183,11 @@ export const SignUpForm = () => {
                   className={`${ui.authForm.checkbox} ${value ? ui.authForm.checkboxChecked : ""}`}
                 >
                   {value && (
-                    <Feather name="check" size={16} color={colors.iconOnAccent} />
+                    <Feather
+                      name="check"
+                      size={16}
+                      color={colors.iconOnAccent}
+                    />
                   )}
                 </View>
                 <Text className={ui.authForm.checkboxLabel}>

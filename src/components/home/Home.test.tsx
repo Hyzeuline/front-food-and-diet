@@ -56,8 +56,18 @@ describe("Home - display elements", () => {
 
   it("should display the profile and logout icons", () => {
     const { getByTestId } = renderHome();
-    expect(getByTestId("icon-person-circle-outline")).toBeOnTheScreen();
+    expect(getByTestId("icon-person-outline")).toBeOnTheScreen();
     expect(getByTestId("icon-logout")).toBeOnTheScreen();
+  });
+
+  it("should display the today nutrition card", () => {
+    const { getByText } = renderHome();
+    expect(getByText(t("home.recordedToday"))).toBeOnTheScreen();
+  });
+
+  it("should display the generate week menus card when no menu is cached", () => {
+    const { getByText } = renderHome();
+    expect(getByText(t("home.generateWeekMenus"))).toBeOnTheScreen();
   });
 });
 
@@ -72,6 +82,12 @@ describe("Home - navigation", () => {
     const { getByText } = renderHome();
     fireEvent.press(getByText(t("home.myFoodDairy")));
     expect(router.navigate).toHaveBeenCalledWith("/(tabs)/diary");
+  });
+
+  it("should navigate to /menu/filter when pressing the generate week menus card", () => {
+    const { getByText } = renderHome();
+    fireEvent.press(getByText(t("home.generateWeekMenus")));
+    expect(router.navigate).toHaveBeenCalledWith("/menu/filter");
   });
 });
 

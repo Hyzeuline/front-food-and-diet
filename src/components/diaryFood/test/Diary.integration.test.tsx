@@ -18,7 +18,7 @@ import { Diary } from "../Diary";
 import { AuthContext } from "../../../contexts/AuthContext";
 import { api } from "../../../../lib/axios";
 import { type DiaryEntry } from "../../../types/diary";
-import * as toFilePartModule from "../../../utils/toFilePart";
+import * as toFilePartModule from "../../../utils/diary/toFilePart";
 
 jest.mock("../../../../lib/axios", () => ({
   api: { get: jest.fn(), post: jest.fn(), patch: jest.fn(), delete: jest.fn() },

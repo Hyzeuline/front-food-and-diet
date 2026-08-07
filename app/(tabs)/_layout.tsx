@@ -6,8 +6,9 @@ import {
   FontAwesome5,
 } from "@expo/vector-icons";
 import { useContext } from "react";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { AuthContext } from "../../src/contexts/AuthContext";
-import { colors } from "../../constants/theme/colors";
+import { tabScreenOptions } from "../../constants/theme/styles";
 import { useQueryClient } from "@tanstack/react-query";
 import { type DayResponse } from "../../src/types/menu";
 
@@ -15,6 +16,7 @@ export default function Layout() {
   const { t } = useTranslation();
   const { isAuthenticated, isLoading, user } = useContext(AuthContext);
   const queryClient = useQueryClient();
+  const insets = useSafeAreaInsets();
 
   if (isLoading) return null;
   if (!isAuthenticated) return <Redirect href="/" />;
@@ -25,18 +27,11 @@ export default function Layout() {
   };
 
   return (
-    <Tabs
-      screenOptions={{
-        headerShown: false,
-        tabBarActiveTintColor: colors.buttonBgGreen,
-        tabBarInactiveTintColor: colors.textMain,
-      }}
-    >
+    <Tabs screenOptions={tabScreenOptions(insets)}>
       <Tabs.Screen
         name="home"
         options={{
           title: t("home.home"),
-          tabBarStyle: { display: "none" },
           tabBarIcon: ({ color }) => (
             <Ionicons name="home-outline" size={24} color={color} />
           ),
@@ -53,7 +48,7 @@ export default function Layout() {
         options={{
           title: t("home.menus"),
           tabBarIcon: ({ color }) => (
-            <MaterialCommunityIcons name="chef-hat" size={32} color={color} />
+            <MaterialCommunityIcons name="chef-hat" size={24} color={color} />
           ),
         }}
       />
@@ -71,7 +66,7 @@ export default function Layout() {
         options={{
           title: t("home.profil"),
           tabBarIcon: ({ color }) => (
-            <Ionicons name="person-circle-outline" size={24} color={color} />
+            <Ionicons name="person-outline" size={24} color={color} />
           ),
         }}
       />

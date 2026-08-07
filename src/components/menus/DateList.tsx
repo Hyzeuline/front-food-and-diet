@@ -5,7 +5,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import { DateItem } from "./DateItem";
 import { ui } from "../../../constants/theme/styles";
 import { AuthContext } from "../../contexts/AuthContext";
-import { getWeekDays } from "../../utils/getWeekDays";
+import { getWeekDays } from "../../utils/menus/getWeekDays";
 
 type DateListProps = {
   selectedIndex: number;
@@ -31,6 +31,7 @@ export const DateList = ({ selectedIndex, onSelect }: DateListProps) => {
           key={item.id}
           day={item.day}
           number={item.number}
+          month={item.month}
           selected={selectedIndex === index}
           onPress={() => onSelect(index)}
         />

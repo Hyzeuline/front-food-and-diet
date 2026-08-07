@@ -19,6 +19,7 @@ export type DiaryDay = {
   id: number;
   day: string;
   number: number;
+  month: string;
   date: Date;
 };
 
@@ -30,6 +31,7 @@ const getWeekDays = (from: Date, locale: string): DiaryDay[] =>
       id: i,
       day: date.toLocaleDateString(locale, { weekday: "short" }),
       number: date.getDate(),
+      month: date.toLocaleDateString(locale, { month: "short" }),
       date,
     };
   });

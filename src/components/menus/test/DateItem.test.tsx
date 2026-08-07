@@ -4,6 +4,7 @@ import { DateItem } from "../DateItem";
 const defaultProps = {
   day: "lun.",
   number: 3,
+  month: "août",
   selected: false,
   onPress: jest.fn(),
 };
@@ -22,6 +23,11 @@ describe("DateItem - display", () => {
   it("should display the day number", () => {
     const { getByText } = renderDateItem();
     expect(getByText("3")).toBeOnTheScreen();
+  });
+
+  it("should display the month", () => {
+    const { getByText } = renderDateItem();
+    expect(getByText("août")).toBeOnTheScreen();
   });
 });
 
