@@ -3,7 +3,7 @@ import { Home } from "../../src/components/home/Home";
 
 const HomeScreen = () => {
   return (
-    <Screen>
+    <Screen scrollable={false}>
       <Home />
     </Screen>
   );

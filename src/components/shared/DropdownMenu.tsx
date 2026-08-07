@@ -7,9 +7,10 @@ import { colors } from "../../../constants/theme/colors";
 
 interface DropdownMenuProps {
   label: string;
-  items: { label: string; value: string; icon?: ReactNode }[];
+  items: { label: string; value: string; icon?: (color: string) => ReactNode }[];
   value: string | null;
   onChange: (value: string) => void;
+  labelClassName?: string;
 }
 
 export const DropdownMenu = ({
@@ -17,6 +18,7 @@ export const DropdownMenu = ({
   items,
   value,
   onChange,
+  labelClassName,
 }: DropdownMenuProps) => {
   const [open, toggle] = useToggle(false);
 
@@ -37,10 +39,10 @@ export const DropdownMenu = ({
 
   return (
     <View className={ui.authForm.field}>
-      <Text className={ui.authForm.label}>{label}</Text>
+      <Text className={labelClassName ?? ui.authForm.label}>{label}</Text>
       <View>
         <Pressable onPress={toggle} className={ui.filter.filterButton}>
-          {selectedItem?.icon && <View>{selectedItem.icon}</View>}
+          {selectedItem?.icon && <View>{selectedItem.icon(colors.iconSecondary)}</View>}
           <Text className={ui.filter.dropdownLabel}>
             {selectedLabel ?? label}
           </Text>
@@ -54,7 +56,15 @@ export const DropdownMenu = ({
                 onPress={() => handleSelect(item.value)}
                 className={itemClass(item.value)}
               >
-                {item.icon && <View>{item.icon}</View>}
+                {item.icon && (
+                  <View>
+                    {item.icon(
+                      item.value === value
+                        ? colors.iconOnAccent
+                        : colors.iconSecondary,
+                    )}
+                  </View>
+                )}
                 <Text className={labelClass(item.value)}>{item.label}</Text>
                 {item.value === value && (
                   <Ionicons name="checkmark" size={18} color={colors.iconOnAccent} />

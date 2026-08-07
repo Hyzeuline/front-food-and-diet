@@ -11,9 +11,10 @@ interface DatePickerProps {
   label: string;
   value: Date;
   onChange: (date: Date) => void;
+  labelClassName?: string;
 }
 
-const DatePicker = ({ label, value, onChange }: DatePickerProps) => {
+const DatePicker = ({ label, value, onChange, labelClassName }: DatePickerProps) => {
   const { i18n } = useTranslation();
   const [open, toggle] = useToggle(false);
 
@@ -36,13 +37,11 @@ const DatePicker = ({ label, value, onChange }: DatePickerProps) => {
 
   return (
     <View className={ui.filter.filterSection}>
-      <Text className={ui.common.h3}>{label}</Text>
+      <Text className={labelClassName ?? ui.common.h3}>{label}</Text>
       <View>
         <Pressable onPress={toggle} className={ui.filter.filterButton}>
           <Ionicons name="calendar-outline" size={20} color="gray" />
-          <Text className={`${ui.common.h4} flex-1 font-quicksand-bold`}>
-            {formattedDate}
-          </Text>
+          <Text className={ui.filter.dateValue}>{formattedDate}</Text>
           <Ionicons name={chevronIcon} size={16} color="gray" />
         </Pressable>
         {open && (

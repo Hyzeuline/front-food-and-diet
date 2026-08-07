@@ -8,7 +8,7 @@ import { useToggle } from "../../hooks/shared/useToggle";
 interface MultiSelectMenuProps {
   label: string;
   emptyLabel?: string;
-  items: { label: string; value: string; icon?: ReactNode }[];
+  items: { label: string; value: string; icon?: (color: string) => ReactNode }[];
   values: string[];
   onChange: (values: string[]) => void;
   onClear?: () => void;
@@ -45,7 +45,7 @@ export const MultiSelectMenu = ({
 
   return (
     <View className={ui.filter.filterSection}>
-      <Text className={ui.common.h3}>{label}</Text>
+      <Text className={ui.filter.fieldLabel}>{label}</Text>
       <View>
         <Pressable onPress={toggle} className={ui.filter.filterButton}>
           <Text className={ui.filter.dropdownLabel}>{buttonLabel}</Text>
@@ -54,12 +54,8 @@ export const MultiSelectMenu = ({
               <View className={ui.filter.badgeBg}>
                 <Text className={ui.filter.badge}>{values.length}</Text>
               </View>
-              <Pressable onPress={handleClear}>
-                <Ionicons
-                  name="close-circle"
-                  size={22}
-                  color={colors.iconPrimary}
-                />
+              <Pressable onPress={handleClear} className={ui.filter.badgeClose}>
+                <Ionicons name="close" size={16} color={colors.iconOnAccent} />
               </Pressable>
             </View>
           )}
@@ -76,7 +72,13 @@ export const MultiSelectMenu = ({
                     onPress={() => toggleItem(item.value)}
                     className={`${ui.filter.dropDownItem} ${selected ? ui.filter.dropdownItemActive : ui.filter.dropdownItemInactive}`}
                   >
-                    {item.icon && <View>{item.icon}</View>}
+                    {item.icon && (
+                      <View>
+                        {item.icon(
+                          selected ? colors.iconOnAccent : colors.iconSecondary,
+                        )}
+                      </View>
+                    )}
                     <Text
                       className={`${ui.filter.dropdownItemLabel} ${selected ? ui.filter.dropdownItemLabelActive : ""}`}
                     >

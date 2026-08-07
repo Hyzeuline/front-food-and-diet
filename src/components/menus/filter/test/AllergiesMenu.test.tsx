@@ -49,12 +49,12 @@ describe("AllergiesMenu - display", () => {
 
   it("should not show the clear button when no allergies are selected", () => {
     const { queryByTestId } = renderAllergiesMenu([]);
-    expect(queryByTestId("icon-close-circle")).toBeNull();
+    expect(queryByTestId("icon-close")).toBeNull();
   });
 
   it("should show the clear button when at least one allergy is selected", () => {
     const { getByTestId } = renderAllergiesMenu(["gluten"]);
-    expect(getByTestId("icon-close-circle")).toBeOnTheScreen();
+    expect(getByTestId("icon-close")).toBeOnTheScreen();
   });
 });
 
@@ -74,7 +74,7 @@ describe("AllergiesMenu - selection", () => {
 
   it("should call setAllergies([]) when pressing the clear button", () => {
     const { getByTestId } = renderAllergiesMenu(["gluten"]);
-    fireEvent.press(getByTestId("icon-close-circle"));
+    fireEvent.press(getByTestId("icon-close"));
     expect(mockSetAllergies).toHaveBeenCalledWith([]);
   });
 

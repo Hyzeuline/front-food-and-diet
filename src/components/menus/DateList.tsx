@@ -1,4 +1,4 @@
-import { View } from "react-native";
+import { Text, View } from "react-native";
 import { useTranslation } from "react-i18next";
 import { useContext } from "react";
 import { useQueryClient } from "@tanstack/react-query";
@@ -23,19 +23,27 @@ export const DateList = ({ selectedIndex, onSelect }: DateListProps) => {
 
   const startDate = generatedAt ? new Date(generatedAt) : new Date();
   const days = getWeekDays(startDate, i18n.language);
+  const monthYearLabel = startDate.toLocaleDateString(i18n.language, {
+    month: "long",
+    year: "numeric",
+  });
+  const capitalizedMonthYearLabel =
+    monthYearLabel.charAt(0).toUpperCase() + monthYearLabel.slice(1);
 
   return (
-    <View className={ui.menus.dateList}>
-      {days.map((item, index) => (
-        <DateItem
-          key={item.id}
-          day={item.day}
-          number={item.number}
-          month={item.month}
-          selected={selectedIndex === index}
-          onPress={() => onSelect(index)}
-        />
-      ))}
+    <View className={ui.menus.dateSection}>
+      <Text className={ui.menus.monthLabel}>{capitalizedMonthYearLabel}</Text>
+      <View className={ui.menus.dateList}>
+        {days.map((item, index) => (
+          <DateItem
+            key={item.id}
+            day={item.day}
+            number={item.number}
+            selected={selectedIndex === index}
+            onPress={() => onSelect(index)}
+          />
+        ))}
+      </View>
     </View>
   );
 };

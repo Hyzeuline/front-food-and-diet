@@ -3,10 +3,6 @@ import "../global.css";
 import "../lib/i18n";
 import {
   useFonts,
-  Quicksand_400Regular,
-  Quicksand_700Bold,
-} from "@expo-google-fonts/quicksand";
-import {
   Poppins_400Regular,
   Poppins_700Bold,
 } from "@expo-google-fonts/poppins";
@@ -34,8 +30,6 @@ const asyncStoragePersister = createAsyncStoragePersister({
 
 const RootLayout = () => {
   const [fontsLoaded] = useFonts({
-    Quicksand_400Regular,
-    Quicksand_700Bold,
     Poppins_400Regular,
     Poppins_700Bold,
   });

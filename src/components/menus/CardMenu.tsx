@@ -1,11 +1,10 @@
 import { colors } from "../../../constants/theme/colors";
-import { Image, Text, View } from "react-native";
+import { Image, Text, TouchableOpacity, View } from "react-native";
 import { useTranslation } from "react-i18next";
 import { ui } from "../../../constants/theme/styles";
 import { MEAL_CONFIG } from "../../config/mealConfig";
-import AppButton from "../shared/AppButton";
-import Card from "../shared/Card";
 import Entypo from "@expo/vector-icons/Entypo";
+import MaterialCommunityIcons from "@expo/vector-icons/MaterialCommunityIcons";
 
 type MealType = "breakfast" | "lunch" | "dinner";
 
@@ -24,37 +23,54 @@ export const CardMenu = ({
 }: CardMenuProps) => {
   const { t } = useTranslation();
   const { iconCircleBg, icon, labelKey } = MEAL_CONFIG[type];
+  const mealName = t(labelKey);
 
   return (
-    <Card icon={icon} iconCircleBg={iconCircleBg} title={t(labelKey)}>
-      <View className={ui.common.cardContent}>
-        <View className={ui.menus.cardDishes}>
-          {dishes.map((dish, index) => (
-            <View key={index} className={ui.menus.cardDishItem}>
-              <Text className={ui.menus.cardBullet}>•</Text>
-              <Text className={ui.common.cardDishText}>{dish}</Text>
+    <View className={ui.common.card}>
+      <View className={ui.menus.cardBody}>
+        <View className={ui.menus.photoSlot}>
+          {imageUrl ? (
+            <View className={ui.menus.photoBox}>
+              <Image
+                testID="card-image"
+                source={{ uri: imageUrl }}
+                className={ui.menus.photoImage}
+                resizeMode="cover"
+                style={{ transform: [{ scale: 1.4 }] }}
+              />
             </View>
-          ))}
+          ) : (
+            <View className={ui.menus.photoBoxEmpty}>
+              <MaterialCommunityIcons
+                name="silverware-fork-knife"
+                size={28}
+                color={colors.iconSecondary}
+              />
+            </View>
+          )}
         </View>
-        {imageUrl && (
-          <View className={ui.menus.cardImage}>
-            <Image
-              testID="card-image"
-              source={{ uri: imageUrl }}
-              className="w-full h-full"
-              resizeMode="cover"
-              style={{ transform: [{ scale: 1.35 }] }}
-            />
+        <View className={ui.menus.cardRight}>
+          <View className={ui.menus.cardTopRow}>
+            <View className={`${ui.common.cardIconCircle} ${iconCircleBg}`}>{icon}</View>
+            <Text className={ui.common.h3}>{mealName}</Text>
+            <TouchableOpacity
+              className={ui.menus.plusBtn}
+              onPress={onAddToDiary}
+              accessibilityLabel={t("menus.addToDiary")}
+            >
+              <Entypo name="plus" size={20} color={colors.iconOnAccent} />
+            </TouchableOpacity>
           </View>
-        )}
+          <View className={ui.menus.cardDishes}>
+            {dishes.map((dish, index) => (
+              <View key={index} className={ui.menus.cardDishItem}>
+                <Text className={ui.menus.cardBullet}>◦</Text>
+                <Text className={ui.menus.cardDishText}>{dish}</Text>
+              </View>
+            ))}
+          </View>
+        </View>
       </View>
-      <AppButton
-        className={ui.menus.addToDiaryBtn}
-        labelStyle={ui.menus.addToDiaryBtnLabel}
-        label={t("menus.addToDiary")}
-        icon={<Entypo name="plus" size={24} color={colors.iconPrimary} />}
-        onPress={onAddToDiary}
-      />
-    </Card>
+    </View>
   );
 };

@@ -1,132 +1,104 @@
 import { MaterialCommunityIcons, FontAwesome6 } from "@expo/vector-icons";
-import { colors } from "../../constants/theme/colors";
 
 const ICON_SIZE = 20;
-const ICON_COLOR = colors.iconSecondary;
 
 export const ALLERGIES = [
   {
     labelKey: "menus.gluten",
     value: "gluten",
-    icon: (
-      <MaterialCommunityIcons name="barley" size={ICON_SIZE} color={ICON_COLOR} />
+    icon: (color: string) => (
+      <MaterialCommunityIcons name="barley" size={ICON_SIZE} color={color} />
     ),
   },
   {
     labelKey: "menus.milk",
     value: "milk",
-    icon: (
-      <MaterialCommunityIcons name="cow" size={ICON_SIZE} color={ICON_COLOR} />
+    icon: (color: string) => (
+      <MaterialCommunityIcons name="cow" size={ICON_SIZE} color={color} />
     ),
   },
   {
     labelKey: "menus.eggs",
     value: "egg",
-    icon: (
-      <MaterialCommunityIcons
-        name="egg-outline"
-        size={ICON_SIZE}
-        color={ICON_COLOR}
-      />
+    icon: (color: string) => (
+      <MaterialCommunityIcons name="egg-outline" size={ICON_SIZE} color={color} />
     ),
   },
   {
     labelKey: "menus.peanuts",
     value: "peanut",
-    icon: (
-      <MaterialCommunityIcons
-        name="peanut-outline"
-        size={ICON_SIZE}
-        color={ICON_COLOR}
-      />
+    icon: (color: string) => (
+      <MaterialCommunityIcons name="peanut-outline" size={ICON_SIZE} color={color} />
     ),
   },
   {
     labelKey: "menus.tree_nuts",
     value: "nuts",
-    icon: (
-      <MaterialCommunityIcons
-        name="tree-outline"
-        size={ICON_SIZE}
-        color={ICON_COLOR}
-      />
+    icon: (color: string) => (
+      <MaterialCommunityIcons name="tree-outline" size={ICON_SIZE} color={color} />
     ),
   },
   {
     labelKey: "menus.fish",
     value: "fish",
-    icon: (
-      <MaterialCommunityIcons name="fish" size={ICON_SIZE} color={ICON_COLOR} />
+    icon: (color: string) => (
+      <MaterialCommunityIcons name="fish" size={ICON_SIZE} color={color} />
     ),
   },
   {
     labelKey: "menus.molluscs",
     value: "mollusc",
-    icon: (
-      <MaterialCommunityIcons name="snail" size={ICON_SIZE} color={ICON_COLOR} />
+    icon: (color: string) => (
+      <MaterialCommunityIcons name="snail" size={ICON_SIZE} color={color} />
     ),
   },
   {
     labelKey: "menus.soy",
     value: "soya",
-    icon: (
-      <MaterialCommunityIcons
-        name="sprout-outline"
-        size={ICON_SIZE}
-        color={ICON_COLOR}
-      />
+    icon: (color: string) => (
+      <MaterialCommunityIcons name="sprout-outline" size={ICON_SIZE} color={color} />
     ),
   },
   {
     labelKey: "menus.sesame",
     value: "sesame",
-    icon: (
-      <MaterialCommunityIcons
-        name="seed-outline"
-        size={ICON_SIZE}
-        color={ICON_COLOR}
-      />
+    icon: (color: string) => (
+      <MaterialCommunityIcons name="seed-outline" size={ICON_SIZE} color={color} />
     ),
   },
   {
     labelKey: "menus.lupin",
     value: "lupine",
-    icon: (
-      <MaterialCommunityIcons
-        name="flower-outline"
-        size={ICON_SIZE}
-        color={ICON_COLOR}
-      />
+    icon: (color: string) => (
+      <MaterialCommunityIcons name="flower-outline" size={ICON_SIZE} color={color} />
     ),
   },
   {
     labelKey: "menus.crustaceans",
     value: "crustacean",
-    icon: <FontAwesome6 name="shrimp" size={ICON_SIZE} color={ICON_COLOR} />,
+    icon: (color: string) => (
+      <FontAwesome6 name="shrimp" size={ICON_SIZE} color={color} />
+    ),
   },
   {
     labelKey: "menus.mustard",
     value: "mustard",
-    icon: (
-      <MaterialCommunityIcons name="grain" size={ICON_SIZE} color={ICON_COLOR} />
+    icon: (color: string) => (
+      <MaterialCommunityIcons name="grain" size={ICON_SIZE} color={color} />
     ),
   },
   {
     labelKey: "menus.celery",
     value: "celery",
-    icon: (
-      <MaterialCommunityIcons name="leek" size={ICON_SIZE} color={ICON_COLOR} />
+    icon: (color: string) => (
+      <MaterialCommunityIcons name="leek" size={ICON_SIZE} color={color} />
     ),
   },
   {
     labelKey: "menus.sulfites",
     value: "sulphites",
-    icon: (
-      <MaterialCommunityIcons
-        name="flask-outline"
-        size={ICON_SIZE}
-        color={ICON_COLOR}
-      />
+    icon: (color: string) => (
+      <MaterialCommunityIcons name="flask-outline" size={ICON_SIZE} color={color} />
     ),
   },
 ];

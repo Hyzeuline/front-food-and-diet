@@ -1,5 +1,7 @@
 import { View } from "react-native";
 import { useTranslation } from "react-i18next";
+import { Ionicons } from "@expo/vector-icons";
+import { colors } from "../../../constants/theme/colors";
 import { ui } from "../../../constants/theme/styles";
 import { DietMenu } from "./filter/DietMenu";
 import { AllergiesMenu } from "./filter/AllergiesMenu";
@@ -26,6 +28,7 @@ export const FilterModal = ({ isVisible, onCancel }: FilterModalProps) => {
     <AppModal
       isVisible={isVisible}
       title={t("menus.updateDietAllergies")}
+      icon={<Ionicons name="settings-outline" size={30} color={colors.textAccent} />}
       onCancel={onCancel}
       onConfirm={handleConfirm}
       isPending={isUpdating || isGenerating}

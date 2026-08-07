@@ -119,8 +119,8 @@ describe("Menus - intégration régénération de menu", () => {
   it("should update query cache and navigate to /menu/list after confirming regeneration", async () => {
     (api.get as jest.Mock).mockResolvedValue({ data: newMenu });
 
-    const { getByText } = renderMenus(true);
-    fireEvent.press(getByText("menus.regenerate"));
+    const { getByText, getByLabelText } = renderMenus(true);
+    fireEvent.press(getByLabelText("menus.regenerate"));
     fireEvent.press(getByText("profil.confirm"));
 
     await waitFor(() => {
@@ -135,8 +135,8 @@ describe("Menus - intégration régénération de menu", () => {
   it("should show an error toast when regeneration fails", async () => {
     (api.get as jest.Mock).mockRejectedValue(new Error("Network error"));
 
-    const { getByText } = renderMenus(true);
-    fireEvent.press(getByText("menus.regenerate"));
+    const { getByText, getByLabelText } = renderMenus(true);
+    fireEvent.press(getByLabelText("menus.regenerate"));
     fireEvent.press(getByText("profil.confirm"));
 
     await waitFor(() => {
@@ -147,8 +147,8 @@ describe("Menus - intégration régénération de menu", () => {
   });
 
   it("should close RegenerateModal when pressing cancel without making API call", async () => {
-    const { getByText, queryByText } = renderMenus(true);
-    fireEvent.press(getByText("menus.regenerate"));
+    const { getByText, queryByText, getByLabelText } = renderMenus(true);
+    fireEvent.press(getByLabelText("menus.regenerate"));
     expect(getByText("menus.regenerateTitle")).toBeOnTheScreen();
 
     fireEvent.press(getByText("profil.cancel"));
@@ -164,9 +164,8 @@ describe("Menus - intégration mise à jour régime/allergies", () => {
   it("should show success toast after confirming diet/allergies update from FilterModal", async () => {
     (api.put as jest.Mock).mockResolvedValue({ data: {} });
 
-    const { getAllByText, getByText } = renderMenus(true);
-    const filterButtons = getAllByText("menus.updateDietAllergies");
-    fireEvent.press(filterButtons[0]);
+    const { getByText, getByLabelText } = renderMenus(true);
+    fireEvent.press(getByLabelText("menus.updateDietAllergies"));
     fireEvent.press(getByText("profil.confirm"));
 
     await waitFor(() => {

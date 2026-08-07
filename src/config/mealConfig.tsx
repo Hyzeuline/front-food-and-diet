@@ -16,17 +16,17 @@ type MealConfig = {
 export const MEAL_CONFIG: Record<DiaryEntry["mealType"], MealConfig> = {
   breakfast: {
     iconCircleBg: "bg-buttonBgGreen",
-    icon: <MaterialCommunityIcons name="weather-sunset" size={24} color={colors.iconPrimary} />,
+    icon: <MaterialCommunityIcons name="weather-sunset" size={24} color={colors.iconOnAccent} />,
     labelKey: "menus.breakfast",
   },
   lunch: {
-    iconCircleBg: "bg-background",
-    icon: <Octicons name="sun" size={24} color={colors.iconPrimary} />,
+    iconCircleBg: "bg-darkYellow",
+    icon: <Octicons name="sun" size={24} color={colors.iconOnAccent} />,
     labelKey: "menus.lunch",
   },
   dinner: {
     iconCircleBg: "bg-buttonBgPurple",
-    icon: <FontAwesome name="moon-o" size={24} color={colors.iconPrimary} />,
+    icon: <FontAwesome name="moon-o" size={24} color={colors.iconOnAccent} />,
     labelKey: "menus.dinner",
   },
   snack: {

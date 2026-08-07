@@ -20,19 +20,26 @@ export const Filter = () => {
   };
 
   return (
-    <View className={`${ui.common.container} gap-[100px]`}>
-      <Text className={ui.common.h1}>{t("menus.enterFilters")}</Text>
+    <View className={ui.filter.screenWrapper}>
+      <View className={ui.filter.screenHeader}>
+        <View className={`${ui.common.modalIconBadge} bg-iconBoxBg`}>
+          <MaterialCommunityIcons name="cog-outline" size={30} color={colors.textAccent} />
+        </View>
+        <Text className={ui.filter.screenTitle}>{t("menus.enterFilters")}</Text>
+      </View>
       <View className={ui.common.containerForm}>
         <DietMenu />
         <AllergiesMenu />
       </View>
       <AppButton
-        className="bg-white border-2 border-black flex-row-reverse gap-4"
+        className={ui.filter.generateBtn}
+        labelStyle={ui.filter.generateBtnLabel}
         label={t("menus.generate")}
         onPress={handleGenerate}
         disabled={isPending || isUpdating}
+        noShadow
         icon={
-          <MaterialCommunityIcons name="chef-hat" size={40} color={colors.iconPrimary} />
+          <MaterialCommunityIcons name="chef-hat" size={26} color={colors.iconOnAccent} />
         }
       />
     </View>

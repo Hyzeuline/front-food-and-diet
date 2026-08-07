@@ -14,6 +14,8 @@ import { ui } from "../../../constants/theme/styles";
 interface AppModalProps {
   isVisible: boolean;
   title?: string;
+  icon?: ReactNode;
+  iconBadgeBg?: string;
   onCancel: () => void;
   onConfirm: () => void;
   isPending?: boolean;
@@ -26,6 +28,8 @@ interface AppModalProps {
 const AppModal = ({
   isVisible,
   title,
+  icon,
+  iconBadgeBg,
   onCancel,
   onConfirm,
   isPending,
@@ -54,9 +58,14 @@ const AppModal = ({
     >
       <View className={ui.common.modalBackdrop}>
         <View className={`${ui.common.modal} ${contentStyle ?? "bg-white"}`}>
-          {title && (
-            <Text className={`${ui.common.h1} text-center`}>{title}</Text>
+          {icon && (
+            <View
+              className={`${ui.common.modalIconBadge} ${iconBadgeBg ?? "bg-iconBoxBg"}`}
+            >
+              {icon}
+            </View>
           )}
+          {title && <Text className={ui.common.modalTitle}>{title}</Text>}
           {children &&
             (scrollable ? (
               <ScrollView
@@ -76,7 +85,7 @@ const AppModal = ({
               onPress={onCancel}
               className={cancelStyle}
               labelStyle={ui.common.modalButtonLabel}
-              noShadow={isDanger}
+              noShadow
             />
             <AppButton
               label={t("profil.confirm")}
@@ -84,6 +93,7 @@ const AppModal = ({
               disabled={isPending}
               className={confirmStyle}
               labelStyle={ui.common.modalButtonLabelConfirm}
+              noShadow
             />
           </View>
         </View>

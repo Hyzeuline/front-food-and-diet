@@ -19,7 +19,6 @@ export const DateListDiary = ({ days, isSelected, onSelect, panHandlers }: DateL
           key={item.id}
           day={item.day}
           number={item.number}
-          month={item.month}
           selected={isSelected(item.date)}
           onPress={() => onSelect(item.date)}
         />
