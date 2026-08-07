@@ -1,4 +1,5 @@
 import { Redirect, Tabs, router } from "expo-router";
+import { Text, View } from "react-native";
 import { useTranslation } from "react-i18next";
 import {
   Ionicons,
@@ -8,7 +9,7 @@ import {
 import { useContext } from "react";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { AuthContext } from "../../src/contexts/AuthContext";
-import { tabScreenOptions } from "../../constants/theme/styles";
+import { tabScreenOptions, ui } from "../../constants/theme/styles";
 import { useQueryClient } from "@tanstack/react-query";
 import { type DayResponse } from "../../src/types/menu";
 
@@ -27,13 +28,31 @@ export default function Layout() {
   };
 
   return (
-    <Tabs screenOptions={tabScreenOptions(insets)}>
+    <Tabs
+      screenOptions={{
+        ...tabScreenOptions(insets),
+        tabBarLabel: ({ focused, children }) => (
+          <View className={ui.tabbar.labelWrap}>
+            <Text
+              className={focused ? ui.tabbar.labelActive : ui.tabbar.labelInactive}
+            >
+              {children}
+            </Text>
+            {focused && <View className={ui.tabbar.indicator} />}
+          </View>
+        ),
+      }}
+    >
       <Tabs.Screen
         name="home"
         options={{
           title: t("home.home"),
-          tabBarIcon: ({ color }) => (
-            <Ionicons name="home-outline" size={24} color={color} />
+          tabBarIcon: ({ focused, color }) => (
+            <Ionicons
+              name={focused ? "home" : "home-outline"}
+              size={24}
+              color={color}
+            />
           ),
         }}
       />
@@ -65,8 +84,12 @@ export default function Layout() {
         name="profil"
         options={{
           title: t("home.profil"),
-          tabBarIcon: ({ color }) => (
-            <Ionicons name="person-outline" size={24} color={color} />
+          tabBarIcon: ({ focused, color }) => (
+            <Ionicons
+              name={focused ? "person" : "person-outline"}
+              size={24}
+              color={color}
+            />
           ),
         }}
       />
