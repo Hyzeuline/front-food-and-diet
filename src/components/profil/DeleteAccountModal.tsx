@@ -25,7 +25,7 @@ export const DeleteAccountModal = ({ isVisible, onCancel, onConfirm }: TModalDel
         <View className={ui.profil.deleteIconBox}>
           <Ionicons name="trash-outline" size={24} color={colors.buttonBgDanger} />
         </View>
-        <Text className={`${ui.common.h1} text-center`}>
+        <Text className={ui.common.modalTitle}>
           {t("profil.deleteAccount")}
         </Text>
       </View>

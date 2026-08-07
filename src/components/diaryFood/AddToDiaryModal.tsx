@@ -1,4 +1,7 @@
 import { useTranslation } from "react-i18next";
+import Entypo from "@expo/vector-icons/Entypo";
+import { colors } from "../../../constants/theme/colors";
+import { ui } from "../../../constants/theme/styles";
 import AppModal from "../shared/AppModal";
 import { DropdownMenu } from "../shared/DropdownMenu";
 import DatePicker from "../shared/DatePicker";
@@ -32,13 +35,21 @@ const AddToDiaryModal = ({
     <AppModal
       isVisible={isVisible}
       title={t("diary.addToDiaryTitle")}
+      icon={<Entypo name="plus" size={30} color={colors.iconOnAccent} />}
+      iconBadgeBg="bg-buttonBgGreen"
       onCancel={onCancel}
       onConfirm={onConfirm}
       isPending={isPending}
     >
-      <DatePicker label={t("diary.selectDate")} value={selectedDate} onChange={onDateChange} />
+      <DatePicker
+        label={t("diary.selectDate")}
+        labelClassName={ui.filter.fieldLabel}
+        value={selectedDate}
+        onChange={onDateChange}
+      />
       <DropdownMenu
         label={t("diary.selectMealType")}
+        labelClassName={ui.filter.fieldLabel}
         items={mealTypes}
         value={mealType}
         onChange={onMealTypeChange}
