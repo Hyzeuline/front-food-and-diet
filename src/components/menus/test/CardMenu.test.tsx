@@ -31,8 +31,8 @@ describe("CardMenu - display", () => {
   });
 
   it("should display the addToDiary button", () => {
-    const { getByText } = renderCard();
-    expect(getByText(t("menus.addToDiary"))).toBeOnTheScreen();
+    const { getByLabelText } = renderCard();
+    expect(getByLabelText(t("menus.addToDiary"))).toBeOnTheScreen();
   });
 
   it("should not render image when imageUrl is null", () => {
@@ -49,8 +49,8 @@ describe("CardMenu - display", () => {
 describe("CardMenu - actions", () => {
   it("should call onAddToDiary when pressing the button", () => {
     const onAddToDiary = jest.fn();
-    const { getByText } = renderCard({ onAddToDiary });
-    fireEvent.press(getByText(t("menus.addToDiary")));
+    const { getByLabelText } = renderCard({ onAddToDiary });
+    fireEvent.press(getByLabelText(t("menus.addToDiary")));
     expect(onAddToDiary).toHaveBeenCalled();
   });
 });

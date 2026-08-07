@@ -64,8 +64,8 @@ describe("Menus - display", () => {
   });
 
   it("should not show FilterModal by default", () => {
-    const { queryByText } = renderMenus();
-    expect(queryByText(t("menus.updateDietAllergies"))).toBeOnTheScreen();
+    const { getByLabelText } = renderMenus();
+    expect(getByLabelText(t("menus.updateDietAllergies"))).toBeOnTheScreen();
   });
 
   it("should not show RegenerateModal by default", () => {
@@ -76,15 +76,14 @@ describe("Menus - display", () => {
 
 describe("Menus - modals", () => {
   it("should open RegenerateModal when pressing the regenerate button", () => {
-    const { getByText } = renderMenus();
-    fireEvent.press(getByText(t("menus.regenerate")));
+    const { getByText, getByLabelText } = renderMenus();
+    fireEvent.press(getByLabelText(t("menus.regenerate")));
     expect(getByText(t("menus.regenerateTitle"))).toBeOnTheScreen();
   });
 
   it("should open FilterModal when pressing the filter button", () => {
-    const { getAllByText } = renderMenus();
-    const filterButtons = getAllByText(t("menus.updateDietAllergies"));
-    fireEvent.press(filterButtons[0]);
-    expect(getAllByText(t("menus.updateDietAllergies")).length).toBeGreaterThan(1);
+    const { getByText, getByLabelText } = renderMenus();
+    fireEvent.press(getByLabelText(t("menus.updateDietAllergies")));
+    expect(getByText(t("menus.updateDietAllergies"))).toBeOnTheScreen();
   });
 });

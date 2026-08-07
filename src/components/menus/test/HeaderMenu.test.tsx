@@ -28,24 +28,24 @@ describe("HeaderMenu - display", () => {
   });
 
   it("should display the filter and regenerate buttons", () => {
-    const { getByText } = renderHeader();
-    expect(getByText(t("menus.updateDietAllergies"))).toBeOnTheScreen();
-    expect(getByText(t("menus.regenerate"))).toBeOnTheScreen();
+    const { getByLabelText } = renderHeader();
+    expect(getByLabelText(t("menus.updateDietAllergies"))).toBeOnTheScreen();
+    expect(getByLabelText(t("menus.regenerate"))).toBeOnTheScreen();
   });
 });
 
 describe("HeaderMenu - actions", () => {
   it("should call onOpenFilterModal when pressing the filter button", () => {
     const onOpenFilterModal = jest.fn();
-    const { getByText } = renderHeader({ onOpenFilterModal });
-    fireEvent.press(getByText(t("menus.updateDietAllergies")));
+    const { getByLabelText } = renderHeader({ onOpenFilterModal });
+    fireEvent.press(getByLabelText(t("menus.updateDietAllergies")));
     expect(onOpenFilterModal).toHaveBeenCalled();
   });
 
   it("should call onOpenRegenerateModal when pressing the regenerate button", () => {
     const onOpenRegenerateModal = jest.fn();
-    const { getByText } = renderHeader({ onOpenRegenerateModal });
-    fireEvent.press(getByText(t("menus.regenerate")));
+    const { getByLabelText } = renderHeader({ onOpenRegenerateModal });
+    fireEvent.press(getByLabelText(t("menus.regenerate")));
     expect(onOpenRegenerateModal).toHaveBeenCalled();
   });
 });

@@ -1,8 +1,7 @@
 import { colors } from "../../../constants/theme/colors";
-import { Text, View } from "react-native";
+import { Text, TouchableOpacity, View } from "react-native";
 import { useTranslation } from "react-i18next";
-import { MaterialCommunityIcons } from "@expo/vector-icons";
-import AppButton from "../shared/AppButton";
+import { Ionicons, MaterialCommunityIcons } from "@expo/vector-icons";
 import { ui } from "../../../constants/theme/styles";
 
 interface HeaderMenuProps {
@@ -18,24 +17,25 @@ export const HeaderMenu = ({
 
   return (
     <View className={ui.menus.header}>
-      <Text className={ui.common.h1}>{t("menus.weekTitle")}</Text>
-      <Text className={ui.common.h4}>{t("menus.weekSubtitle")}</Text>
+      <View className={ui.menus.headerText}>
+        <Text className={ui.menus.headerTitle}>{t("menus.weekTitle")}</Text>
+        <Text className={ui.menus.headerSubtitle}>{t("menus.weekSubtitle")}</Text>
+      </View>
       <View className={ui.menus.headerButtons}>
-        <AppButton
-          className={ui.menus.filterBtn}
-          labelStyle={ui.menus.filterBtnLabel}
-          label={t("menus.updateDietAllergies")}
+        <TouchableOpacity
+          className={ui.menus.headerIconBtnLight}
           onPress={onOpenFilterModal}
-        />
-        <AppButton
-          className={ui.menus.generateBtn}
-          labelStyle={ui.menus.filterBtnLabel}
-          label={t("menus.regenerate")}
+          accessibilityLabel={t("menus.updateDietAllergies")}
+        >
+          <Ionicons name="settings-outline" size={28} color={colors.iconPrimary} />
+        </TouchableOpacity>
+        <TouchableOpacity
+          className={ui.menus.headerIconBtnDark}
           onPress={onOpenRegenerateModal}
-          icon={
-            <MaterialCommunityIcons name="chef-hat" size={24} color={colors.iconPrimary} />
-          }
-        />
+          accessibilityLabel={t("menus.regenerate")}
+        >
+          <MaterialCommunityIcons name="sync" size={28} color={colors.iconOnAccent} />
+        </TouchableOpacity>
       </View>
     </View>
   );
