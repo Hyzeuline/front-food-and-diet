@@ -16,16 +16,20 @@ export const Home = () => {
     <View className={ui.home.container}>
       <HomeHeader />
 
-      <Text className={ui.home.title}>
-        {t("home.helloUser", { username: user?.username })}
-      </Text>
+      <View className={ui.home.centerBlock}>
+        <Text className={ui.home.title}>
+          {t("home.helloUser", { username: user?.username })}
+        </Text>
 
-      <NutritionCard />
+        <NutritionCard />
 
-      <HomeActionsCard />
+        <HomeActionsCard />
 
-      <Text className={ui.home.sectionLabel}>{t("home.nextMeal").toUpperCase()}</Text>
-      <NextMealCard />
+        <View className={ui.home.nextMealSection}>
+          <Text className={ui.home.sectionLabel}>{t("home.nextMeal").toUpperCase()}</Text>
+          <NextMealCard />
+        </View>
+      </View>
     </View>
   );
 };
