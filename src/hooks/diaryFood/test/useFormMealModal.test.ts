@@ -19,6 +19,7 @@ const entry: DiaryEntry = {
   mealType: "dinner",
   description: "pasta",
   photos: ["file://a.jpg"],
+  fromMenu: false,
   analysis: null,
 };
 

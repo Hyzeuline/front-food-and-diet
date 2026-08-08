@@ -56,7 +56,7 @@ const MealPhotoField = ({
 
   return (
     <View className={ui.diary.formSection}>
-      <Text className={ui.common.h3}>{t("diary.addPhotoTitle")}</Text>
+      <Text className={ui.diary.fieldLabel}>{t("diary.addPhotoTitle")}</Text>
       {subtitle && (
         <Text className={ui.diary.photoSubtitle}>{subtitle}</Text>
       )}
@@ -98,10 +98,6 @@ const MealPhotoField = ({
 
       {showChooser && (
         <View className={ui.diary.photoChooser}>
-          <Ionicons name="camera-outline" size={28} color={colors.iconSecondary} />
-          <Text className={ui.diary.photoChooserText}>
-            {t("diary.galleryOrCamera")}
-          </Text>
           <View className={ui.diary.photoSourceRow}>
             <Pressable
               className={ui.diary.photoSourceBtn}

@@ -4,7 +4,7 @@ import { useTranslation } from "react-i18next";
 import { ui } from "../../../constants/theme/styles";
 import MaterialIcons from "@expo/vector-icons/MaterialIcons";
 import Entypo from "@expo/vector-icons/Entypo";
-import AppButton from "../shared/AppButton";
+import IconButton from "../shared/IconButton";
 
 type EmptyStateDiaryProps = {
   onAddMeal: () => void;
@@ -19,12 +19,11 @@ export const EmptyStateDiary = ({ onAddMeal }: EmptyStateDiaryProps) => {
       <Text className={`${ui.common.h3} ${ui.diary.emptyStateText}`}>
         {t("diary.emptyState")}
       </Text>
-      <AppButton
-        className={ui.menus.addToDiaryBtn}
-        labelStyle={ui.menus.addToDiaryBtnLabel}
-        label={t("diary.addMeal")}
-        icon={<Entypo name="plus" size={24} color={colors.iconPrimary} />}
+      <IconButton
+        className={ui.diary.headerPlusBtn}
         onPress={onAddMeal}
+        accessibilityLabel={t("diary.addMeal")}
+        icon={<Entypo name="plus" size={24} color={colors.iconOnAccent} />}
       />
     </View>
   );

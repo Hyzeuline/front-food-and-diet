@@ -6,9 +6,9 @@ import { ui } from "../../../constants/theme/styles";
 import { MEAL_CONFIG } from "../../config/mealConfig";
 import { type DiaryEntry } from "../../types/diary";
 import { useAnalyzeMeal } from "../../hooks/diaryFood/useAnalyzeMeal";
-import { useVisibleModal } from "../../hooks/shared/useVisibleModal";
+import { useToggle } from "../../hooks/shared/useToggle";
+import { parseAnalysisLines } from "../../utils/diary/parseAnalysisLines";
 import Card from "../shared/Card";
-import AnalysisBottomSheet from "./AnalysisBottomSheet";
 
 type CardDiaryProps = {
   entry: DiaryEntry;
@@ -18,12 +18,8 @@ type CardDiaryProps = {
 
 export const CardDiary = ({ entry, onEdit, onDelete }: CardDiaryProps) => {
   const { t } = useTranslation();
-  const {
-    isVisible: isAnalysisOpen,
-    open: openAnalysis,
-    close: closeAnalysis,
-  } = useVisibleModal();
   const { mutate: analyzeMeal, isPending: isAnalyzing } = useAnalyzeMeal();
+  const [analysisOpen, toggleAnalysis] = useToggle(false);
   const { iconCircleBg, icon, labelKey } = MEAL_CONFIG[entry.mealType];
 
   return (
@@ -70,37 +66,62 @@ export const CardDiary = ({ entry, onEdit, onDelete }: CardDiaryProps) => {
         )}
       </View>
       {entry.analysis ? (
-        <Pressable
-          className={ui.diary.analysisBtn}
-          onPress={openAnalysis}
-        >
-          <Octicons name="sparkles-fill" size={24} color="white" />
-          <Text className={`${ui.diary.analysisBtnLabel} text-textMain`}>
-            {t("diary.viewAnalysis")}
-          </Text>
-        </Pressable>
-      ) : (
+        <View className={ui.diary.analysisCard}>
+          <Pressable
+            className={ui.diary.analysisCardHeader}
+            onPress={toggleAnalysis}
+            accessibilityLabel={t("diary.analysisTitle")}
+          >
+            <Octicons name="sparkles-fill" size={18} color={colors.textAccent} />
+            <Text className={ui.diary.analysisCardTitle}>
+              {t("diary.analysisTitle")}
+            </Text>
+            <Feather
+              name={analysisOpen ? "chevron-up" : "chevron-down"}
+              size={20}
+              color={colors.textAccent}
+            />
+          </Pressable>
+          {analysisOpen && (
+            <View className={ui.diary.analysisCardBody}>
+              {parseAnalysisLines(entry.analysis).map((line, index) =>
+                line.isBullet ? (
+                  <View
+                    key={`${index}-${line.text}`}
+                    className={ui.diary.analysisBulletRow}
+                  >
+                    <Text className={ui.diary.analysisCardText}>•</Text>
+                    <Text className={`${ui.diary.analysisCardText} flex-1`}>
+                      {line.text}
+                    </Text>
+                  </View>
+                ) : (
+                  <Text
+                    key={`${index}-${line.text}`}
+                    className={ui.diary.analysisCardText}
+                  >
+                    {line.text}
+                  </Text>
+                )
+              )}
+            </View>
+          )}
+        </View>
+      ) : entry.fromMenu ? null : (
         <Pressable
           className={ui.diary.analysisBtn}
           onPress={() => analyzeMeal(entry.id)}
           disabled={isAnalyzing}
         >
           {isAnalyzing ? (
-            <ActivityIndicator size="small" color="white" />
+            <ActivityIndicator size="small" color={colors.iconOnAccent} />
           ) : (
-            <Octicons name="sparkles-fill" size={24} color="white" />
+            <Octicons name="sparkles-fill" size={20} color={colors.iconOnAccent} />
           )}
-          <Text className={`${ui.diary.analysisBtnLabel} text-textAnalyse`}>
+          <Text className={ui.diary.analysisBtnLabel}>
             {t("diary.analyzeMeal")}
           </Text>
         </Pressable>
-      )}
-      {entry.analysis && (
-        <AnalysisBottomSheet
-          isVisible={isAnalysisOpen}
-          analysis={entry.analysis}
-          onClose={closeAnalysis}
-        />
       )}
     </Card>
   );

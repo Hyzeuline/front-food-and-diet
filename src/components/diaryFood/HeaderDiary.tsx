@@ -3,8 +3,8 @@ import { Text, View } from "react-native";
 import { useTranslation } from "react-i18next";
 import Entypo from "@expo/vector-icons/Entypo";
 
-import AppButton from "../shared/AppButton";
 import { ui } from "../../../constants/theme/styles";
+import IconButton from "../shared/IconButton";
 
 interface HeaderDiaryProps {
   onOpenFormMealModal: () => void;
@@ -15,14 +15,15 @@ export const HeaderDiary = ({ onOpenFormMealModal }: HeaderDiaryProps) => {
 
   return (
     <View className={ui.diary.header}>
-      <Text className={ui.common.h1}>{t("home.myFoodDairy")}</Text>
-      <Text className={`${ui.common.h4} ${ui.diary.headerSubtitle}`}>{t("diary.subtitle")}</Text>
-      <AppButton
-        className={ui.menus.addToDiaryBtn}
-        labelStyle={ui.menus.addToDiaryBtnLabel}
-        label={t("diary.addMeal")}
-        icon={<Entypo name="plus" size={24} color={colors.iconPrimary} />}
+      <View className={ui.diary.headerText}>
+        <Text className={ui.diary.headerTitle}>{t("home.myFoodDairy")}</Text>
+        <Text className={ui.diary.headerSubtitle}>{t("diary.subtitle")}</Text>
+      </View>
+      <IconButton
+        className={ui.diary.headerPlusBtn}
         onPress={onOpenFormMealModal}
+        accessibilityLabel={t("diary.addMeal")}
+        icon={<Entypo name="plus" size={24} color={colors.iconOnAccent} />}
       />
     </View>
   );

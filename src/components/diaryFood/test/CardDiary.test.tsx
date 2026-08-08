@@ -12,17 +12,13 @@ jest.mock("../../../hooks/diaryFood/useAnalyzeMeal", () => ({
   useAnalyzeMeal: () => ({ mutate: mockAnalyzeMeal, isPending: mockIsAnalyzing }),
 }));
 
-jest.mock("../AnalysisBottomSheet", () => ({
-  __esModule: true,
-  default: () => null,
-}));
-
 const base: DiaryEntry = {
   id: 9,
   date: "2026-07-26",
   mealType: "lunch",
   description: "salade composée",
   photos: [],
+  fromMenu: false,
   analysis: null,
 };
 
@@ -60,12 +56,15 @@ describe("CardDiary", () => {
     expect(mockAnalyzeMeal).toHaveBeenCalledWith(base.id);
   });
 
-  it("should show view-analysis and hide edit/analyze once analysed", () => {
+  it("should reveal the analysis via the accordion and hide edit/analyze once analysed", () => {
     const analysed: DiaryEntry = { ...base, analysis: "Repas équilibré" };
-    const { getByText, queryByText, queryByLabelText } = render(
+    const { getByText, queryByText, queryByLabelText, getByLabelText } = render(
       <CardDiary entry={analysed} onEdit={jest.fn()} onDelete={jest.fn()} />,
     );
-    expect(getByText("diary.viewAnalysis")).toBeOnTheScreen();
+    expect(getByText("diary.analysisTitle")).toBeOnTheScreen();
+    expect(queryByText("Repas équilibré")).toBeNull();
+    fireEvent.press(getByLabelText("diary.analysisTitle"));
+    expect(getByText("Repas équilibré")).toBeOnTheScreen();
     expect(queryByText("diary.analyzeMeal")).toBeNull();
     expect(queryByLabelText("diary.edit")).toBeNull();
   });
@@ -73,7 +72,7 @@ describe("CardDiary", () => {
 
 describe("CardDiary - analysis button label", () => {
   it("should display the 'analyze' label when there is no analysis", () => {
-    const { getByText, queryByText } = render(
+    const { getByText } = render(
       <CardDiary
         entry={{ ...base, analysis: null }}
         onEdit={jest.fn()}
@@ -81,18 +80,19 @@ describe("CardDiary - analysis button label", () => {
       />,
     );
     expect(getByText("diary.analyzeMeal")).toBeOnTheScreen();
-    expect(queryByText("diary.viewAnalysis")).toBeNull();
   });
 
-  it("should display the 'view analysis' label when an analysis is present", () => {
-    const { getByText, queryByText } = render(
+  it("should display the analysis accordion header when an analysis is present", () => {
+    const { getByText, queryByText, getByLabelText } = render(
       <CardDiary
         entry={{ ...base, analysis: "Repas équilibré" }}
         onEdit={jest.fn()}
         onDelete={jest.fn()}
       />,
     );
-    expect(getByText("diary.viewAnalysis")).toBeOnTheScreen();
+    expect(getByText("diary.analysisTitle")).toBeOnTheScreen();
     expect(queryByText("diary.analyzeMeal")).toBeNull();
+    fireEvent.press(getByLabelText("diary.analysisTitle"));
+    expect(getByText("Repas équilibré")).toBeOnTheScreen();
   });
 });
