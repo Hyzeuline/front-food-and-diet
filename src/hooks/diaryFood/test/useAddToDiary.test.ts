@@ -28,6 +28,7 @@ const payload = {
   mealType: "lunch" as const,
   description: null,
   photos: [] as string[],
+  fromMenu: false,
 };
 
 beforeEach(() => jest.clearAllMocks());
