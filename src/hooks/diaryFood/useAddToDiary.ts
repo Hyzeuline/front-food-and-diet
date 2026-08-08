@@ -10,6 +10,7 @@ type AddToDiaryData = {
   mealType: DiaryEntry["mealType"];
   description: string | null;
   photos: string[];
+  fromMenu: boolean;
 };
 
 const DIARY_KEY = ["diary-food"] as const;
@@ -19,10 +20,12 @@ const buildFormData = ({
   mealType,
   description,
   photos,
+  fromMenu,
 }: AddToDiaryData) => {
   const form = new FormData();
   form.append("date", toLocalDateString(date));
   form.append("mealType", mealType);
+  form.append("fromMenu", String(fromMenu));
   if (description) form.append("description", description);
   photos
     .filter(uri => !uri.startsWith("http"))

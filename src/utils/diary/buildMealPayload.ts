@@ -12,6 +12,7 @@ export type MealPayload = {
   mealType: DiaryEntry["mealType"];
   description: string | null;
   photos: string[];
+  fromMenu: boolean;
 };
 
 export const buildMealPayload = ({
@@ -24,4 +25,5 @@ export const buildMealPayload = ({
   mealType,
   description: description.trim() || null,
   photos,
+  fromMenu: false,
 });
