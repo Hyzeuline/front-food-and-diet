@@ -4,20 +4,26 @@ import {
   ScrollView,
   View,
 } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
+import { SafeAreaView, type Edge } from "react-native-safe-area-context";
 import { ui } from "../../../constants/theme/styles";
 
 type ScreenProps = {
   children: React.ReactNode;
   bg?: string;
   scrollable?: boolean;
+  edges?: Edge[];
 };
 
-const Screen = ({ children, bg, scrollable = true }: ScreenProps) => {
+const Screen = ({
+  children,
+  bg,
+  scrollable = true,
+  edges = ["top", "bottom"],
+}: ScreenProps) => {
   return (
     <SafeAreaView
       className={`flex-1 ${bg ?? "bg-background"}`}
-      edges={["top"]}
+      edges={edges}
     >
       <KeyboardAvoidingView
         className="flex-1"

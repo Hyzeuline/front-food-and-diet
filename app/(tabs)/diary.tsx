@@ -3,7 +3,7 @@ import { Diary } from "../../src/components/diaryFood/Diary";
 
 const DiaryScreen = () => {
   return (
-    <Screen bg="bg-white" scrollable={false}>
+    <Screen scrollable={false} edges={["top"]}>
       <Diary />
     </Screen>
   );

@@ -3,7 +3,7 @@ import Screen from "../../../src/components/shared/Screen";
 
 const FilterScreen = () => {
   return (
-    <Screen>
+    <Screen edges={["top"]}>
       <Filter />
     </Screen>
   );
