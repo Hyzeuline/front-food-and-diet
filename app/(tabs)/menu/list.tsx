@@ -3,7 +3,7 @@ import Screen from "../../../src/components/shared/Screen";
 
 const MenuScreen = () => {
   return (
-    <Screen bg="bg-background" scrollable={false}>
+    <Screen bg="bg-background" scrollable={false} edges={["top"]}>
       <Menus />
     </Screen>
   );

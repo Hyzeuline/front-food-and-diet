@@ -192,7 +192,7 @@ export const SignUpForm = () => {
                 </View>
                 <Text className={ui.authForm.checkboxLabel}>
                   {t("authentification.acceptTerms")}{" "}
-                  <Text className={ui.authForm.redirectLink}>
+                  <Text className={ui.authForm.termsLink}>
                     {t("authentification.termsLink")}
                   </Text>
                 </Text>

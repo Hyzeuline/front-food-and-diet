@@ -40,10 +40,10 @@ export const useDiaryModal = (lang: string) => {
       description: getMealDishes(meal, lang).join(", ") || null,
       photo:
         selectedMealType === "breakfast"
-          ? selectedDay.breakfast.meal.imageUrl ?? undefined
+          ? (selectedDay.breakfast.meal.imageUrl ?? undefined)
           : selectedMealType === "lunch"
-            ? selectedDay.lunch.maindish.imageUrl ?? undefined
-            : selectedDay.dinner.maindish.imageUrl ?? undefined,
+            ? (selectedDay.lunch.maindish.imageUrl ?? undefined)
+            : (selectedDay.dinner.maindish.imageUrl ?? undefined),
     });
     openModal();
   };
@@ -56,8 +56,15 @@ export const useDiaryModal = (lang: string) => {
         mealType: data.mealType,
         description: data.description,
         photos: data.photo ? [data.photo] : [],
+        fromMenu: true,
       },
-      { onSuccess: close, onError: () => showAddError() },
+      {
+        onSuccess: close,
+        onError: () => {
+          close();
+          showAddError();
+        },
+      },
     );
   };
 

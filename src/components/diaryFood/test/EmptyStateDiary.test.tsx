@@ -20,8 +20,8 @@ describe("EmptyStateDiary", () => {
 
   it("should call onAddMeal when pressing the add button", () => {
     const onAddMeal = jest.fn();
-    const { getByText } = render(<EmptyStateDiary onAddMeal={onAddMeal} />);
-    fireEvent.press(getByText("diary.addMeal"));
+    const { getByLabelText } = render(<EmptyStateDiary onAddMeal={onAddMeal} />);
+    fireEvent.press(getByLabelText("diary.addMeal"));
     expect(onAddMeal).toHaveBeenCalled();
   });
 });

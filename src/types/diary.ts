@@ -4,5 +4,6 @@ export type DiaryEntry = {
   mealType: "breakfast" | "lunch" | "dinner" | "snack";
   description: string | null;
   photos: string[];
+  fromMenu: boolean;
   analysis: string | null;
 };

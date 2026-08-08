@@ -46,8 +46,11 @@ export const MultiSelectMenu = ({
   return (
     <View className={ui.filter.filterSection}>
       <Text className={ui.filter.fieldLabel}>{label}</Text>
-      <View>
-        <Pressable onPress={toggle} className={ui.filter.filterButton}>
+      <View className={open ? ui.filter.filterField : undefined}>
+        <Pressable
+          onPress={toggle}
+          className={open ? ui.filter.filterHeader : ui.filter.filterButton}
+        >
           <Text className={ui.filter.dropdownLabel}>{buttonLabel}</Text>
           {hasValues && (
             <View className={ui.filter.badgeWrapper}>

@@ -3,7 +3,7 @@ import { Profil } from "../../src/components/profil/Profil";
 
 const ProfilScreen = () => {
   return (
-    <Screen>
+    <Screen edges={["top"]}>
       <Profil />
     </Screen>
   );

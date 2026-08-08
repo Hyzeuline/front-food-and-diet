@@ -1,6 +1,7 @@
 export const colors = {
   background: "#FCF7EF",
   inputBg: "#FFFEFE",
+  fieldBg: "#F5F5F5",
   buttonBgGreen: "#1E7245",
   buttonBgPurple: "#5A3A87",
   buttonBgRed: "#F41F1F",
@@ -12,6 +13,7 @@ export const colors = {
   labelBgSuccess: "#D7F7DA",
   labelBgError: "#FFC1C1",
   cardYellowBg: "#FBF0D2",
+  diaryHeaderBg: "#FBF0DD",
   darkYellow: "#C9920E",
   cardBorder: "#EEEAE1",
   inputBorder: "#D8D2C7",

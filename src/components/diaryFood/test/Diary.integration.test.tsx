@@ -89,6 +89,7 @@ describe("Diary - intégration", () => {
       mealType: "lunch",
       description: "Poulet test",
       photos: [],
+      fromMenu: false,
       analysis: null,
     };
     (api.get as jest.Mock).mockImplementation(() =>
@@ -99,13 +100,13 @@ describe("Diary - intégration", () => {
       return Promise.resolve({ data: added });
     });
 
-    const { getByText, getAllByText, getByPlaceholderText } = renderDiary();
+    const { getByText, getAllByLabelText, getByPlaceholderText } = renderDiary();
 
     await waitFor(() =>
-      expect(getAllByText("diary.addMeal").length).toBeGreaterThan(0),
+      expect(getAllByLabelText("diary.addMeal").length).toBeGreaterThan(0),
     );
 
-    fireEvent.press(getAllByText("diary.addMeal")[0]);
+    fireEvent.press(getAllByLabelText("diary.addMeal")[0]);
     fireEvent.changeText(
       getByPlaceholderText("diary.mealDescriptionPlaceholder"),
       "Poulet test",
@@ -126,6 +127,7 @@ describe("Diary - intégration", () => {
         mealType: "dinner",
         description: "Poulet existant",
         photos: [],
+        fromMenu: false,
         analysis: null,
       },
     ];
@@ -135,6 +137,7 @@ describe("Diary - intégration", () => {
       mealType: "breakfast",
       description: "Poulet modifié",
       photos: ["https://cloud/new.jpg"],
+      fromMenu: false,
       analysis: null,
     };
     (api.get as jest.Mock).mockImplementation(() =>
@@ -194,6 +197,7 @@ describe("Diary - intégration", () => {
         mealType: "dinner",
         description: "Poulet existant",
         photos: [],
+        fromMenu: false,
         analysis: null,
       },
     ];

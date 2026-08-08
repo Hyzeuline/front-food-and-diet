@@ -1,4 +1,4 @@
-import { Text, View } from "react-native";
+import { ScrollView, Text, View } from "react-native";
 import { useTranslation } from "react-i18next";
 import { useContext } from "react";
 import { AuthContext } from "../../contexts/AuthContext";
@@ -16,7 +16,11 @@ export const Home = () => {
     <View className={ui.home.container}>
       <HomeHeader />
 
-      <View className={ui.home.centerBlock}>
+      <ScrollView
+        className="flex-1"
+        contentContainerClassName={ui.home.scrollContent}
+        showsVerticalScrollIndicator={false}
+      >
         <Text className={ui.home.title}>
           {t("home.helloUser", { username: user?.username })}
         </Text>
@@ -25,11 +29,9 @@ export const Home = () => {
 
         <HomeActionsCard />
 
-        <View className={ui.home.nextMealSection}>
-          <Text className={ui.home.sectionLabel}>{t("home.nextMeal").toUpperCase()}</Text>
-          <NextMealCard />
-        </View>
-      </View>
+        <Text className={ui.home.sectionLabel}>{t("home.nextMeal").toUpperCase()}</Text>
+        <NextMealCard />
+      </ScrollView>
     </View>
   );
 };

@@ -37,6 +37,7 @@ export const Diary = () => {
       <HeaderDiary onOpenFormMealModal={() => formMeal.open(selectedDate)} />
       <DateListDiary
         days={days}
+        selectedDate={selectedDate}
         isSelected={isSelected}
         onSelect={selectDate}
         panHandlers={panHandlers}

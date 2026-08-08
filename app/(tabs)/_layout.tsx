@@ -16,8 +16,8 @@ import { type DayResponse } from "../../src/types/menu";
 export default function Layout() {
   const { t } = useTranslation();
   const { isAuthenticated, isLoading, user } = useContext(AuthContext);
-  const queryClient = useQueryClient();
   const insets = useSafeAreaInsets();
+  const queryClient = useQueryClient();
 
   if (isLoading) return null;
   if (!isAuthenticated) return <Redirect href="/" />;

@@ -24,6 +24,7 @@ const makeEntry = (
   mealType,
   description: null,
   photos: [],
+  fromMenu: false,
   analysis: null,
 });
 

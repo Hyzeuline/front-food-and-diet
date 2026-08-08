@@ -11,6 +11,8 @@ interface DropdownMenuProps {
   value: string | null;
   onChange: (value: string) => void;
   labelClassName?: string;
+  itemLabelClassName?: string;
+  selectedItemLabelClassName?: string;
 }
 
 export const DropdownMenu = ({
@@ -19,6 +21,8 @@ export const DropdownMenu = ({
   value,
   onChange,
   labelClassName,
+  itemLabelClassName,
+  selectedItemLabelClassName,
 }: DropdownMenuProps) => {
   const [open, toggle] = useToggle(false);
 
@@ -35,13 +39,16 @@ export const DropdownMenu = ({
     `${ui.filter.dropDownItem} ${val === value ? ui.filter.dropdownItemActive : ui.filter.dropdownItemInactive}`;
 
   const labelClass = (val: string) =>
-    `${ui.filter.dropdownItemLabel} ${val === value ? ui.filter.dropdownItemLabelActive : ""}`;
+    `${itemLabelClassName ?? ui.filter.dropdownItemLabel} ${val === value ? selectedItemLabelClassName ?? ui.filter.dropdownItemLabelActive : ""}`;
 
   return (
-    <View className={ui.authForm.field}>
+    <View className={ui.filter.menuField}>
       <Text className={labelClassName ?? ui.authForm.label}>{label}</Text>
-      <View>
-        <Pressable onPress={toggle} className={ui.filter.filterButton}>
+      <View className={open ? ui.filter.filterField : undefined}>
+        <Pressable
+          onPress={toggle}
+          className={open ? ui.filter.filterHeader : ui.filter.filterButton}
+        >
           {selectedItem?.icon && <View>{selectedItem.icon(colors.iconSecondary)}</View>}
           <Text className={ui.filter.dropdownLabel}>
             {selectedLabel ?? label}

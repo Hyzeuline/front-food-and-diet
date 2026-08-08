@@ -53,22 +53,26 @@ const FormMealModal = ({
       onCancel={onCancel}
       onConfirm={onConfirm}
       isPending={isPending}
-      contentStyle="bg-background"
+      contentStyle="bg-white pb-5"
       scrollable
     >
       <DatePicker
         label={t("diary.selectDate")}
         value={date}
         onChange={onDateChange}
+        labelClassName={ui.diary.fieldLabel}
       />
       <DropdownMenu
         label={t("diary.selectMealType")}
         items={mealTypes}
         value={mealType}
         onChange={onMealTypeChange}
+        labelClassName={ui.diary.fieldLabel}
+        itemLabelClassName={ui.diary.dropdownItemLabel}
+        selectedItemLabelClassName={ui.diary.dropdownItemLabelActive}
       />
       <View className={ui.diary.formSection}>
-        <Text className={ui.common.h3}>{t("diary.mealDescriptionLabel")}</Text>
+        <Text className={ui.diary.fieldLabel}>{t("diary.mealDescriptionLabel")}</Text>
         <TextInput
           className={ui.diary.descriptionInput}
           value={description}
