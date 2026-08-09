@@ -7,12 +7,16 @@ export interface TSignUpFormData {
   username: string;
   password: string;
   confirmpassword: string;
+  acceptTerms: boolean;
+  consentHealthData: boolean;
 }
 
 interface TSignUpPayload {
   email: string;
   username: string;
   password: string;
+  cguVersion: string;
+  consentHealthData: boolean;
 }
 
 interface TSignUpResponse {
