@@ -1,13 +1,15 @@
 import { colors } from "../../../constants/theme/colors";
-import { Controller, useForm } from "react-hook-form";
-import { Text, TextInput, TouchableOpacity, View } from "react-native";
+import { useForm } from "react-hook-form";
+import { Text, View } from "react-native";
 import { ui } from "../../../constants/theme/styles";
 import { useTranslation } from "react-i18next";
 import AppButton from "../shared/AppButton";
+import FormField from "../shared/FormField";
 import { Foundation, Ionicons } from "@expo/vector-icons";
 
 import { LanguageMenu } from "./LanguageMenu";
-import { DeleteAccountModal } from "./DeleteAccountModal";
+import { DeleteAccountLink } from "./DeleteAccountLink";
+import { LegalLink } from "./LegalLink";
 
 import { useProfilActions } from "../../hooks/profil/useProfilActions";
 import { EMAIL_REGEX } from "../../utils/emailValidators";
@@ -43,62 +45,30 @@ export const Profil = () => {
       </View>
 
       <View className={ui.authForm.fields}>
-        <View className={ui.authForm.field}>
-          <Text className={ui.authForm.label}>
-            {t("authentification.username")}
-          </Text>
-          <Controller
-            control={control}
-            rules={{
-              required: t("authentification.fieldRequired"),
-            }}
-            render={({ field: { onChange, onBlur, value } }) => (
-              <TextInput
-                testID="username-input"
-                className={ui.authForm.input}
-                value={value}
-                onChangeText={onChange}
-                onBlur={onBlur}
-                autoCapitalize="none"
-              />
-            )}
-            name="username"
-          />
-          {errors.username && (
-            <Text className={ui.authForm.error}>{errors.username.message}</Text>
-          )}
-        </View>
+        <FormField
+          control={control}
+          name="username"
+          label={t("authentification.username")}
+          rules={{ required: t("authentification.fieldRequired") }}
+          error={errors.username?.message}
+          testID="username-input"
+        />
 
-        <View className={ui.authForm.field}>
-          <Text className={ui.authForm.label}>
-            {t("authentification.emailLabel")}
-          </Text>
-          <Controller
-            control={control}
-            rules={{
-              required: t("authentification.fieldRequired"),
-              pattern: {
-                value: EMAIL_REGEX,
-                message: t("authentification.invalidEmail"),
-              },
-            }}
-            render={({ field: { onChange, onBlur, value } }) => (
-              <TextInput
-                testID="email-input"
-                className={ui.authForm.input}
-                value={value}
-                onChangeText={onChange}
-                onBlur={onBlur}
-                keyboardType="email-address"
-                autoCapitalize="none"
-              />
-            )}
-            name="email"
-          />
-          {errors.email && (
-            <Text className={ui.authForm.error}>{errors.email.message}</Text>
-          )}
-        </View>
+        <FormField
+          control={control}
+          name="email"
+          label={t("authentification.emailLabel")}
+          rules={{
+            required: t("authentification.fieldRequired"),
+            pattern: {
+              value: EMAIL_REGEX,
+              message: t("authentification.invalidEmail"),
+            },
+          }}
+          error={errors.email?.message}
+          testID="email-input"
+          keyboardType="email-address"
+        />
 
         <LanguageMenu />
 
@@ -112,19 +82,15 @@ export const Profil = () => {
           onPress={handleSubmit(onUpdate)}
         />
 
-        <TouchableOpacity className={ui.profil.deleteLink} onPress={openModal}>
-          <Ionicons name="trash-outline" size={20} color={colors.textError} />
-          <Text className={ui.profil.deleteLinkLabel}>
-            {t("profil.deleteAccount")}
-          </Text>
-        </TouchableOpacity>
-      </View>
+        <LegalLink />
 
-      <DeleteAccountModal
-        isVisible={isModalVisible}
-        onCancel={closeModal}
-        onConfirm={onConfirmDelete}
-      />
+        <DeleteAccountLink
+          isModalVisible={isModalVisible}
+          onOpen={openModal}
+          onCancel={closeModal}
+          onConfirm={onConfirmDelete}
+        />
+      </View>
     </View>
   );
 };

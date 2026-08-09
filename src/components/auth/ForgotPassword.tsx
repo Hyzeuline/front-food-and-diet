@@ -1,11 +1,12 @@
-import { Controller, useForm } from "react-hook-form";
-import { Text, TextInput, View } from "react-native";
+import { useForm } from "react-hook-form";
+import { Text, View } from "react-native";
 import { FontAwesome5 } from "@expo/vector-icons";
 import { BackButton } from "../shared/BackButton";
 import { ui } from "../../../constants/theme/styles";
 import { colors } from "../../../constants/theme/colors";
 import { useTranslation } from "react-i18next";
 import AppButton from "../shared/AppButton";
+import FormField from "../shared/FormField";
 import {
   TForgotData,
   useForgotPassword,
@@ -58,36 +59,21 @@ export const ForgotPassword = () => {
       </View>
 
       <View className={ui.authForm.fields}>
-        <View className={ui.authForm.field}>
-          <Text className={ui.authForm.label}>
-            {t("authentification.emailLabel")}
-          </Text>
-          <Controller
-            control={control}
-            rules={{
-              required: t("authentification.fieldRequired"),
-              pattern: {
-                value: EMAIL_REGEX,
-                message: t("authentification.invalidEmail"),
-              },
-            }}
-            render={({ field: { onChange, onBlur, value } }) => (
-              <TextInput
-                testID="email-input"
-                className={ui.authForm.input}
-                value={value}
-                onChangeText={onChange}
-                onBlur={onBlur}
-                keyboardType="email-address"
-                autoCapitalize="none"
-              />
-            )}
-            name="email"
-          />
-          {errors.email && (
-            <Text className={ui.authForm.error}>{errors.email.message}</Text>
-          )}
-        </View>
+        <FormField
+          control={control}
+          name="email"
+          label={t("authentification.emailLabel")}
+          rules={{
+            required: t("authentification.fieldRequired"),
+            pattern: {
+              value: EMAIL_REGEX,
+              message: t("authentification.invalidEmail"),
+            },
+          }}
+          error={errors.email?.message}
+          testID="email-input"
+          keyboardType="email-address"
+        />
 
         <AppButton
           className={ui.authForm.submit}

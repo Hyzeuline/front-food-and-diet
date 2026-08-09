@@ -1,4 +1,4 @@
-import { Text, TextInput, TouchableOpacity, View } from "react-native";
+import { Text, TouchableOpacity, View } from "react-native";
 import AppButton from "../shared/AppButton";
 import BrandHeader from "../shared/BrandHeader";
 import { router } from "expo-router";
@@ -7,15 +7,20 @@ import { ui } from "../../../constants/theme/styles";
 import { TLoginData, useLogin } from "../../hooks/auth/useLogin";
 import { EMAIL_REGEX } from "../../utils/emailValidators";
 import LoadingScreen from "../shared/LoadingScreen";
-import { Controller, useForm } from "react-hook-form";
+import { useForm } from "react-hook-form";
 import { AuthContext } from "../../contexts/AuthContext";
 import { useContext } from "react";
-import PasswordInput from "../shared/PasswordInput";
+import FormField from "../shared/FormField";
+import AuthRedirect from "./AuthRedirect";
+import ReconsentModal from "../legal/ReconsentModal";
+import { CURRENT_CGU_VERSION } from "../../../constants/legal";
+import { useReconsent } from "../../hooks/auth/useReconsent";
 
 export const LoginForm = () => {
   const { t } = useTranslation();
   const { login } = useContext(AuthContext);
   const { mutate, isPending, isError, error } = useLogin();
+  const reconsent = useReconsent();
 
   const {
     control,
@@ -30,9 +35,13 @@ export const LoginForm = () => {
 
   const onLogin = (data: TLoginData) => {
     mutate(data, {
-      onSuccess: async ({ token }) => {
+      onSuccess: async ({ token, cguVersion }) => {
         await login(token);
-        router.navigate("/home");
+        if (cguVersion !== CURRENT_CGU_VERSION) {
+          reconsent.open();
+        } else {
+          router.navigate("/home");
+        }
       },
     });
   };
@@ -44,59 +53,34 @@ export const LoginForm = () => {
       <BrandHeader />
 
       <View className={ui.authForm.fields}>
-        <View className={ui.authForm.field}>
-          <Text className={ui.authForm.label}>
-            {t("authentification.emailLabel")}
-          </Text>
-          <Controller
-            control={control}
-            rules={{
-              required: t("authentification.fieldRequired"),
-              pattern: {
-                value: EMAIL_REGEX,
-                message: t("authentification.invalidEmail"),
-              },
-            }}
-            render={({ field: { onChange, onBlur, value } }) => (
-              <TextInput
-                testID="email-input"
-                className={ui.authForm.input}
-                value={value}
-                onChangeText={onChange}
-                onBlur={onBlur}
-                keyboardType="email-address"
-                autoCapitalize="none"
-              />
-            )}
-            name="email"
-          />
-          {errors.email && (
-            <Text className={ui.authForm.error}>{errors.email.message}</Text>
-          )}
-        </View>
+        <FormField
+          control={control}
+          name="email"
+          label={t("authentification.emailLabel")}
+          rules={{
+            required: t("authentification.fieldRequired"),
+            pattern: {
+              value: EMAIL_REGEX,
+              message: t("authentification.invalidEmail"),
+            },
+          }}
+          error={errors.email?.message}
+          testID="email-input"
+          keyboardType="email-address"
+        />
 
         <View className={ui.authForm.field}>
-          <Text className={ui.authForm.label}>
-            {t("authentification.password")}
-          </Text>
-          <Controller
+          <FormField
             control={control}
+            name="password"
+            label={t("authentification.password")}
             rules={{
               required: t("authentification.fieldRequired"),
             }}
-            render={({ field: { onChange, onBlur, value } }) => (
-              <PasswordInput
-                testID="password-input"
-                value={value}
-                onChangeText={onChange}
-                onBlur={onBlur}
-              />
-            )}
-            name="password"
+            error={errors.password?.message}
+            testID="password-input"
+            secure
           />
-          {errors.password && (
-            <Text className={ui.authForm.error}>{errors.password.message}</Text>
-          )}
           <TouchableOpacity
             className={ui.authForm.forgot}
             onPress={() => router.navigate("/auth/forgot-password")}
@@ -117,17 +101,21 @@ export const LoginForm = () => {
           disabled={isPending}
         />
 
-        <View className={ui.authForm.redirect}>
-          <Text className={ui.authForm.redirectText}>
-            {t("authentification.noAccount")}
-          </Text>
-          <TouchableOpacity onPress={() => router.navigate("/auth/signup")}>
-            <Text className={ui.authForm.redirectLink}>
-              {t("authentification.comeHere")}
-            </Text>
-          </TouchableOpacity>
-        </View>
+        <AuthRedirect
+          text={t("authentification.noAccount")}
+          linkLabel={t("authentification.comeHere")}
+          to="/auth/signup"
+        />
       </View>
+
+      <ReconsentModal
+        key={reconsent.isVisible ? "reconsent-open" : "reconsent-closed"}
+        isVisible={reconsent.isVisible}
+        isPending={reconsent.isPending}
+        errorMessage={reconsent.errorMessage}
+        onAccept={reconsent.onAccept}
+        onRefuse={reconsent.onRefuse}
+      />
     </View>
   );
 };

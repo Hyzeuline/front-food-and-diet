@@ -258,3 +258,28 @@ describe("Profil - delete modal", () => {
     );
   });
 });
+
+describe("Profil - legal modal", () => {
+  it("should display the legal link", () => {
+    const { getByText } = renderProfil();
+    expect(getByText(t("profil.legalLink"))).toBeOnTheScreen();
+  });
+
+  it("should not show the legal modal by default", () => {
+    const { queryByTestId } = renderProfil();
+    expect(queryByTestId("legal-tab-terms")).toBeNull();
+  });
+
+  it("should open the legal modal when pressing the legal link", () => {
+    const { getByText, getByTestId } = renderProfil();
+    fireEvent.press(getByText(t("profil.legalLink")));
+    expect(getByTestId("legal-tab-terms")).toBeOnTheScreen();
+  });
+
+  it("should close the legal modal when pressing the close button", () => {
+    const { getByText, getByTestId, queryByTestId } = renderProfil();
+    fireEvent.press(getByText(t("profil.legalLink")));
+    fireEvent.press(getByTestId("legal-close"));
+    expect(queryByTestId("legal-tab-terms")).toBeNull();
+  });
+});

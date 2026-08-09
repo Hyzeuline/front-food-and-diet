@@ -6,6 +6,7 @@ import { router } from "expo-router";
 import { beforeEach, describe, expect, it } from "@jest/globals";
 import { SignUpForm } from "../SignUpForm";
 import { useSignUp } from "../../../hooks/auth/useSignUp";
+import { CURRENT_CGU_VERSION } from "../../../../constants/legal";
 
 const t = (key: string) => key;
 
@@ -63,6 +64,7 @@ const fillForm = (
     "password123456",
   );
   fireEvent.press(getByTestId("accept-terms"));
+  fireEvent.press(getByTestId("accept-health"));
 };
 
 beforeEach(() => {
@@ -194,6 +196,8 @@ describe("SignUpForm - submitting form", () => {
           email: "test@test.com",
           username: "testuser",
           password: "password123456",
+          cguVersion: CURRENT_CGU_VERSION,
+          consentHealthData: true,
         },
         expect.objectContaining({ onSuccess: expect.any(Function) }),
       );

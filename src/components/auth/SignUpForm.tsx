@@ -1,19 +1,23 @@
-import { Text, TextInput, TouchableOpacity, View } from "react-native";
-import { Feather } from "@expo/vector-icons";
+import { Text, View } from "react-native";
 import AppButton from "../shared/AppButton";
 import BrandHeader from "../shared/BrandHeader";
 import { router } from "expo-router";
 import { useTranslation } from "react-i18next";
 import { Controller, useForm } from "react-hook-form";
 import { ui } from "../../../constants/theme/styles";
-import { colors } from "../../../constants/theme/colors";
 import { TSignUpFormData, useSignUp } from "../../hooks/auth/useSignUp";
 import { EMAIL_REGEX } from "../../utils/emailValidators";
-import PasswordInput from "../shared/PasswordInput";
+import FormField from "../shared/FormField";
+import Checkbox from "../shared/Checkbox";
+import AuthRedirect from "./AuthRedirect";
 import LoadingScreen from "../shared/LoadingScreen";
+import LegalModal from "../legal/LegalModal";
+import { CURRENT_CGU_VERSION } from "../../../constants/legal";
+import { useVisibleModal } from "../../hooks/shared/useVisibleModal";
 
 export const SignUpForm = () => {
   const { t } = useTranslation();
+  const legalModal = useVisibleModal();
 
   const { mutate, isPending, isError, error } = useSignUp();
 
@@ -29,12 +33,19 @@ export const SignUpForm = () => {
       password: "",
       confirmpassword: "",
       acceptTerms: false,
+      consentHealthData: false,
     },
   });
 
   const onSignUp = (data: TSignUpFormData) => {
     mutate(
-      { email: data.email, username: data.username, password: data.password },
+      {
+        email: data.email,
+        username: data.username,
+        password: data.password,
+        cguVersion: CURRENT_CGU_VERSION,
+        consentHealthData: data.consentHealthData,
+      },
       {
         onSuccess: () => router.navigate("/auth/login"),
       },
@@ -48,123 +59,67 @@ export const SignUpForm = () => {
       <BrandHeader />
 
       <View className={ui.authForm.fields}>
-        <View className={ui.authForm.field}>
-          <Text className={ui.authForm.label}>
-            {t("authentification.username")}
-          </Text>
-          <Controller
-            control={control}
-            rules={{
-              required: t("authentification.fieldRequired"),
-            }}
-            render={({ field: { onChange, onBlur, value } }) => (
-              <TextInput
-                testID="username-input"
-                className={ui.authForm.input}
-                value={value}
-                onChangeText={onChange}
-                onBlur={onBlur}
-                autoCapitalize="none"
-              />
-            )}
-            name="username"
-          />
-          {errors.username && (
-            <Text className={ui.authForm.error}>{errors.username.message}</Text>
-          )}
-        </View>
+        <FormField
+          control={control}
+          name="username"
+          label={t("authentification.username")}
+          rules={{
+            required: t("authentification.fieldRequired"),
+          }}
+          error={errors.username?.message}
+          testID="username-input"
+        />
 
-        <View className={ui.authForm.field}>
-          <Text className={ui.authForm.label}>
-            {t("authentification.emailLabel")}
-          </Text>
-          <Controller
-            control={control}
-            rules={{
-              required: t("authentification.fieldRequired"),
-              pattern: {
-                value: EMAIL_REGEX,
-                message: t("authentification.invalidEmail"),
-              },
-            }}
-            render={({ field: { onChange, onBlur, value } }) => (
-              <TextInput
-                testID="email-input"
-                className={ui.authForm.input}
-                value={value}
-                onChangeText={onChange}
-                onBlur={onBlur}
-                keyboardType="email-address"
-                autoCapitalize="none"
-              />
-            )}
-            name="email"
-          />
-          {errors.email && (
-            <Text className={ui.authForm.error}>{errors.email.message}</Text>
-          )}
-        </View>
+        <FormField
+          control={control}
+          name="email"
+          label={t("authentification.emailLabel")}
+          rules={{
+            required: t("authentification.fieldRequired"),
+            pattern: {
+              value: EMAIL_REGEX,
+              message: t("authentification.invalidEmail"),
+            },
+          }}
+          error={errors.email?.message}
+          testID="email-input"
+          keyboardType="email-address"
+        />
 
-        <View className={ui.authForm.field}>
-          <Text className={ui.authForm.label}>
-            {t("authentification.password")}
-          </Text>
-          <Controller
-            control={control}
-            rules={{
-              required: t("authentification.fieldRequired"),
-              minLength: {
-                value: 12,
-                message: t("authentification.lengthPassword"),
-              },
-            }}
-            render={({ field: { onChange, onBlur, value } }) => (
-              <PasswordInput
-                testID="password-input"
-                value={value}
-                onChangeText={onChange}
-                onBlur={onBlur}
-              />
-            )}
-            name="password"
-          />
-          {errors.password && (
-            <Text className={ui.authForm.error}>{errors.password.message}</Text>
-          )}
-        </View>
+        <FormField
+          control={control}
+          name="password"
+          label={t("authentification.password")}
+          rules={{
+            required: t("authentification.fieldRequired"),
+            minLength: {
+              value: 12,
+              message: t("authentification.lengthPassword"),
+            },
+          }}
+          error={errors.password?.message}
+          testID="password-input"
+          secure
+        />
 
-        <View className={ui.authForm.field}>
-          <Text className={ui.authForm.label}>
-            {t("authentification.confirmPassword")}
-          </Text>
-          <Controller
-            control={control}
-            rules={{
-              required: t("authentification.fieldRequired"),
-              validate: value =>
-                value === getValues("password") ||
-                t("authentification.passwordMismatch"),
-              minLength: {
-                value: 12,
-                message: t("authentification.lengthPassword"),
-              },
-            }}
-            render={({ field: { onChange, onBlur, value } }) => (
-              <PasswordInput
-                testID="confirmpassword-input"
-                value={value}
-                onChangeText={onChange}
-                onBlur={onBlur}
-              />
-            )}
-            name="confirmpassword"
-          />
-          {errors.confirmpassword && (
-            <Text className={ui.authForm.error}>
-              {errors.confirmpassword.message}
-            </Text>
-          )}
-        </View>
+        <FormField
+          control={control}
+          name="confirmpassword"
+          label={t("authentification.confirmPassword")}
+          rules={{
+            required: t("authentification.fieldRequired"),
+            validate: value =>
+              value === getValues("password") ||
+              t("authentification.passwordMismatch"),
+            minLength: {
+              value: 12,
+              message: t("authentification.lengthPassword"),
+            },
+          }}
+          error={errors.confirmpassword?.message}
+          testID="confirmpassword-input"
+          secure
+        />
 
         <View className={ui.authForm.field}>
           <Controller
@@ -173,36 +128,46 @@ export const SignUpForm = () => {
               required: t("authentification.acceptTermsRequired"),
             }}
             render={({ field: { onChange, value } }) => (
-              <TouchableOpacity
+              <Checkbox
                 testID="accept-terms"
-                className={ui.authForm.checkboxRow}
-                activeOpacity={1}
-                onPress={() => onChange(!value)}
+                value={value}
+                onValueChange={onChange}
               >
-                <View
-                  className={`${ui.authForm.checkbox} ${value ? ui.authForm.checkboxChecked : ""}`}
-                >
-                  {value && (
-                    <Feather
-                      name="check"
-                      size={16}
-                      color={colors.iconOnAccent}
-                    />
-                  )}
-                </View>
-                <Text className={ui.authForm.checkboxLabel}>
-                  {t("authentification.acceptTerms")}{" "}
-                  <Text className={ui.authForm.termsLink}>
-                    {t("authentification.termsLink")}
-                  </Text>
+                {t("authentification.acceptTerms")}{" "}
+                <Text className={ui.authForm.termsLink} onPress={legalModal.open}>
+                  {t("authentification.termsLink")}
                 </Text>
-              </TouchableOpacity>
+              </Checkbox>
             )}
             name="acceptTerms"
           />
           {errors.acceptTerms && (
             <Text className={ui.authForm.error}>
               {errors.acceptTerms.message}
+            </Text>
+          )}
+        </View>
+
+        <View className={ui.authForm.field}>
+          <Controller
+            control={control}
+            rules={{
+              required: t("authentification.acceptHealthDataRequired"),
+            }}
+            render={({ field: { onChange, value } }) => (
+              <Checkbox
+                testID="accept-health"
+                value={value}
+                onValueChange={onChange}
+              >
+                {t("authentification.acceptHealthData")}
+              </Checkbox>
+            )}
+            name="consentHealthData"
+          />
+          {errors.consentHealthData && (
+            <Text className={ui.authForm.error}>
+              {errors.consentHealthData.message}
             </Text>
           )}
         </View>
@@ -217,17 +182,17 @@ export const SignUpForm = () => {
           disabled={isPending}
         />
 
-        <View className={ui.authForm.redirect}>
-          <Text className={ui.authForm.redirectText}>
-            {t("authentification.haveAccount")}
-          </Text>
-          <TouchableOpacity onPress={() => router.navigate("/auth/login")}>
-            <Text className={ui.authForm.redirectLink}>
-              {t("authentification.comeHere")}
-            </Text>
-          </TouchableOpacity>
-        </View>
+        <AuthRedirect
+          text={t("authentification.haveAccount")}
+          linkLabel={t("authentification.comeHere")}
+          to="/auth/login"
+        />
       </View>
+
+      <LegalModal
+        isVisible={legalModal.isVisible}
+        onClose={legalModal.close}
+      />
     </View>
   );
 };

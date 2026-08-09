@@ -17,6 +17,7 @@ interface TTokenPayload {
 export interface TLoginResponse {
   token: string;
   username: string;
+  cguVersion: string | null;
 }
 
 export const useLogin = () => {
@@ -27,9 +28,9 @@ export const useLogin = () => {
       api
         .post("/users/login", data)
         .then(res => {
-          const { token } = res.data;
+          const { token, cguVersion } = res.data;
           const { username } = jwtDecode<TTokenPayload>(token);
-          return { token, username };
+          return { token, username, cguVersion: cguVersion ?? null };
         })
         .catch(err => {
           throw new Error(

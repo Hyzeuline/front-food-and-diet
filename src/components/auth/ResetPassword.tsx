@@ -1,4 +1,4 @@
-import { Controller, useForm } from "react-hook-form";
+import { useForm } from "react-hook-form";
 import { Text, View } from "react-native";
 import { ui } from "../../../constants/theme/styles";
 import { useTranslation } from "react-i18next";
@@ -6,7 +6,7 @@ import AppButton from "../shared/AppButton";
 import { router, useLocalSearchParams } from "expo-router";
 import { useSnackBarAuth } from "../../hooks/auth/useSnackBarAuth";
 import { useResetPassword } from "../../hooks/auth/useResetPassword";
-import PasswordInput from "../shared/PasswordInput";
+import FormField from "../shared/FormField";
 import LoadingScreen from "../shared/LoadingScreen";
 
 export const ResetPassword = () => {
@@ -46,9 +46,10 @@ export const ResetPassword = () => {
     <View className={ui.common.container}>
       <Text className={ui.common.h1}>{t("authentification.resetPassword")}</Text>
       <View className={ui.common.containerForm}>
-        <Text className={ui.common.h2}>{t("authentification.newPassword")}</Text>
-        <Controller
+        <FormField
           control={control}
+          name="password"
+          label={t("authentification.newPassword")}
           rules={{
             required: t("authentification.fieldRequired"),
             minLength: {
@@ -56,22 +57,14 @@ export const ResetPassword = () => {
               message: t("authentification.lengthPassword"),
             },
           }}
-          render={({ field: { onChange, onBlur, value } }) => (
-            <PasswordInput
-              testID="password-input"
-              value={value}
-              onChangeText={onChange}
-              onBlur={onBlur}
-            />
-          )}
-          name="password"
+          error={errors.password?.message}
+          testID="password-input"
+          secure
         />
-        {errors.password && (
-          <Text className={ui.common.errorMessage}>{errors.password.message}</Text>
-        )}
-        <Text className={ui.common.h2}>{t("authentification.confirmPassword")}</Text>
-        <Controller
+        <FormField
           control={control}
+          name="confirmpassword"
+          label={t("authentification.confirmPassword")}
           rules={{
             required: t("authentification.fieldRequired"),
             validate: value =>
@@ -82,21 +75,10 @@ export const ResetPassword = () => {
               message: t("authentification.lengthPassword"),
             },
           }}
-          render={({ field: { onChange, onBlur, value } }) => (
-            <PasswordInput
-              testID="confirmpassword-input"
-              value={value}
-              onChangeText={onChange}
-              onBlur={onBlur}
-            />
-          )}
-          name="confirmpassword"
+          error={errors.confirmpassword?.message}
+          testID="confirmpassword-input"
+          secure
         />
-        {errors.confirmpassword && (
-          <Text className={ui.common.errorMessage}>
-            {errors.confirmpassword.message}
-          </Text>
-        )}
       </View>
       <AppButton
         className="bg-buttonBgGreen"
