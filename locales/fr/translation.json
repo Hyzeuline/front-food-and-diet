@@ -29,9 +29,124 @@
     "acceptTerms": "J'accepte les",
     "termsLink": "conditions générales d'utilisation",
     "acceptTermsRequired": "Tu dois accepter les conditions générales d'utilisation",
+    "acceptHealthData": "Je consens au traitement de mes données de santé",
+    "acceptHealthDataRequired": "Tu dois consentir au traitement de tes données de santé",
     "fieldRequired": "* Ce champ est requis",
     "impossibleToSignUp": "Impossible de créer ton compte, réessaie",
     "impossibleToLogin": "Impossible de te connecter, réessaie"
+  },
+  "legal": {
+    "title": "Informations légales",
+    "tabs": {
+      "terms": "CGU",
+      "privacy": "Confidentialité",
+      "notice": "Mentions légales"
+    },
+    "consent": {
+      "terms": "J'ai lu et j'accepte les conditions générales d'utilisation",
+      "health": "Je consens au traitement de mes données de santé"
+    },
+    "reconsent": {
+      "title": "Mise à jour de nos conditions",
+      "subtitle": "Nos conditions ont évolué. Merci de les relire et de les accepter pour continuer.",
+      "accept": "Accepter et continuer",
+      "refuse": "Refuser et se déconnecter",
+      "consentRequired": "Tu dois accepter les deux pour continuer."
+    },
+    "terms": {
+      "title": "Conditions Générales d'Utilisation",
+      "effective": "Version 1.0 — en vigueur au 8 août 2026",
+      "sections": [
+        {
+          "heading": "Article 1 — Objet",
+          "body": "Les présentes CGU régissent l'utilisation de l'application mobile Food & Diet, un service de suivi nutritionnel proposant un journal alimentaire avec une analyse nutritionnelle assistée par intelligence artificielle et la génération de menus personnalisés. L'application a une vocation exclusivement informative et de bien-être. Elle ne constitue pas un avis médical ou diététique, ni un diagnostic, et ne remplace en aucun cas la consultation d'un professionnel de santé."
+        },
+        {
+          "heading": "Article 2 — Accès au service",
+          "body": "L'utilisation nécessite la création d'un compte (adresse email, nom d'utilisateur, mot de passe d'au moins 12 caractères). L'utilisateur s'engage à fournir des informations exactes et à les maintenir à jour. Un compte correspond à une seule personne physique."
+        },
+        {
+          "heading": "Article 3 — Droits et obligations de l'utilisateur",
+          "body": "L'utilisateur s'engage à utiliser l'application de manière licite et personnelle. Il est seul responsable de la confidentialité de ses identifiants et des contenus qu'il publie (descriptions et photos de repas). Il s'interdit d'introduire tout contenu illicite, offensant ou portant atteinte aux droits de tiers. L'éditeur s'efforce d'assurer la disponibilité et la sécurité du service (stockage chiffré des identifiants), sans garantie de continuité absolue."
+        },
+        {
+          "heading": "Article 4 — Propriété intellectuelle",
+          "body": "L'application, sa marque, son design, ses fonctionnalités et les menus/recettes générés sont la propriété de l'éditeur. L'utilisateur conserve la propriété des contenus qu'il crée (photos et descriptions de repas) et concède à l'éditeur une licence non exclusive et gratuite, limitée à ce qui est nécessaire au fonctionnement du service (stockage, affichage et analyse par l'intelligence artificielle)."
+        },
+        {
+          "heading": "Article 5 — Responsabilité",
+          "body": "Le service étant fourni à titre informatif, l'éditeur ne saurait être tenu responsable des choix alimentaires de l'utilisateur. Les analyses nutritionnelles et menus sont générés par une intelligence artificielle et peuvent contenir des erreurs ou imprécisions, notamment concernant la détection des allergènes. L'utilisateur reste seul juge de la pertinence des informations fournies et demeure responsable de leur vérification, en particulier en cas d'allergie ou de contrainte alimentaire médicale."
+        },
+        {
+          "heading": "Article 6 — Résiliation et suppression du compte",
+          "body": "L'utilisateur peut supprimer son compte à tout moment depuis son profil. Cette suppression est définitive et entraîne l'effacement de ses données et de son journal alimentaire. L'éditeur peut suspendre ou résilier un compte en cas d'usage abusif ou de non-respect des présentes CGU."
+        },
+        {
+          "heading": "Article 7 — Modification des CGU",
+          "body": "L'éditeur peut modifier les présentes CGU à tout moment. En cas de nouvelle version, l'utilisateur en est informé lors de sa connexion et son acceptation est de nouveau recueillie avant de pouvoir continuer à utiliser le service. La version acceptée et sa date sont conservées à titre de preuve."
+        },
+        {
+          "heading": "Article 8 — Droit applicable et litiges",
+          "body": "Les présentes CGU sont soumises au droit français. En cas de litige, une solution amiable sera recherchée en priorité avant toute action devant les tribunaux français compétents."
+        }
+      ]
+    },
+    "privacy": {
+      "title": "Politique de confidentialité",
+      "effective": "Version 1.0",
+      "sections": [
+        {
+          "heading": "1. Responsable du traitement",
+          "body": "Iseline Voison, projet étudiant à but non commercial. Contact : iseline.voison@gmail.com."
+        },
+        {
+          "heading": "2. Données collectées",
+          "body": "Compte : adresse email, nom d'utilisateur, mot de passe (stocké chiffré). Préférences alimentaires : régime (végétarien/omnivore), allergies. Journal alimentaire : dates et types de repas, descriptions, photos, analyses nutritionnelles."
+        },
+        {
+          "heading": "3. Données de santé",
+          "body": "Les allergies, régimes, photos et analyses de repas constituent des données de santé (données sensibles). Leur traitement repose sur votre consentement explicite, recueilli séparément lors de l'inscription. Vous pouvez le retirer à tout moment en supprimant les données concernées ou votre compte."
+        },
+        {
+          "heading": "4. Finalités et base légale",
+          "body": "Fonctionnement du compte et du service : exécution du contrat (CGU). Analyse nutritionnelle et données de santé : consentement explicite."
+        },
+        {
+          "heading": "5. Analyse par intelligence artificielle et sous-traitants",
+          "body": "Lorsque vous demandez une analyse, la description et/ou la photo de votre repas est transmise à nos prestataires techniques OpenRouter et Anthropic (modèle Claude), qui réalisent l'analyse. Ces prestataires sont situés aux États-Unis ; cette transmission implique un transfert de données hors de l'Union européenne."
+        },
+        {
+          "heading": "6. Durée de conservation",
+          "body": "Les données de repas et analyses sont conservées tant que le repas associé n'est pas supprimé, et au plus tard jusqu'à la suppression de votre compte."
+        },
+        {
+          "heading": "7. Vos droits (RGPD)",
+          "body": "Vous disposez des droits d'accès, de rectification, d'effacement, de portabilité, d'opposition et de retrait du consentement. Vous pouvez les exercer via l'Application (modification/suppression) ou en écrivant à iseline.voison@gmail.com. Vous pouvez également saisir la CNIL (cnil.fr)."
+        }
+      ]
+    },
+    "notice": {
+      "title": "Mentions légales",
+      "effective": "Version 1.0",
+      "sections": [
+        {
+          "heading": "Éditeur",
+          "body": "Iseline Voison — projet réalisé dans le cadre d'un diplôme, à but non commercial."
+        },
+        {
+          "heading": "Contact",
+          "body": "iseline.voison@gmail.com"
+        },
+        {
+          "heading": "Hébergement",
+          "body": "Northflank (Northflank Ltd)."
+        },
+        {
+          "heading": "Nature",
+          "body": "Application non commercialisée, distribuée à des fins de démonstration."
+        }
+      ]
+    }
   },
   "home": {
     "helloUser": "Bonjour {{username}} !",
@@ -64,7 +179,8 @@
     "confirm": "Confirmer",
     "impossibleToDeleteAccount": "Impossible de supprimer ton compte, réessaie",
     "impossibleToUpdateProfil": "Impossible de mettre à jour ton profil, réessaie",
-    "successUpdateProfil": "Ton profil a été mis à jour !"
+    "successUpdateProfil": "Ton profil a été mis à jour !",
+    "legalLink": "Conditions générales d'utilisation"
   },
   "menus": {
     "enterFilters": "Renseigne tes préférences",
