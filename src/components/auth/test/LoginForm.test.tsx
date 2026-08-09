@@ -4,6 +4,7 @@ import { useLogin } from "../../../hooks/auth/useLogin";
 import { LoginForm } from "../LoginForm";
 import { fireEvent, render, waitFor } from "@testing-library/react-native";
 import { router } from "expo-router";
+import { CURRENT_CGU_VERSION } from "../../../../constants/legal";
 
 const t = (key: string) => key;
 
@@ -136,12 +137,20 @@ describe("LoginForm - submitting form", () => {
 });
 
 describe("LoginForm - navigate", () => {
-  it("should navigate to /home after login success", async () => {
+  it("should navigate to /home after login success when consent is up to date", async () => {
     mockMutate.mockImplementation((_data: unknown, options: unknown) => {
       const { onSuccess } = options as {
-        onSuccess?: (data: { token: string; username: string }) => void;
+        onSuccess?: (data: {
+          token: string;
+          username: string;
+          cguVersion: string | null;
+        }) => void;
       };
-      onSuccess?.({ token: "fake-token", username: "testuser" });
+      onSuccess?.({
+        token: "fake-token",
+        username: "testuser",
+        cguVersion: CURRENT_CGU_VERSION,
+      });
     });
     const { getByText, getByTestId } = renderForm();
     fillForm(getByTestId);
@@ -149,6 +158,30 @@ describe("LoginForm - navigate", () => {
     await waitFor(() => {
       expect(router.navigate).toHaveBeenCalledWith("/home");
     });
+  });
+
+  it("should not navigate to /home when consent version is outdated", async () => {
+    mockMutate.mockImplementation((_data: unknown, options: unknown) => {
+      const { onSuccess } = options as {
+        onSuccess?: (data: {
+          token: string;
+          username: string;
+          cguVersion: string | null;
+        }) => void;
+      };
+      onSuccess?.({
+        token: "fake-token",
+        username: "testuser",
+        cguVersion: null,
+      });
+    });
+    const { getByText, getByTestId } = renderForm();
+    fillForm(getByTestId);
+    fireEvent.press(getByText("authentification.login"));
+    await waitFor(() => {
+      expect(getByText(t("legal.reconsent.accept"))).toBeOnTheScreen();
+    });
+    expect(router.navigate).not.toHaveBeenCalledWith("/home");
   });
 
   it("should navigate to /auth/signup when press button signup", () => {
