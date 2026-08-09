@@ -147,8 +147,8 @@ describe("Auth integration - login & reconsent", () => {
 });
 
 describe("Auth integration - sign up", () => {
-  it("submits sign up with the current CGU version and consent, then redirects to login", async () => {
-    (api.post as jest.Mock).mockResolvedValue({ data: { message: "ok" } });
+  it("submits sign up with the current CGU version and consent, then logs in and redirects to home", async () => {
+    (api.post as jest.Mock).mockResolvedValue({ data: { token: "h.p.s" } });
 
     const { getByText, getByTestId } = renderWithProviders(<SignUpForm />);
     fireEvent.changeText(getByTestId("username-input"), "testuser");
@@ -170,7 +170,8 @@ describe("Auth integration - sign up", () => {
         cguVersion: CURRENT_CGU_VERSION,
         consentHealthData: true,
       });
-      expect(router.navigate).toHaveBeenCalledWith("/auth/login");
+      expect(SecureStore.setItemAsync).toHaveBeenCalled();
+      expect(router.navigate).toHaveBeenCalledWith("/home");
     });
   });
 });

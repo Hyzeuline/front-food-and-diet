@@ -14,10 +14,13 @@ import LoadingScreen from "../shared/LoadingScreen";
 import LegalModal from "../legal/LegalModal";
 import { CURRENT_CGU_VERSION } from "../../../constants/legal";
 import { useVisibleModal } from "../../hooks/shared/useVisibleModal";
+import { AuthContext } from "../../contexts/AuthContext";
+import { useContext } from "react";
 
 export const SignUpForm = () => {
   const { t } = useTranslation();
   const legalModal = useVisibleModal();
+  const { login } = useContext(AuthContext);
 
   const { mutate, isPending, isError, error } = useSignUp();
 
@@ -47,7 +50,10 @@ export const SignUpForm = () => {
         consentHealthData: data.consentHealthData,
       },
       {
-        onSuccess: () => router.navigate("/auth/login"),
+        onSuccess: async ({ token }) => {
+          await login(token);
+          router.navigate("/home");
+        },
       },
     );
   };
