@@ -222,16 +222,18 @@ describe("SignUpForm - submitting form", () => {
 });
 
 describe("SignUpForm - navigate", () => {
-  it("should navigate to /auth/login after signup success", async () => {
+  it("should navigate to /home after signup success", async () => {
     mockMutate.mockImplementation((_data: unknown, options: unknown) => {
-      const { onSuccess } = options as { onSuccess?: () => void };
-      onSuccess?.();
+      const { onSuccess } = options as {
+        onSuccess?: (data: { token: string }) => void;
+      };
+      onSuccess?.({ token: "fake-token" });
     });
     const { getByText, getByTestId } = renderForm();
     fillForm(getByTestId);
     fireEvent.press(getByText("authentification.signup"));
     await waitFor(() => {
-      expect(router.navigate).toHaveBeenCalledWith("/auth/login");
+      expect(router.navigate).toHaveBeenCalledWith("/home");
     });
   });
 
