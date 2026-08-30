@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "food-and-diet",
+    "name": "Food&Diet",
     "slug": "food-and-diet",
     "scheme": "food-and-diet",
     "version": "1.0.0",
@@ -20,8 +20,7 @@
       "package": "com.hyzeuline.foodanddiet",
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
-        "backgroundColor": "#ffffff",
-        "usesCleartextTraffic": true
+        "backgroundColor": "#ffffff"
       },
       "edgeToEdgeEnabled": true,
       "predictiveBackGestureEnabled": false,
@@ -32,7 +31,9 @@
     },
     "plugins": [
       "expo-router",
-      "@react-native-community/datetimepicker"
+      "@react-native-community/datetimepicker",
+      "expo-font",
+      "expo-secure-store"
     ],
     "extra": {
       "router": {},
