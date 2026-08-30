@@ -1,7 +1,6 @@
 import { useContext } from "react";
 import { AuthContext } from "../../contexts/AuthContext";
 import { useDiaryEntries } from "../diaryFood/useDiaryEntries";
-import { parseNutriScore } from "../../utils/home/parseNutriScore";
 import { getBalanceLabel } from "../../utils/home/getBalanceLabel";
 
 export const useDailyNutrition = () => {
@@ -12,17 +11,21 @@ export const useDailyNutrition = () => {
   );
 
   const scores = entries
-    .map(entry => parseNutriScore(entry.analysis))
-    .filter((score): score is number => score !== null);
+    .map(entry => entry.analysis?.score)
+    .filter((score): score is number => typeof score === "number");
 
   const average = scores.length
     ? scores.reduce((sum, score) => sum + score, 0) / scores.length
     : null;
 
+  const analyzedCount = entries.filter(
+    entry => entry.mealType !== "snack" && entry.analysis?.score != null,
+  ).length;
+
   return {
     average,
     label: getBalanceLabel(average),
-    analyzedCount: scores.length,
+    analyzedCount,
     isLoading,
   };
 };
