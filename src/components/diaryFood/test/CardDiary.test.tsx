@@ -57,13 +57,13 @@ describe("CardDiary", () => {
   });
 
   it("should reveal the analysis via the accordion and hide edit/analyze once analysed", () => {
-    const analysed: DiaryEntry = { ...base, analysis: "Repas équilibré" };
+    const analysed: DiaryEntry = { ...base, analysis: { score: 4, advices: ["Repas équilibré"] } };
     const { getByText, queryByText, queryByLabelText, getByLabelText } = render(
       <CardDiary entry={analysed} onEdit={jest.fn()} onDelete={jest.fn()} />,
     );
-    expect(getByText("diary.analysisTitle")).toBeOnTheScreen();
+    expect(getByText("diary.advices")).toBeOnTheScreen();
     expect(queryByText("Repas équilibré")).toBeNull();
-    fireEvent.press(getByLabelText("diary.analysisTitle"));
+    fireEvent.press(getByLabelText("diary.advices"));
     expect(getByText("Repas équilibré")).toBeOnTheScreen();
     expect(queryByText("diary.analyzeMeal")).toBeNull();
     expect(queryByLabelText("diary.edit")).toBeNull();
@@ -85,14 +85,14 @@ describe("CardDiary - analysis button label", () => {
   it("should display the analysis accordion header when an analysis is present", () => {
     const { getByText, queryByText, getByLabelText } = render(
       <CardDiary
-        entry={{ ...base, analysis: "Repas équilibré" }}
+        entry={{ ...base, analysis: { score: 4, advices: ["Repas équilibré"] } }}
         onEdit={jest.fn()}
         onDelete={jest.fn()}
       />,
     );
-    expect(getByText("diary.analysisTitle")).toBeOnTheScreen();
+    expect(getByText("diary.advices")).toBeOnTheScreen();
     expect(queryByText("diary.analyzeMeal")).toBeNull();
-    fireEvent.press(getByLabelText("diary.analysisTitle"));
+    fireEvent.press(getByLabelText("diary.advices"));
     expect(getByText("Repas équilibré")).toBeOnTheScreen();
   });
 });

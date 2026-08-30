@@ -1,3 +1,8 @@
+export type DiaryAnalysis = {
+  score: number | null;
+  advices: string[];
+};
+
 export type DiaryEntry = {
   id: number;
   date: string;
@@ -5,5 +10,5 @@ export type DiaryEntry = {
   description: string | null;
   photos: string[];
   fromMenu: boolean;
-  analysis: string | null;
+  analysis: DiaryAnalysis | null;
 };

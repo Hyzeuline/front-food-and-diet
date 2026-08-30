@@ -58,7 +58,7 @@ describe("useAddToDiary", () => {
     });
   });
 
-  it("should still invalidate on error but not show success", async () => {
+  it("should not invalidate or show success on error", async () => {
     (api.post as jest.Mock).mockRejectedValue(new Error("nope"));
 
     const { result } = renderHook(() => useAddToDiary(), {
@@ -69,11 +69,9 @@ describe("useAddToDiary", () => {
       result.current.mutate(payload);
     });
 
-    await waitFor(() => {
-      expect(invalidateSpy).toHaveBeenCalledWith(
-        expect.objectContaining({ queryKey: ["diary-food"] }),
-      );
-      expect(mockShowAddSuccess).not.toHaveBeenCalled();
-    });
+    await waitFor(() => expect(result.current.isError).toBe(true));
+
+    expect(invalidateSpy).not.toHaveBeenCalled();
+    expect(mockShowAddSuccess).not.toHaveBeenCalled();
   });
 });

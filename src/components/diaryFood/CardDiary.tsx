@@ -7,7 +7,7 @@ import { MEAL_CONFIG } from "../../config/mealConfig";
 import { type DiaryEntry } from "../../types/diary";
 import { useAnalyzeMeal } from "../../hooks/diaryFood/useAnalyzeMeal";
 import { useToggle } from "../../hooks/shared/useToggle";
-import { parseAnalysisLines } from "../../utils/diary/parseAnalysisLines";
+import { BALANCE_BADGE, getBalanceLabel } from "../../utils/home/getBalanceLabel";
 import Card from "../shared/Card";
 
 type CardDiaryProps = {
@@ -21,6 +21,8 @@ export const CardDiary = ({ entry, onEdit, onDelete }: CardDiaryProps) => {
   const { mutate: analyzeMeal, isPending: isAnalyzing } = useAnalyzeMeal();
   const [analysisOpen, toggleAnalysis] = useToggle(false);
   const { iconCircleBg, icon, labelKey } = MEAL_CONFIG[entry.mealType];
+  const label = entry.analysis ? getBalanceLabel(entry.analysis.score) : null;
+  const badge = label ? BALANCE_BADGE[label] : null;
 
   return (
     <Card
@@ -29,6 +31,13 @@ export const CardDiary = ({ entry, onEdit, onDelete }: CardDiaryProps) => {
       title={t(labelKey)}
       headerRight={
         <View className={ui.diary.cardActions}>
+          {badge && (
+            <View className={`${ui.diary.ratingBadge} ${badge.bg}`}>
+              <Text className={`${ui.diary.ratingBadgeLabel} ${badge.text}`}>
+                {t(badge.key)}
+              </Text>
+            </View>
+          )}
           {!entry.analysis && (
             <TouchableOpacity
               className={`${ui.diary.actionCircle} ${ui.diary.editCircle}`}
@@ -70,11 +79,11 @@ export const CardDiary = ({ entry, onEdit, onDelete }: CardDiaryProps) => {
           <Pressable
             className={ui.diary.analysisCardHeader}
             onPress={toggleAnalysis}
-            accessibilityLabel={t("diary.analysisTitle")}
+            accessibilityLabel={t("diary.advices")}
           >
             <Octicons name="sparkles-fill" size={18} color={colors.textAccent} />
             <Text className={ui.diary.analysisCardTitle}>
-              {t("diary.analysisTitle")}
+              {t("diary.advices")}
             </Text>
             <Feather
               name={analysisOpen ? "chevron-up" : "chevron-down"}
@@ -82,28 +91,19 @@ export const CardDiary = ({ entry, onEdit, onDelete }: CardDiaryProps) => {
               color={colors.textAccent}
             />
           </Pressable>
-          {analysisOpen && (
+          {analysisOpen && entry.analysis && (
             <View className={ui.diary.analysisCardBody}>
-              {parseAnalysisLines(entry.analysis).map((line, index) =>
-                line.isBullet ? (
-                  <View
-                    key={`${index}-${line.text}`}
-                    className={ui.diary.analysisBulletRow}
-                  >
-                    <Text className={ui.diary.analysisCardText}>•</Text>
-                    <Text className={`${ui.diary.analysisCardText} flex-1`}>
-                      {line.text}
-                    </Text>
-                  </View>
-                ) : (
-                  <Text
-                    key={`${index}-${line.text}`}
-                    className={ui.diary.analysisCardText}
-                  >
-                    {line.text}
+              {entry.analysis.advices.map((advice, index) => (
+                <View
+                  key={`${index}-${advice}`}
+                  className={ui.diary.analysisBulletRow}
+                >
+                  <Text className={ui.diary.analysisCardText}>•</Text>
+                  <Text className={`${ui.diary.analysisCardText} flex-1`}>
+                    {advice}
                   </Text>
-                )
-              )}
+                </View>
+              ))}
             </View>
           )}
         </View>

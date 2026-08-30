@@ -252,6 +252,8 @@ export const ui = {
     analysisCardBody: "gap-2",
     analysisCardText: "font-poppins text-sm leading-6 text-menuHeading",
     analysisBulletRow: "flex-row gap-2",
+    ratingBadge: "rounded-full px-3 py-1",
+    ratingBadgeLabel: "text-sm font-poppins-bold",
   },
   legal: {
     backdrop: "flex-1 justify-center items-center px-6 bg-black/80",
