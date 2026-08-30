@@ -40,7 +40,9 @@ export const useUpdateMeal = () => {
       api.patch(`/diary-food/${id}`, buildFormData(data), {
         headers: { "Content-Type": "multipart/form-data" },
       }),
-    onSuccess: () => showEditSuccess(),
-    onSettled: () => queryClient.invalidateQueries({ queryKey: ["diary-food"] }),
+    onSuccess: () => {
+      showEditSuccess();
+      queryClient.invalidateQueries({ queryKey: ["diary-food"] });
+    },
   });
 };

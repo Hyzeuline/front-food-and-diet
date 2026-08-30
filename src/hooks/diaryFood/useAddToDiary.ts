@@ -43,7 +43,9 @@ export const useAddToDiary = () => {
         headers: { "Content-Type": "multipart/form-data" },
       }),
 
-    onSuccess: () => showAddSuccess(),
-    onSettled: () => queryClient.invalidateQueries({ queryKey: DIARY_KEY }),
+    onSuccess: () => {
+      showAddSuccess();
+      queryClient.invalidateQueries({ queryKey: DIARY_KEY });
+    },
   });
 };
