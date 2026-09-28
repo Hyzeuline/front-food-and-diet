@@ -26,7 +26,8 @@
         "buildType": "apk"
       },
       "env": {
-        "ENVIRONMENT": "preview"
+        "ENVIRONMENT": "preview",
+        "EXPO_PUBLIC_API_URL": "https://p01--back-food-and-diet--zvc5szvjvznr.code.run"
       }
     },
     "production": {
