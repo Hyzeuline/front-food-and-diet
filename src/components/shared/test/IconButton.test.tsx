@@ -7,6 +7,7 @@ describe("IconButton - display", () => {
     const { getByTestId } = render(
       <IconButton
         onPress={jest.fn()}
+        accessibilityLabel="add"
         icon={<Text testID="test-icon">icon</Text>}
       />,
     );

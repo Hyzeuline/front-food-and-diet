@@ -1,4 +1,4 @@
-name: CI/CD My Diet App
+name: CI/CD Food&Diet
 on:
   push:
     branches: [main]

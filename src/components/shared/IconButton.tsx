@@ -5,7 +5,7 @@ interface IconButtonProps {
   icon: ReactNode;
   onPress: () => void;
   className?: string;
-  accessibilityLabel?: string;
+  accessibilityLabel: string;
   disabled?: boolean;
 }
 
