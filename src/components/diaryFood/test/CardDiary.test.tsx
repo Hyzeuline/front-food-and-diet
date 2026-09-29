@@ -70,6 +70,50 @@ describe("CardDiary", () => {
   });
 });
 
+describe("CardDiary - score badge", () => {
+  it("should display the good badge when score >= 4", () => {
+    const { getByText } = render(
+      <CardDiary
+        entry={{ ...base, analysis: { score: 5, advices: [] } }}
+        onEdit={jest.fn()}
+        onDelete={jest.fn()}
+      />,
+    );
+    expect(getByText("home.balanceGood")).toBeOnTheScreen();
+  });
+
+  it("should display the medium badge when score is between 2.5 and 4", () => {
+    const { getByText } = render(
+      <CardDiary
+        entry={{ ...base, analysis: { score: 3, advices: [] } }}
+        onEdit={jest.fn()}
+        onDelete={jest.fn()}
+      />,
+    );
+    expect(getByText("home.balanceMedium")).toBeOnTheScreen();
+  });
+
+  it("should display the bad badge when score < 2.5", () => {
+    const { getByText } = render(
+      <CardDiary
+        entry={{ ...base, analysis: { score: 1, advices: [] } }}
+        onEdit={jest.fn()}
+        onDelete={jest.fn()}
+      />,
+    );
+    expect(getByText("home.balanceBad")).toBeOnTheScreen();
+  });
+
+  it("should not display a badge when there is no analysis", () => {
+    const { queryByText } = render(
+      <CardDiary entry={base} onEdit={jest.fn()} onDelete={jest.fn()} />,
+    );
+    expect(queryByText("home.balanceGood")).toBeNull();
+    expect(queryByText("home.balanceMedium")).toBeNull();
+    expect(queryByText("home.balanceBad")).toBeNull();
+  });
+});
+
 describe("CardDiary - analysis button label", () => {
   it("should display the 'analyze' label when there is no analysis", () => {
     const { getByText } = render(
