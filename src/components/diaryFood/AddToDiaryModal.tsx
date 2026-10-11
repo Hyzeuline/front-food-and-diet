@@ -35,8 +35,7 @@ const AddToDiaryModal = ({
     <AppModal
       isVisible={isVisible}
       title={t("diary.addToDiaryTitle")}
-      icon={<Entypo name="plus" size={30} color={colors.iconOnAccent} />}
-      iconBadgeBg="bg-buttonBgGreen"
+      icon={<Entypo name="plus" size={30} color={colors.textAccent} />}
       onCancel={onCancel}
       onConfirm={onConfirm}
       isPending={isPending}

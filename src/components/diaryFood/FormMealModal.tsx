@@ -1,5 +1,7 @@
 import { Text, TextInput, View } from "react-native";
 import { useTranslation } from "react-i18next";
+import { Feather } from "@expo/vector-icons";
+import Entypo from "@expo/vector-icons/Entypo";
 import AppModal from "../shared/AppModal";
 import DatePicker from "../shared/DatePicker";
 import { DropdownMenu } from "../shared/DropdownMenu";
@@ -50,12 +52,20 @@ const FormMealModal = ({
     <AppModal
       isVisible={isVisible}
       title={isEditing ? t("diary.editMealTitle") : t("diary.createMealTitle")}
+      icon={
+        isEditing
+          ? <Feather name="edit-2" size={24} color={colors.textAccent} />
+          : <Entypo name="plus" size={28} color={colors.textAccent} />
+      }
       onCancel={onCancel}
       onConfirm={onConfirm}
       isPending={isPending}
       contentStyle="bg-white pb-5"
       scrollable
     >
+      {errorMessage && (
+        <Text className={ui.diary.formError}>{errorMessage}</Text>
+      )}
       <DatePicker
         label={t("diary.selectDate")}
         value={date}
@@ -88,9 +98,6 @@ const FormMealModal = ({
         onAddPhoto={onAddPhoto}
         onRemovePhoto={onRemovePhoto}
       />
-      {errorMessage && (
-        <Text className={ui.diary.formError}>{errorMessage}</Text>
-      )}
     </AppModal>
   );
 };

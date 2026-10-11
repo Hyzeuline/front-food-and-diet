@@ -51,7 +51,7 @@
       "subtitle": "Nos conditions ont évolué. Merci de les relire et de les accepter pour continuer.",
       "accept": "Accepter et continuer",
       "refuse": "Refuser et se déconnecter",
-      "consentRequired": "Tu dois accepter les deux pour continuer."
+      "consentRequired": "La création d'un compte nécessite l'acceptation du traitement des données et des CGU."
     },
     "terms": {
       "title": "Conditions Générales d'Utilisation",
@@ -75,7 +75,7 @@
         },
         {
           "heading": "Article 5 — Responsabilité",
-          "body": "Le service étant fourni à titre informatif, l'éditeur ne saurait être tenu responsable des choix alimentaires de l'utilisateur. Les analyses nutritionnelles et menus sont générés par une intelligence artificielle et peuvent contenir des erreurs ou imprécisions, notamment concernant la détection des allergènes. L'utilisateur reste seul juge de la pertinence des informations fournies et demeure responsable de leur vérification, en particulier en cas d'allergie ou de contrainte alimentaire médicale."
+          "body": "Le service étant fourni à titre informatif, l'éditeur ne saurait être tenu responsable des choix alimentaires de l'utilisateur. Les analyses nutritionnelles sont générés par une intelligence artificielle et peuvent contenir des erreurs ou imprécisions, notamment concernant la détection des aliments. L'utilisateur reste seul juge de la pertinence des informations fournies et demeure responsable de leur vérification, en particulier en cas d'allergie ou de contrainte alimentaire médicale."
         },
         {
           "heading": "Article 6 — Résiliation et suppression du compte",
@@ -228,6 +228,7 @@
     "addError": "Impossible d'ajouter le repas au journal, réessaie",
     "addSuccess": "Le repas a été ajouté au journal !",
     "emptyState": "Tu n'as pas encore ajouté de repas sur ce jour",
+      "emptyStateSubtitle": "Commence à suivre ton alimentation en ajoutant ton premier repas",
     "subtitle": "Ajoute tes repas pour une analyse IA de ton équilibre",
     "createMealTitle": "Créer ton repas",
     "mealDescriptionLabel": "Description du repas",
