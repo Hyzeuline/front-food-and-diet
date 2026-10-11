@@ -51,7 +51,7 @@
       "subtitle": "Our terms have changed. Please review and accept them to continue.",
       "accept": "Accept and continue",
       "refuse": "Decline and sign out",
-      "consentRequired": "You must accept both to continue."
+      "consentRequired": "Creating an account requires accepting the data processing and the Terms of Service."
     },
     "terms": {
       "title": "Terms of Service",
@@ -228,6 +228,7 @@
     "addError": "Unable to add the meal to the diary, please try again",
     "addSuccess": "Meal added to the diary!",
     "emptyState": "You haven't added any meals for this day yet",
+      "emptyStateSubtitle": "Start tracking your nutrition by adding your first meal",
     "subtitle": "Add your meals for an AI analysis of your balance",
     "createMealTitle": "Create your meal",
     "mealDescriptionLabel": "Meal description",
