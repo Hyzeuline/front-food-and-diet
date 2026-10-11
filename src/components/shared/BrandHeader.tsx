@@ -19,7 +19,7 @@ const BrandHeader = () => {
       <Text className={ui.welcome.titlePrefix}>
         {t("authentification.welcomePrefix")}
       </Text>
-      <Text className={ui.welcome.titleBrand}>
+      <Text className={ui.welcome.titleBrand} accessibilityRole="header">
         {t("authentification.brand")}
       </Text>
     </View>

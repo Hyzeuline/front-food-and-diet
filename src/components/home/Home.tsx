@@ -21,7 +21,7 @@ export const Home = () => {
         contentContainerClassName={ui.home.scrollContent}
         showsVerticalScrollIndicator={false}
       >
-        <Text className={ui.home.title}>
+        <Text className={ui.home.title} accessibilityRole="header">
           {t("home.helloUser", { username: user?.username })}
         </Text>
 

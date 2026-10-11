@@ -16,7 +16,7 @@ export const HeaderDiary = ({ onOpenFormMealModal }: HeaderDiaryProps) => {
   return (
     <View className={ui.diary.header}>
       <View className={ui.diary.headerText}>
-        <Text className={ui.diary.headerTitle}>{t("home.myFoodDairy")}</Text>
+        <Text className={ui.diary.headerTitle} accessibilityRole="header">{t("home.myFoodDairy")}</Text>
         <Text className={ui.diary.headerSubtitle}>{t("diary.subtitle")}</Text>
       </View>
       <IconButton

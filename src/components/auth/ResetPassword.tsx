@@ -44,7 +44,7 @@ export const ResetPassword = () => {
 
   return (
     <View className={ui.common.container}>
-      <Text className={ui.common.h1}>{t("authentification.resetPassword")}</Text>
+      <Text className={ui.common.h1} accessibilityRole="header">{t("authentification.resetPassword")}</Text>
       <View className={ui.common.containerForm}>
         <FormField
           control={control}

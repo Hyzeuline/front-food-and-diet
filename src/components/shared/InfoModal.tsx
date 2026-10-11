@@ -24,7 +24,7 @@ const InfoModal = ({ isVisible, title, subtitle, onClose, children }: TProps) =>
         <View className={ui.legal.card}>
           <View className={ui.legal.header}>
             <View className="flex-1 gap-1">
-              <Text className={ui.legal.title}>{title}</Text>
+              <Text className={ui.legal.title} accessibilityRole="header">{title}</Text>
               {subtitle && <Text className={ui.legal.docMeta}>{subtitle}</Text>}
             </View>
             {onClose && (

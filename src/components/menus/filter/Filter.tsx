@@ -25,7 +25,7 @@ export const Filter = () => {
         <View className={`${ui.common.modalIconBadge} bg-iconBoxBg`}>
           <MaterialCommunityIcons name="cog-outline" size={30} color={colors.textAccent} />
         </View>
-        <Text className={ui.filter.screenTitle}>{t("menus.enterFilters")}</Text>
+        <Text className={ui.filter.screenTitle} accessibilityRole="header">{t("menus.enterFilters")}</Text>
       </View>
       <View className={ui.common.containerForm}>
         <DietMenu />

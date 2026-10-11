@@ -65,7 +65,7 @@ const AppModal = ({
               {icon}
             </View>
           )}
-          {title && <Text className={ui.common.modalTitle}>{title}</Text>}
+          {title && <Text className={ui.common.modalTitle} accessibilityRole="header">{title}</Text>}
           {children &&
             (scrollable ? (
               <ScrollView
