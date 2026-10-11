@@ -13,7 +13,8 @@ export const EmptyStateDiary = ({ onAddMeal }: EmptyStateDiaryProps) => {
   const { t } = useTranslation();
 
   return (
-    <TouchableOpacity className={ui.diary.emptyStateCard} onPress={onAddMeal} activeOpacity={0.8}>
+    <TouchableOpacity onPress={onAddMeal} activeOpacity={0.8} accessibilityLabel={t("diary.addMeal")}>
+      <View className={ui.diary.emptyStateCard}>
       <View className={`${ui.common.modalIconBadge} bg-iconBoxBg`}>
         <MaterialIcons name="no-meals" size={28} color={colors.textAccent} />
       </View>
@@ -22,6 +23,7 @@ export const EmptyStateDiary = ({ onAddMeal }: EmptyStateDiaryProps) => {
       </Text>
       <View className={ui.diary.headerPlusBtn}>
         <Entypo name="plus" size={24} color={colors.iconOnAccent} />
+      </View>
       </View>
     </TouchableOpacity>
   );
