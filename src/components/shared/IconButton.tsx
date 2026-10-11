@@ -1,4 +1,4 @@
-import { TouchableOpacity } from "react-native";
+import { TouchableOpacity, View } from "react-native";
 import { ReactNode } from "react";
 
 interface IconButtonProps {
@@ -18,12 +18,13 @@ const IconButton = ({
 }: IconButtonProps) => {
   return (
     <TouchableOpacity
-      className={className}
       onPress={onPress}
       accessibilityLabel={accessibilityLabel}
       disabled={disabled}
     >
-      {icon}
+      <View className={className}>
+        {icon}
+      </View>
     </TouchableOpacity>
   );
 };
