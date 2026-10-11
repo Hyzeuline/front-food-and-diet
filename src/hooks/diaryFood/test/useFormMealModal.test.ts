@@ -70,19 +70,18 @@ describe("useFormMealModal", () => {
   it("should cap the number of photos at MAX_MEAL_PHOTOS", () => {
     const { result } = renderHook(() => useFormMealModal());
     act(() => result.current.open());
-    act(() => {
-      for (let i = 0; i < MAX_MEAL_PHOTOS + 2; i++) {
-        result.current.addPhoto(`file://p${i}.jpg`);
-      }
-    });
+    act(() =>
+      result.current.addPhotos(
+        Array.from({ length: MAX_MEAL_PHOTOS + 2 }, (_, i) => `file://p${i}.jpg`),
+      ),
+    );
     expect(result.current.photos).toHaveLength(MAX_MEAL_PHOTOS);
   });
 
   it("should remove the given photo", () => {
     const { result } = renderHook(() => useFormMealModal());
     act(() => result.current.open());
-    act(() => result.current.addPhoto("file://a.jpg"));
-    act(() => result.current.addPhoto("file://b.jpg"));
+    act(() => result.current.addPhotos(["file://a.jpg", "file://b.jpg"]));
     act(() => result.current.removePhoto("file://a.jpg"));
     expect(result.current.photos).toEqual(["file://b.jpg"]);
   });

@@ -20,7 +20,7 @@ interface FormMealModalProps {
   description: string;
   onDescriptionChange: (value: string) => void;
   photos: string[];
-  onAddPhoto: (photo: string) => void;
+  onAddPhotos: (photos: string[]) => void;
   onRemovePhoto: (photo: string) => void;
   onCancel: () => void;
   onConfirm: () => void;
@@ -38,7 +38,7 @@ const FormMealModal = ({
   description,
   onDescriptionChange,
   photos,
-  onAddPhoto,
+  onAddPhotos,
   onRemovePhoto,
   onCancel,
   onConfirm,
@@ -95,7 +95,7 @@ const FormMealModal = ({
       </View>
       <MealPhotoField
         photos={photos}
-        onAddPhoto={onAddPhoto}
+        onAddPhotos={onAddPhotos}
         onRemovePhoto={onRemovePhoto}
       />
     </AppModal>

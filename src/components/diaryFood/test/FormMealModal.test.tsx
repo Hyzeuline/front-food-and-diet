@@ -21,7 +21,7 @@ const defaultProps = {
   description: "",
   onDescriptionChange: jest.fn(),
   photos: [],
-  onAddPhoto: jest.fn(),
+  onAddPhotos: jest.fn(),
   onRemovePhoto: jest.fn(),
   onCancel: jest.fn(),
   onConfirm: jest.fn(),

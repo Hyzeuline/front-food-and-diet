@@ -21,13 +21,13 @@ export const DropdownMenuStub = ({
 );
 
 export const MealPhotoFieldStub = ({
-  onAddPhoto,
+  onAddPhotos,
 }: {
-  onAddPhoto: (uri: string) => void;
+  onAddPhotos: (uris: string[]) => void;
 }) => (
   <Pressable
     testID="stub-photo"
-    onPress={() => onAddPhoto("file:///new-photo.jpg")}
+    onPress={() => onAddPhotos(["file:///new-photo.jpg"])}
   >
     <Text>stub-photo</Text>
   </Pressable>
