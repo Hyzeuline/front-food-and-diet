@@ -41,7 +41,7 @@ export const Profil = () => {
         <View className={ui.profil.avatarBox}>
           <Ionicons name="person-outline" size={36} color={colors.textAccent} />
         </View>
-        <Text className={ui.authForm.title}>{t("profil.profilTitle")}</Text>
+        <Text className={ui.authForm.title} accessibilityRole="header">{t("profil.profilTitle")}</Text>
       </View>
 
       <View className={ui.authForm.fields}>

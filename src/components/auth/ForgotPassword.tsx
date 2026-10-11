@@ -53,7 +53,7 @@ export const ForgotPassword = () => {
         <View className={ui.welcome.iconBox}>
           <FontAwesome5 name="key" size={28} color={colors.textAccent} />
         </View>
-        <Text className={ui.authForm.title}>
+        <Text className={ui.authForm.title} accessibilityRole="header">
           {t("authentification.resetPassword")}
         </Text>
       </View>

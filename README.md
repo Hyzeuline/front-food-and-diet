@@ -16,7 +16,7 @@ Ce dépôt contient le client mobile. L'API se trouve dans le dépôt
 | Langage              | TypeScript (mode strict)                                 |
 | Framework            | [Expo](https://expo.dev/) / React Native                 |
 | Navigation           | Expo Router (file-based)                                 |
-| Données serveur      | [TanStack React Query](https://tanstack.com/query)       |
+| Données serveur      | [TanStack React Query](https://tanstack.com/query) + persistance AsyncStorage |
 | État global          | React Context API                                        |
 | Styles               | Tailwind CSS + [NativeWind](https://www.nativewind.dev/) |
 | Formulaires          | react-hook-form                                          |
@@ -39,12 +39,16 @@ src/
 ├── hooks/              # Hooks métier (React Query) par domaine
 ├── utils/              # Fonctions pures (payloads, dates, parsing…)
 ├── config/             # Régimes, allergies, configuration des repas
-├── types/              # Types partagés
-└── constants/          # Thème, clés de stockage
+└── types/              # Types partagés
 
 lib/
 ├── axios.ts            # Instance Axios + intercepteur Bearer
 └── i18n.ts             # Initialisation i18next
+
+constants/
+├── theme/              # Couleurs et styles globaux
+├── storageKeys.ts      # Clés expo-secure-store
+└── legal.ts            # Textes légaux
 
 locales/                # Traductions fr / en
 ```
@@ -131,3 +135,23 @@ pnpm test:coverage # Couverture
 
 Pipeline GitHub Actions ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) :
 lint, typecheck et tests à chaque push et pull request sur `main`.
+
+---
+
+## 11. Builds & déploiement (EAS)
+
+Les builds natifs sont gérés via [Expo Application Services](https://expo.dev/eas)
+([`eas.json`](eas.json)).
+
+| Profil        | Distribution | Cible                          |
+| ------------- | ------------ | ------------------------------ |
+| `development` | Interne      | Simulateur iOS / dev client    |
+| `preview`     | Interne      | APK Android (test interne)     |
+| `production`  | Store        | Android (track internal)       |
+
+```bash
+# Exemples de builds EAS
+eas build --profile development --platform ios
+eas build --profile preview --platform android
+eas build --profile production --platform android
+```

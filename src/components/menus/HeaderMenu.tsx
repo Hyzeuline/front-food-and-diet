@@ -18,7 +18,7 @@ export const HeaderMenu = ({
   return (
     <View className={ui.menus.header}>
       <View className={ui.menus.headerText}>
-        <Text className={ui.menus.headerTitle}>{t("menus.weekTitle")}</Text>
+        <Text className={ui.menus.headerTitle} accessibilityRole="header">{t("menus.weekTitle")}</Text>
         <Text className={ui.menus.headerSubtitle}>{t("menus.weekSubtitle")}</Text>
       </View>
       <View className={ui.menus.headerButtons}>
