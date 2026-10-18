@@ -9,13 +9,13 @@ import { MAX_MEAL_PHOTOS } from "../../hooks/diaryFood/useFormMealModal";
 
 interface MealPhotoFieldProps {
   photos: string[];
-  onAddPhoto: (photo: string) => void;
+  onAddPhotos: (photos: string[]) => void;
   onRemovePhoto: (photo: string) => void;
 }
 
 const MealPhotoField = ({
   photos,
-  onAddPhoto,
+  onAddPhotos,
   onRemovePhoto,
 }: MealPhotoFieldProps) => {
   const { t } = useTranslation();
@@ -27,9 +27,9 @@ const MealPhotoField = ({
   } = useVisibleModal();
 
   const handleGallery = async () => {
-    const uri = await pickFromGallery();
-    if (uri) {
-      onAddPhoto(uri);
+    const uris = await pickFromGallery(MAX_MEAL_PHOTOS - photos.length);
+    if (uris.length > 0) {
+      onAddPhotos(uris);
       closeChooser();
     }
   };
@@ -37,7 +37,7 @@ const MealPhotoField = ({
   const handleCamera = async () => {
     const uri = await takePhoto();
     if (uri) {
-      onAddPhoto(uri);
+      onAddPhotos([uri]);
       closeChooser();
     }
   };

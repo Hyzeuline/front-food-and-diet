@@ -61,12 +61,12 @@ export const useFormMealModal = () => {
   const setDescription = (description: string) =>
     setData(patchState({ description }));
 
-  const addPhoto = (photo: string) =>
-    setData(prev =>
-      prev.photos.length >= MAX_MEAL_PHOTOS
-        ? prev
-        : { ...prev, photos: [...prev.photos, photo] },
-    );
+  const addPhotos = (newPhotos: string[]) =>
+    setData(prev => {
+      const remaining = MAX_MEAL_PHOTOS - prev.photos.length;
+      if (remaining <= 0) return prev;
+      return { ...prev, photos: [...prev.photos, ...newPhotos.slice(0, remaining)] };
+    });
 
   const removePhoto = (photo: string) =>
     setData(prev => ({
@@ -111,7 +111,7 @@ export const useFormMealModal = () => {
     description: data.description,
     setDescription,
     photos: data.photos,
-    addPhoto,
+    addPhotos,
     removePhoto,
     isPending: isAdding || isUpdating,
     errorMessage,

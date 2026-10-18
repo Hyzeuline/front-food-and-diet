@@ -59,7 +59,7 @@ export const Diary = () => {
         description={formMeal.description}
         onDescriptionChange={formMeal.setDescription}
         photos={formMeal.photos}
-        onAddPhoto={formMeal.addPhoto}
+        onAddPhotos={formMeal.addPhotos}
         onRemovePhoto={formMeal.removePhoto}
         onCancel={formMeal.close}
         onConfirm={formMeal.confirm}
