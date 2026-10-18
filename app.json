@@ -13,20 +13,6 @@
     },
     "android": {
       "package": "com.hyzeuline.foodanddiet",
-      "intentFilters": [
-        {
-          "action": "VIEW",
-          "autoVerify": true,
-          "data": [
-            {
-              "scheme": "https",
-              "host": "p01--back-food-and-diet--zvc5szvjvznr.code.run",
-              "pathPrefix": "/reset"
-            }
-          ],
-          "category": ["BROWSABLE", "DEFAULT"]
-        }
-      ],
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
         "backgroundColor": "#ede6f6"
@@ -38,6 +24,11 @@
           "action": "VIEW",
           "autoVerify": true,
           "data": [
+            {
+              "scheme": "https",
+              "host": "p01--back-food-and-diet--zvc5szvjvznr.code.run",
+              "pathPrefix": "/reset"
+            },
             {
               "scheme": "https",
               "host": "p01--back-food-and-diet--zvc5szvjvznr.code.run",
