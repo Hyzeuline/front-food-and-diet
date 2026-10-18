@@ -27,11 +27,6 @@
             {
               "scheme": "https",
               "host": "p01--back-food-and-diet--zvc5szvjvznr.code.run",
-              "pathPrefix": "/reset"
-            },
-            {
-              "scheme": "https",
-              "host": "p01--back-food-and-diet--zvc5szvjvznr.code.run",
               "pathPrefix": "/auth/reset-password"
             }
           ],
