@@ -1,4 +1,5 @@
 import { Stack } from "expo-router";
+import { StatusBar } from "expo-status-bar";
 import "../global.css";
 import "../lib/i18n";
 import {
@@ -51,6 +52,7 @@ const RootLayout = () => {
         }}
       >
         <AuthContextProvider>
+          <StatusBar style="dark" />
           <Stack
             screenOptions={{
               headerShown: false,
