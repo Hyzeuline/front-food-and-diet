@@ -29,8 +29,7 @@ export const useGenerateMenu = () => {
         day.lunch?.maindish?.imageUrl,
         day.dinner?.maindish?.imageUrl,
       ]).forEach((url) => {
-        const optimized = buildOptimizedImageUrl(url ?? null);
-        if (optimized) Image.prefetch(optimized);
+        if (url) Image.prefetch(buildOptimizedImageUrl(url));
       });
       router.navigate("/menu/list");
     },
