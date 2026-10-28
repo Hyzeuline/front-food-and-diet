@@ -1,7 +1,9 @@
-import { Image, Text, TouchableOpacity, View } from "react-native";
+import { Text, TouchableOpacity, View } from "react-native";
+import { Image } from "expo-image";
 import { Ionicons, MaterialCommunityIcons } from "@expo/vector-icons";
 import { useTranslation } from "react-i18next";
 import { router } from "expo-router";
+import { buildOptimizedImageUrl } from "../../utils/menus/buildOptimizedImageUrl";
 import { ui } from "../../../constants/theme/styles";
 import { colors } from "../../../constants/theme/colors";
 import { useNextMeal } from "../../hooks/home/useNextMeal";
@@ -23,9 +25,9 @@ const NextMealCard = () => {
       <View className={ui.home.nextMealImage}>
         {nextMeal.imageUrl ? (
           <Image
-            source={{ uri: nextMeal.imageUrl }}
-            className={ui.home.nextMealImageFull}
-            resizeMode="cover"
+            source={{ uri: buildOptimizedImageUrl(nextMeal.imageUrl) }}
+            contentFit="cover"
+            style={{ width: "100%", height: "100%" }}
           />
         ) : (
           <MaterialCommunityIcons

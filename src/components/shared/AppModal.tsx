@@ -53,11 +53,12 @@ const AppModal = ({
     <Modal
       visible={isVisible}
       transparent
-      animationType="fade"
+      animationType="slide"
       onRequestClose={onCancel}
     >
       <View className={ui.common.modalBackdrop}>
         <View className={`${ui.common.modal} ${contentStyle ?? "bg-white"}`}>
+          <View className={ui.common.modalHandle} />
           {icon && (
             <View
               className={`${ui.common.modalIconBadge} ${iconBadgeBg ?? "bg-iconBoxBg"}`}

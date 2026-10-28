@@ -34,8 +34,9 @@ export const ui = {
     errorMessage: "text-textError ml-6",
     button: "justify-center items-center rounded-[10px] p-4",
     buttonLabel: "font-poppins-bold text-textMain text-lg text-center",
-    modal: "rounded-3xl px-6 py-9 gap-6 w-full",
-    modalBackdrop: "flex-1 justify-center items-center px-6 bg-black/80",
+    modal: "rounded-t-3xl px-6 pt-4 pb-10 gap-6 w-full",
+    modalBackdrop: "flex-1 justify-end bg-black/50",
+    modalHandle: "w-10 h-1 rounded-full bg-gray-300 self-center",
     modalIconBadge:
       "w-14 h-14 rounded-full items-center justify-center self-center",
     modalTitle: "text-xl font-poppins-bold text-textMain text-center",
@@ -258,8 +259,8 @@ export const ui = {
     ratingBadgeLabel: "text-sm font-poppins-bold",
   },
   legal: {
-    backdrop: "flex-1 justify-center items-center px-6 bg-black/80",
-    card: "bg-white rounded-3xl w-full overflow-hidden",
+    backdrop: "flex-1 justify-end bg-black/50",
+    card: "bg-white rounded-t-3xl w-full overflow-hidden",
     header: "flex-row items-start justify-between px-6 pt-6 pb-3 gap-3",
     title: "text-lg font-poppins-bold text-textMain flex-1",
     closeBtn: "w-9 h-9 rounded-full bg-background items-center justify-center",
