@@ -26,6 +26,10 @@ jest.mock("../useUpdateDietAllergies", () => ({
   useUpdateDietAllergies: () => ({ mutateAsync: jest.fn().mockResolvedValue(undefined) }),
 }));
 
+jest.mock("expo-image", () => ({
+  Image: { prefetch: jest.fn() },
+}));
+
 let queryClient: QueryClient;
 
 const createWrapper = () => {

@@ -1,11 +1,13 @@
 import { colors } from "../../../constants/theme/colors";
-import { Image, Text, View } from "react-native";
+import { Text, View } from "react-native";
+import { Image } from "expo-image";
 import { useTranslation } from "react-i18next";
 import { ui } from "../../../constants/theme/styles";
 import { MEAL_CONFIG } from "../../config/mealConfig";
 import Entypo from "@expo/vector-icons/Entypo";
 import MaterialCommunityIcons from "@expo/vector-icons/MaterialCommunityIcons";
 import IconButton from "../shared/IconButton";
+import { buildOptimizedImageUrl } from "../../utils/menus/buildOptimizedImageUrl";
 
 type MealType = "breakfast" | "lunch" | "dinner";
 
@@ -46,10 +48,9 @@ export const CardMenu = ({
             <View className={ui.menus.photoBox}>
               <Image
                 testID="card-image"
-                source={{ uri: imageUrl }}
-                className={ui.menus.photoImage}
-                resizeMode="cover"
-                style={{ transform: [{ scale: 1.4 }] }}
+                source={{ uri: buildOptimizedImageUrl(imageUrl) }}
+                contentFit="cover"
+                style={{ width: "100%", height: "100%", transform: [{ scale: 1.4 }] }}
               />
             </View>
           ) : (
