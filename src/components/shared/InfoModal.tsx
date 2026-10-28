@@ -17,7 +17,7 @@ const InfoModal = ({ isVisible, title, subtitle, onClose, children }: TProps) =>
     <Modal
       visible={isVisible}
       transparent
-      animationType="fade"
+      animationType="slide"
       onRequestClose={onClose}
     >
       <View className={ui.legal.backdrop}>
