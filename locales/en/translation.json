@@ -240,6 +240,7 @@
     "photo": "Photo",
     "analyzeMeal": "Analyze your meal",
     "analyzeError": "Unable to analyze the meal, please try again",
+    "analysisFailed": "The AI analysis failed because the foods could not be identified",
     "analysisTitle": "Nutritional analysis",
     "advices": "My recommendations",
     "edit": "Edit",

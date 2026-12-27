@@ -140,3 +140,18 @@ describe("CardDiary - analysis button label", () => {
     expect(getByText("Repas équilibré")).toBeOnTheScreen();
   });
 });
+
+describe("CardDiary - analysis failure", () => {
+  it("should display the failure banner and hide the advices accordion and analyze button when score is null", () => {
+    const { getByText, queryByText } = render(
+      <CardDiary
+        entry={{ ...base, analysis: { score: null, advices: [] } }}
+        onEdit={jest.fn()}
+        onDelete={jest.fn()}
+      />,
+    );
+    expect(getByText("diary.analysisFailed")).toBeOnTheScreen();
+    expect(queryByText("diary.advices")).toBeNull();
+    expect(queryByText("diary.analyzeMeal")).toBeNull();
+  });
+});

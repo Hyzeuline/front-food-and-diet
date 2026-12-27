@@ -240,6 +240,7 @@
     "photo": "Photo",
     "analyzeMeal": "Analyser ton repas",
     "analyzeError": "Impossible d'analyser le repas, réessaie",
+    "analysisFailed": "L'analyse IA a échoué suite à une difficulté d'identification des aliments",
     "analysisTitle": "Analyse nutritionnelle",
     "advices": "Mes recommandations",
     "edit": "Modifier",
