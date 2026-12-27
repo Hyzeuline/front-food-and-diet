@@ -33,6 +33,9 @@ export const CardDiary = ({ entry, onEdit, onDelete }: CardDiaryProps) => {
   const { iconCircleBg, icon, labelKey } = MEAL_CONFIG[entry.mealType];
   const label = entry.analysis ? getBalanceLabel(entry.analysis.score) : null;
   const badge = label ? BALANCE_BADGE[label] : null;
+  const analysisSucceeded =
+    entry.analysis != null && entry.analysis.score !== null;
+  const analysisFailed = entry.analysis != null && entry.analysis.score === null;
 
   return (
     <Card
@@ -86,7 +89,7 @@ export const CardDiary = ({ entry, onEdit, onDelete }: CardDiaryProps) => {
           </Text>
         </View>
       )}
-      {entry.analysis ? (
+      {analysisSucceeded ? (
         <View className={ui.diary.analysisCard}>
           <Pressable
             className={ui.diary.analysisCardHeader}
@@ -122,6 +125,13 @@ export const CardDiary = ({ entry, onEdit, onDelete }: CardDiaryProps) => {
               ))}
             </View>
           )}
+        </View>
+      ) : analysisFailed ? (
+        <View className={ui.diary.analysisFailedBanner}>
+          <Feather name="alert-triangle" size={18} color={colors.textError} />
+          <Text className={ui.diary.analysisFailedText}>
+            {t("diary.analysisFailed")}
+          </Text>
         </View>
       ) : entry.fromMenu ? null : (
         <Pressable

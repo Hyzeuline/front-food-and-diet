@@ -255,6 +255,9 @@ export const ui = {
     analysisCardBody: "gap-2",
     analysisCardText: "font-poppins text-sm leading-6 text-menuHeading",
     analysisBulletRow: "flex-row gap-2",
+    analysisFailedBanner:
+      "self-stretch flex-row items-center gap-2 bg-iconBoxDanger border-2 border-buttonBgRedLight rounded-[10px] p-3",
+    analysisFailedText: "font-poppins text-sm leading-6 text-textError flex-1",
     ratingBadge: "rounded-full px-3 py-1",
     ratingBadgeLabel: "text-sm font-poppins-bold",
   },
