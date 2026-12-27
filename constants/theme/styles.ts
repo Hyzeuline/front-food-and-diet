@@ -242,7 +242,7 @@ export const ui = {
     photoAddTile:
       "w-20 h-20 rounded-lg border-2 border-dashed border-gray-400 items-center justify-center",
     cardActions: "flex-row items-center gap-2 ml-auto",
-    actionCircle: "w-10 h-10 rounded-full justify-center items-center",
+    actionCircle: "w-11 h-11 rounded-full justify-center items-center",
     editCircle: "bg-background",
     deleteCircle: "bg-buttonBgRedLight",
     analysisBtn:
